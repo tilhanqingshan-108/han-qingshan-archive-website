@@ -1,5 +1,5 @@
 // Portfolio-derived draft metadata; review captions before publication.
-const ARCHIVE_DATA = [
+var ARCHIVE_DATA = [
   {
     "id": "the-rise-of-new-forces",
     "catalogNo": "HQS-001",
@@ -1412,6 +1412,262 @@ const ARCHIVE_DATA = [
     ],
     "exhibitionIds": [],
     "venue": "Queen Alexandra’s House, London",
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "tudor-court-2026",
+    "catalogNo": "HQS-023",
+    "title": "Tudor Court",
+    "year": "2026",
+    "categories": [
+      "Artworks",
+      "Research",
+      "Moving Image"
+    ],
+    "medium": "Experimental film",
+    "series": "Unrealised Beings",
+    "statement": [
+      "An experimental first-version film exploring living in a historic building through archives and daily observation."
+    ],
+    "exhibitionIds": [],
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "thingness-of-things-2026",
+    "catalogNo": "HQS-024",
+    "title": "Thingness of Things",
+    "year": "2024",
+    "categories": [
+      "Exhibitions",
+      "Curatorial Projects",
+      "TENET"
+    ],
+    "medium": "Site-specific exhibition",
+    "series": "TENET",
+    "statement": [
+      "TENET’s inaugural exhibition, 29 March–4 April 2024."
+    ],
+    "exhibitionIds": [],
+    "venue": "4 Princelet Street, London",
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "princelet-lidar-archive-2026",
+    "catalogNo": "HQS-025",
+    "title": "4 Princelet Street — Digital spatial archive",
+    "year": "2024",
+    "categories": [
+      "Research",
+      "TENET"
+    ],
+    "medium": "3D exhibition archive",
+    "series": "TENET",
+    "statement": [],
+    "exhibitionIds": [
+      "thingness-of-things-2026"
+    ],
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "je-cai-ykk-london",
+    "catalogNo": "HQS-026",
+    "title": "J E CAI at YKK London Showroom",
+    "year": "2026",
+    "categories": [
+      "Exhibitions",
+      "Curatorial Projects",
+      "TENET"
+    ],
+    "medium": "Exhibition and window display",
+    "series": "TENET",
+    "statement": [
+      "22 April–29 May 2026. Exhibition coordination, interpretation, communications and documentation through TENET."
+    ],
+    "exhibitionIds": [],
+    "venue": "YKK London Showroom, London",
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "hidden-reflection",
+    "catalogNo": "HQS-027",
+    "title": "Hidden Reflection: Works from Art Workers",
+    "year": "2024",
+    "categories": [
+      "Exhibitions",
+      "Artworks"
+    ],
+    "medium": "Group exhibition",
+    "series": "Unrealised Beings",
+    "statement": [
+      "Two paintings presented in the group exhibition, 20 July–14 September 2024."
+    ],
+    "exhibitionIds": [],
+    "venue": "ShanghART Gallery & SuHe Haus, Shanghai",
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "paintbrush-of-nature",
+    "catalogNo": "HQS-028",
+    "title": "The Paintbrush of Nature",
+    "year": "2023",
+    "categories": [
+      "Exhibitions",
+      "Artworks"
+    ],
+    "medium": "Exhibition",
+    "series": "Unrealised Beings",
+    "statement": [],
+    "exhibitionIds": [],
+    "venue": "Aperture Gallery, London",
+    "plates": [
+      {
+        "label": "Image not yet published",
+        "type": "Record",
+        "aspect": 1,
+        "palette": [
+          "#eee",
+          "#888",
+          "#222",
+          "#bbb"
+        ]
+      }
+    ],
+    "aspect": 1,
+    "palette": [
+      "#eee",
+      "#888",
+      "#222",
+      "#bbb"
+    ]
+  },
+  {
+    "id": "the-shophouse-hk",
+    "catalogNo": "HQS-029",
+    "title": "THE SHOPHOUSE — Exhibition programme",
+    "year": "2020–2022",
+    "categories": [
+      "Exhibitions",
+      "Curatorial Projects"
+    ],
+    "medium": "Curatorial programme",
+    "series": "THE SHOPHOUSE",
+    "statement": [],
+    "exhibitionIds": [],
+    "venue": "Tai Hang, Hong Kong",
     "plates": [
       {
         "label": "Image not yet published",
