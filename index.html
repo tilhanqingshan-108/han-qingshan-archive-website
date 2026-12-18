@@ -1540,10 +1540,33 @@
      * into distinct spatial nodes so the 3D Spatial Universe contains 36+ rich archival plates
      * without duplicating or inventing fake artworks.
      */
+
+    // Real artwork files, grouped by filename. Unverified metadata is left blank.
+    const REAL_WORKS = [
+      ['accouchement', 'Accouchement', ['accouchement-p10-01.webp']],
+      ['aqua', 'Aqua', ['aqua-p51-01.webp']],
+      ['birds-born-in-cage', 'Birds Born in Cage', ['birds-born-in-cage-p12-01.webp', 'birds-born-in-cage-p12-02.webp']],
+      ['black-gold-politic', 'Black Gold Politic', ['black-gold-politic-p34-01.webp', 'black-gold-politic-p35-01.webp', 'black-gold-politic-p36-02.webp']],
+      ['cable-temple', 'Cable Temple', ['cable-temple-installation-p32-01.webp']]
+    ];
+    REAL_WORKS.forEach(([id, title, files]) => {
+      ARCHIVE_DATA.push({
+        id, title, catalogNo: id, year: '', categories: ['Artworks'],
+        series: '', medium: '', venue: '', aspect: 1.2,
+        statement: [], exhibitionIds: [], credits: '',
+        plates: files.map((file, i) => ({
+          label: title + ' — ' + (i + 1),
+          type: i === 0 ? 'Primary Work' : 'Documentation',
+          aspect: 1.2, imageSrc: './images/' + file
+        }))
+      });
+    });
+
     function buildSpatialNodes() {
       const nodes = [];
       ARCHIVE_DATA.forEach((item) => {
         item.plates.forEach((plate, pIdx) => {
+          if (!plate.imageSrc && !item.imageSrc) return;
           nodes.push({
             nodeId: `${item.id}__plate_${pIdx}`,
             workId: item.id,
@@ -1862,14 +1885,10 @@
     }
 
     function getPlateDataUrl(nodeOrPlate, key, width = 640) {
-      if (nodeOrPlate.imageSrc) return nodeOrPlate.imageSrc;
-      return generatePlateCanvas(
-        key,
-        nodeOrPlate.style || nodeOrPlate.visualStyle || 'sonder_painting',
-        nodeOrPlate.palette,
-        nodeOrPlate.aspect || 1.2,
-        width
-      ).dataUrl;
+      return nodeOrPlate.imageSrc ||
+        'data:image/svg+xml,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="100%" height="100%" fill="#f5f5f5"/><text x="50%" y="50%" text-anchor="middle" fill="#999" font-size="16">Image not yet archived</text></svg>'
+        );
     }
 
     /**
@@ -1944,8 +1963,14 @@
         const plateW = baseHeight * node.aspect;
         const plateH = baseHeight;
 
-        const generated = generatePlateCanvas(node.nodeId, node.style, node.palette, node.aspect, 512);
-        const texture = new THREE.CanvasTexture(generated.canvas);
+        if (!node.imageSrc) return;
+        const texture = new THREE.TextureLoader().load(node.imageSrc, (loaded) => {
+          // Preserve each original photograph's proportions without changing navigation.
+          if (loaded.image && loaded.image.width && loaded.image.height) {
+            mesh.scale.x = (loaded.image.width / loaded.image.height) / node.aspect;
+          }
+        });
+        texture.encoding = THREE.sRGBEncoding;
         texture.minFilter = THREE.LinearFilter;
         texture.magFilter = THREE.LinearFilter;
 
