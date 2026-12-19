@@ -3343,6 +3343,14 @@
     let dustA = null, dustB = null, dustMat = null;
     let prevPhase = null;
     let backdropKey = '';
+    let sky = null, skyMat = null;
+    let latticeNear = null, latticeFar = null, latticeMat = null, latticeFarMat = null;
+    let tesseract = null, tesseractPos = null;
+    let introStart = null;
+    let introArmed = false, introInitAt = 0, texturesLoaded = 0;
+    const INTRO_MS = 3800;
+    const CELL = 320;
+    const CELL_FAR = 960;
     const LANES = ['L', 'F', 'R', 'T', 'L', 'R', 'F', 'B', 'R', 'L', 'F', 'T', 'R', 'F', 'L', 'B'];
     const LANE_VIEW = { F: 130, T: 300, B: 300, L: 380, R: 380 };
 
@@ -3391,30 +3399,174 @@
       return a.map((v, i) => Math.round(v + (b[i] - v) * k));
     }
 
-    // The studio backdrop deepens slowly from light paper to stone as the works become more solid
+    // Sky palettes along the journey: zenith, horizon, nadir, and the glow around the vanishing point
+    const SKY_STOPS = [
+      { z: [223, 227, 234], h: [247, 240, 229], n: [201, 214, 240], g: [255, 255, 255], l: [150, 140, 122] },
+      { z: [228, 222, 232], h: [245, 232, 216], n: [214, 206, 232], g: [255, 248, 240], l: [150, 132, 120] },
+      { z: [208, 202, 192], h: [232, 214, 186], n: [186, 179, 167], g: [246, 220, 172], l: [140, 112, 74] },
+    ];
+    const SKY_DARK = { z: [5, 5, 7], h: [20, 17, 13], n: [9, 13, 26], g: [44, 33, 20], l: [196, 160, 104] };
+
+    function setVec(u, rgb) {
+      u.value.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+    }
+
+    // The colours shift as the works move from light to solid, like passing through different dimensions
     function updateBackdrop(canvas) {
-      if (!canvas) return;
+      if (!skyMat) return;
       const dark = spatialDimension === 'singularity';
       const travelled = mod(120 - currentZ, LOOP_LEN) / LOOP_LEN;
       const e = travelled * travelled * (3 - 2 * travelled);
-      const step = dark ? -1 : Math.round(e * 60);
+      const step = dark ? -1 : Math.round(e * 80);
       const key = `${dark}-${step}`;
       if (key === backdropKey) return;
       backdropKey = key;
+      let p;
       if (dark) {
-        canvas.style.background = 'radial-gradient(ellipse at 50% 42%, rgba(60,60,70,0.35) 0%, rgba(0,0,0,0) 62%), linear-gradient(180deg, #0b0b0d 0%, #000000 100%)';
-        if (scene && scene.fog) scene.fog.color.setRGB(0.024, 0.024, 0.028);
-        return;
+        p = SKY_DARK;
+      } else {
+        const k = (step / 80) * 2;
+        const i = Math.min(1, Math.floor(k));
+        const f = k - i;
+        const A = SKY_STOPS[i], B = SKY_STOPS[i + 1];
+        p = {};
+        ['z', 'h', 'n', 'g', 'l'].forEach((c) => {
+          p[c] = mixRGB(A[c], B[c], f);
+        });
       }
-      const k = step / 60;
-      const top = mixRGB([248, 247, 243], [226, 223, 216], k);
-      const bottom = mixRGB([234, 233, 228], [204, 200, 192], k);
-      canvas.style.background = `radial-gradient(ellipse at 50% 42%, rgba(255,255,255,${(0.78 - k * 0.3).toFixed(2)}) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, rgb(${top}) 0%, rgb(${bottom}) 100%)`;
-      if (scene && scene.fog) {
-        const mid = mixRGB(top, bottom, 0.5);
-        scene.fog.color.setRGB(mid[0] / 255, mid[1] / 255, mid[2] / 255);
+      setVec(skyMat.uniforms.zenith, p.z);
+      setVec(skyMat.uniforms.horizon, p.h);
+      setVec(skyMat.uniforms.nadir, p.n);
+      setVec(skyMat.uniforms.glow, p.g);
+      if (scene && scene.fog) scene.fog.color.setRGB(p.h[0] / 255, p.h[1] / 255, p.h[2] / 255);
+      if (latticeMat) {
+        latticeMat.color.setRGB(p.l[0] / 255, p.l[1] / 255, p.l[2] / 255);
+        latticeFarMat.color.copy(latticeMat.color);
+        latticeMat.opacity = dark ? 0.48 : 0.36;
+        latticeFarMat.opacity = dark ? 0.3 : 0.24;
       }
+      if (tesseract) tesseract.material.color.setHex(dark ? 0xd9b27a : 0x5a5248);
+      if (canvas) canvas.style.background = `rgb(${p.h})`;
     }
+
+    function makeSky() {
+      skyMat = new THREE.ShaderMaterial({
+        uniforms: {
+          zenith: { value: new THREE.Color() },
+          horizon: { value: new THREE.Color() },
+          nadir: { value: new THREE.Color() },
+          glow: { value: new THREE.Color() },
+        },
+        vertexShader: `
+          varying vec3 vDir;
+          void main() {
+            vDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: `
+          uniform vec3 zenith; uniform vec3 horizon; uniform vec3 nadir; uniform vec3 glow;
+          varying vec3 vDir;
+          void main() {
+            vec3 d = normalize(vDir);
+            float h = d.y;
+            vec3 col = h > 0.0 ? mix(horizon, zenith, pow(h, 0.55)) : mix(horizon, nadir, pow(-h, 0.5));
+            col += horizon * 0.12 * exp(-abs(h) * 9.0);
+            float ahead = max(0.0, -d.z);
+            col = mix(col, glow, pow(ahead, 14.0) * 0.55);
+            gl_FragColor = vec4(col, 1.0);
+          }`,
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+      });
+      sky = new THREE.Mesh(new THREE.SphereGeometry(5200, 48, 32), skyMat);
+      sky.renderOrder = -10;
+      return sky;
+    }
+
+    function makeSoftLineTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 4;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 64, 0);
+      grad.addColorStop(0, 'rgba(255,255,255,0)');
+      grad.addColorStop(0.5, 'rgba(255,255,255,1)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 4);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // An endless lattice of cubic cells, a softened echo of a tesseract, lost in the haze around the path.
+    // Each edge is a pair of crossed soft ribbons so it reads as a blurred thread of light rather than a hard line.
+    function makeLattice(cell, cols, rows, depth, width, mat) {
+      const pos = [], uv = [], idx = [];
+      const xs = [], ys = [];
+      for (let i = 0; i < cols; i++) xs.push((i - (cols - 1) / 2) * cell);
+      for (let j = 0; j < rows; j++) ys.push((j - (rows - 1) / 2) * cell);
+      const x0 = xs[0], x1 = xs[xs.length - 1], y0 = ys[0], y1 = ys[ys.length - 1];
+      const hw = width / 2;
+      function ribbon(A, B, U) {
+        const base = pos.length / 3;
+        pos.push(A[0] - U[0] * hw, A[1] - U[1] * hw, A[2] - U[2] * hw);
+        pos.push(A[0] + U[0] * hw, A[1] + U[1] * hw, A[2] + U[2] * hw);
+        pos.push(B[0] + U[0] * hw, B[1] + U[1] * hw, B[2] + U[2] * hw);
+        pos.push(B[0] - U[0] * hw, B[1] - U[1] * hw, B[2] - U[2] * hw);
+        uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      }
+      function edge(A, B, axis) {
+        const perp = axis === 'z' ? [[1, 0, 0], [0, 1, 0]] : axis === 'x' ? [[0, 1, 0], [0, 0, 1]] : [[1, 0, 0], [0, 0, 1]];
+        perp.forEach((U) => ribbon(A, B, U));
+      }
+      xs.forEach((x) => ys.forEach((y) => edge([x, y, cell], [x, y, -depth * cell], 'z')));
+      for (let k = -1; k <= depth; k++) {
+        const z = -k * cell;
+        ys.forEach((y) => edge([x0, y, z], [x1, y, z], 'x'));
+        xs.forEach((x) => edge([x, y0, z], [x, y1, z], 'y'));
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      geo.setIndex(idx);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = -5;
+      return mesh;
+    }
+
+    // A four-dimensional cube turning slowly around the singularity, projected into our three dimensions
+    const HYPER_V = [];
+    for (let i = 0; i < 16; i++) HYPER_V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+    const HYPER_E = [];
+    for (let i = 0; i < 16; i++) for (let b = 0; b < 4; b++) { const j = i ^ (1 << b); if (j > i) HYPER_E.push([i, j]); }
+
+    function makeTesseract() {
+      tesseractPos = new Float32Array(HYPER_E.length * 6);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(tesseractPos, 3));
+      tesseract = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x5a5248, transparent: true, opacity: 0.55, depthWrite: false, fog: false }));
+      return tesseract;
+    }
+
+    function updateTesseract(t) {
+      if (!tesseract) return;
+      const a = t * 0.21, b = t * 0.13, c = t * 0.09;
+      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cc = Math.cos(c), sc = Math.sin(c);
+      const P = HYPER_V.map(([x, y, z, w]) => {
+        let x1 = x * ca - w * sa, w1 = x * sa + w * ca;
+        let y1 = y * cb - w1 * sb, w2 = y * sb + w1 * cb;
+        let x2 = x1 * cc - z * sc, z1 = x1 * sc + z * cc;
+        const k = 62 / (2.6 - w2 * 0.9);
+        return [x2 * k, y1 * k, z1 * k];
+      });
+      HYPER_E.forEach(([i, j], n) => {
+        tesseractPos.set(P[i], n * 6);
+        tesseractPos.set(P[j], n * 6 + 3);
+      });
+      tesseract.geometry.attributes.position.needsUpdate = true;
+    }
+
     let sliderActive = false;
     let autoFlight = false;
 
@@ -3527,7 +3679,18 @@
       if (!canvas || typeof THREE === 'undefined') return;
 
       scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0xeeede9, 240, 1250);
+      scene.fog = new THREE.Fog(0xf4eee4, 240, 1250);
+      scene.add(makeSky());
+      const softLine = makeSoftLineTexture();
+      latticeMat = new THREE.MeshBasicMaterial({ color: 0x968c7a, map: softLine, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide });
+      latticeFarMat = new THREE.MeshBasicMaterial({ color: 0x968c7a, map: softLine, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
+      latticeNear = makeLattice(CELL, 6, 4, 6, 2.6, latticeMat);
+      latticeFar = makeLattice(CELL_FAR, 4, 4, 3, 7, latticeFarMat);
+      scene.add(latticeNear);
+      scene.add(latticeFar);
+      introStart = null;
+      introArmed = !REDUCED_MOTION;
+      introInitAt = performance.now();
 
       const width = canvas.clientWidth || window.innerWidth;
       const height = canvas.clientHeight || window.innerHeight;
@@ -3538,9 +3701,10 @@
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      updateBackdrop(canvas);
       renderer.setSize(width, height, false);
 
+      backdropKey = '';
+      updateBackdrop(canvas);
       raycaster = new THREE.Raycaster();
       pointer = new THREE.Vector2();
 
@@ -3576,6 +3740,7 @@
             mat.map = tex;
             mat.color.setHex(0xffffff);
             mat.needsUpdate = true;
+            texturesLoaded += 1;
           },
           undefined,
           () => {}
@@ -3616,6 +3781,7 @@
       holeGroup.add(holeHalo);
       holeGroup.add(diskTilt);
       holeGroup.add(holeCore);
+      holeGroup.add(makeTesseract());
       holeGroup.position.set(0, 0, HOLE_BASE_Z);
       scene.add(holeGroup);
 
@@ -3799,18 +3965,39 @@
       currentRotX += (targetRotX - currentRotX) * 0.08;
       currentRotY += (targetRotY - currentRotY) * 0.08;
 
-      camera.position.set(Math.sin(t * 0.13) * 6 * sway, Math.sin(t * 0.17) * 4 * sway, currentZ);
+      // Arrival: you fall from above, looking down into the archive, and level out as the works gather in front of you
+      let fall = 0;
+      if (introArmed) {
+        fall = 1;
+        if (texturesLoaded >= Math.min(24, SPACE_ITEMS.length) || now - introInitAt > 2600) {
+          introArmed = false;
+          introStart = now;
+        }
+      }
+      if (introStart !== null) {
+        const p = Math.min(1, (now - introStart) / INTRO_MS);
+        fall = Math.pow(1 - p, 3);
+        if (p >= 1) introStart = null;
+      }
+      camera.position.set(Math.sin(t * 0.13) * 6 * sway, Math.sin(t * 0.17) * 4 * sway + fall * 760, currentZ + fall * 260);
       camera.rotation.order = 'YXZ';
       camera.rotation.y = currentRotY;
-      camera.rotation.x = currentRotX;
+      camera.rotation.x = currentRotX - Math.pow(fall, 0.8) * 1.25;
+      if (sky) sky.position.copy(camera.position);
+      if (latticeNear) {
+        latticeNear.position.z = currentZ - mod(currentZ, CELL);
+        latticeFar.position.z = currentZ - mod(currentZ, CELL_FAR);
+      }
+      updateTesseract(t * sway + 1.3);
 
       const xs = Math.max(0.62, Math.min(1.15, camera.aspect / 1.3));
       const sizeK = camera.aspect < 1 ? 0.82 : 1;
       nodeMeshes.forEach((m) => {
         const u = m.userData;
+        const spread = 1 + fall * 0.9;
         m.position.set(
-          u.baseX * xs + Math.sin(t * 0.31 + u.phase) * 5 * sway,
-          u.baseY + Math.sin(t * 0.43 + u.phase * 1.3) * 6 * sway,
+          (u.baseX * xs + Math.sin(t * 0.31 + u.phase) * 5 * sway) * spread,
+          (u.baseY + Math.sin(t * 0.43 + u.phase * 1.3) * 6 * sway) * spread - fall * 140,
           loopZ(u.baseZ)
         );
         m.scale.setScalar(sizeK);
@@ -3820,7 +4007,7 @@
         const far = 1 - (dist - 620) / 620;
         // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
         const near = u.lane === 'F' ? (dist - 22) / 70 : (dist + 30) / 60;
-        const fade = Math.max(0, Math.min(1, far, near));
+        const fade = Math.max(0, Math.min(1, far, near)) * (1 - fall * 0.85);
         m.material.opacity = fade * (spatialDimension === 'singularity' ? 0.35 : 1);
         m.visible = fade > 0.01;
       });
