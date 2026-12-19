@@ -3355,7 +3355,7 @@
       };
     }
 
-    // Each plate gets a place: on the left or right as a slanted wall, overhead or underfoot tilted towards you, or floating in front
+    // Each plate gets a place: on the left or right as a slanted wall, or upright above, below or in front of you
     function placePlate(idx) {
       const r = seeded(idx * 9973 + 17);
       const lane = LANES[idx % LANES.length];
@@ -3366,20 +3366,16 @@
         p.x = s * (160 + r() * 100);
         p.y = (r() - 0.5) * 130;
         p.rotY = -s * (0.6 + r() * 0.55);
-        p.rotX = (r() - 0.5) * 0.12;
         p.scale *= 1.18;
       } else if (lane === 'T' || lane === 'B') {
         const s = lane === 'T' ? 1 : -1;
         p.x = (r() - 0.5) * 230;
-        p.y = s * (118 + r() * 45);
-        p.rotX = s * (0.5 + r() * 0.4);
+        p.y = s * (105 + r() * 40);
         p.rotY = (r() - 0.5) * 0.3;
-        p.scale *= 1.08;
       } else {
         p.x = side * (55 + r() * 95);
         p.y = (r() - 0.5) * 120;
         p.rotY = (r() - 0.5) * 0.36;
-        p.rotX = (r() - 0.5) * 0.1;
       }
       return p;
     }
@@ -3819,7 +3815,7 @@
         );
         m.scale.setScalar(sizeK);
         m.rotation.y = u.rotY + Math.sin(t * 0.22 + u.phase) * 0.1 * sway;
-        m.rotation.x = u.rotX + Math.sin(t * 0.29 + u.phase * 0.7) * 0.05 * sway;
+        m.rotation.x = 0;
         const dist = currentZ - m.position.z;
         const far = 1 - (dist - 620) / 620;
         // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
