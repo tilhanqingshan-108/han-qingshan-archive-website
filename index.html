@@ -255,8 +255,8 @@
               </a>
             </li>
             <li>
-              <a href="#/category/Handscroll" data-nav="category:Handscroll" onclick="closeMobileDrawer()" class="nav-link block py-0.5 transition-opacity hover:opacity-100 opacity-60">
-                <span data-i18n="catHandscroll">Handscroll</span>
+              <a href="#/category/Hanging Scroll" data-nav="category:Hanging Scroll" onclick="closeMobileDrawer()" class="nav-link block py-0.5 transition-opacity hover:opacity-100 opacity-60">
+                <span data-i18n="catHandscroll">Hanging Scroll</span>
               </a>
             </li>
           </ul>
@@ -341,11 +341,11 @@
 
       <div id="spatial-hover-hud" class="pointer-events-none fixed z-30 opacity-0 transition-opacity duration-200 max-w-[290px] px-3.5 py-2.5 backdrop-blur-md border border-current/15 bg-white/90 text-[#111111]">
         <div class="flex items-baseline justify-between gap-3">
-          <span id="hud-year" class="text-[10px] tabular-nums opacity-55">2026</span>
-          <span id="hud-category" class="text-[10px] uppercase tracking-[0.08em] opacity-55">Painting</span>
+          <span id="hud-year" class="text-[10px] tabular-nums opacity-55"></span>
+          <span id="hud-category" class="text-[10px] uppercase tracking-[0.08em] opacity-55"></span>
         </div>
-        <div id="hud-title" class="text-[13px] font-medium tracking-[-0.01em] mt-0.5 leading-snug">Sonder</div>
-        <div id="hud-medium" class="text-[11px] opacity-65 mt-0.5 leading-snug">Mineral pigment &amp; oil on linen</div>
+        <div id="hud-title" class="text-[13px] font-medium tracking-[-0.01em] mt-0.5 leading-snug"></div>
+        <div id="hud-medium" class="text-[11px] opacity-65 mt-0.5 leading-snug"></div>
         <div id="hud-note" class="text-[11px] opacity-55 mt-1.5 line-clamp-2 leading-relaxed"></div>
       </div>
 
@@ -384,7 +384,7 @@
         </div>
 
         <div class="flex items-center gap-5 text-[12px] shrink-0">
-          <span id="archive-result-count" class="text-[#6E6E73] tabular-nums">12 records</span>
+          <span id="archive-result-count" class="text-[#6E6E73] tabular-nums"></span>
           <div class="flex items-center border border-[#E5E5E5]">
             <button type="button" id="mode-grid-btn" onclick="setArchiveLayout('grid')" class="px-3 py-1.5 transition-colors bg-[#111111] text-white">
               <span data-i18n="viewPlates">Plates</span>
@@ -429,7 +429,7 @@
               <option value="Unrealised Beings">Unrealised Beings</option>
               <option value="TENET">TENET Spatial Research</option>
               <option value="THE SHOPHOUSE">THE SHOPHOUSE Hong Kong</option>
-              <option value="Curatorial Practice">Curatorial &amp; Exhibition Practice</option>
+              <option value="Exhibition History">Exhibition History</option>
             </select>
           </div>
         </div>
@@ -546,7 +546,7 @@
             TENET
           </h2>
           <p class="text-[14px] text-[#6E6E73] max-w-2xl mt-3 leading-relaxed">
-            An architectural curatorial framework and spatial archiving laboratory initiated by Han Qingshan, extending a lineage from UNVEIL LIMITED and THE SHOPHOUSE (Hong Kong) into site-specific exhibitions and LiDAR point-cloud preservation in London.
+            Founded in London in 2023 by Han Qingshan as an evolution of UNVEIL LIMITED and THE SHOPHOUSE Hong Kong, TENET stages exhibitions in historic buildings and records them with LiDAR scanning, turning temporary site-specific exhibitions into publicly accessible spatial archives.
           </p>
           <p class="text-[12.5px] text-[#6E6E73] mt-2">
             External platform: <a href="https://thetenet.org" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-[#111111]">thetenet.org ↗</a>
@@ -558,48 +558,70 @@
       </div>
 
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-8 bg-[#0C0C0E] text-white p-5 sm:p-7 border border-[#111111]">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15 text-[11px] tabular-nums">
-            <div>
-              <span class="uppercase tracking-[0.1em] text-white/60">LIDAR POINT-CLOUD ARCHIVE //</span>
-              <span class="ml-1">4 PRINCELET STREET, SPITALFIELDS, LONDON (2026)</span>
+        <div class="lg:col-span-8">
+          <div class="bg-[#0C0C0E] text-white p-5 sm:p-7 border border-[#111111]">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15 text-[11px] tabular-nums">
+              <div>
+                <span class="uppercase tracking-[0.1em] text-white/60">LIDAR POINT-CLOUD ARCHIVE //</span>
+                <span class="ml-1">4 PRINCELET STREET, SPITALFIELDS, LONDON (2024)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleLidarRotation()" id="lidar-play-btn" class="px-2.5 py-1 border border-white/25 hover:bg-white hover:text-black transition-colors">
+                  Pause Scan
+                </button>
+                <span id="lidar-point-count" class="text-white/50">6,000 PTS</span>
+              </div>
             </div>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="toggleLidarRotation()" id="lidar-play-btn" class="px-2.5 py-1 border border-white/25 hover:bg-white hover:text-black transition-colors">
-                Pause Scan
-              </button>
-              <span id="lidar-point-count" class="text-white/50">6,000 PTS</span>
+            <div class="relative w-full aspect-[16/10] bg-black overflow-hidden">
+              <canvas id="tenet-lidar-canvas" class="w-full h-full block"></canvas>
+              <div class="absolute bottom-3 left-3 right-3 flex justify-between text-[10px] text-white/50 tabular-nums pointer-events-none">
+                <span>EXHIBITION: THINGNESS OF THINGS (2024)</span>
+                <span>DRAG TO ORBIT POINT CLOUD</span>
+              </div>
             </div>
           </div>
-          <div class="relative w-full aspect-[16/10] bg-black overflow-hidden">
-            <canvas id="tenet-lidar-canvas" class="w-full h-full block"></canvas>
-            <div class="absolute bottom-3 left-3 right-3 flex justify-between text-[10px] text-white/50 tabular-nums pointer-events-none">
-              <span>EXHIBITION: THINGNESS OF THINGS (2026)</span>
-              <span>DRAG TO ORBIT POINT CLOUD</span>
-            </div>
-          </div>
+          <p class="text-[12px] text-[#6E6E73] mt-3 leading-relaxed">
+            Interactive sketch. The full scan of the house, made with architects from the Architectural Association, can be explored on
+            <a href="https://my.matterport.com/show/?m=LGQwRYiNm7K" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-[#111111]">Matterport ↗</a>
+            in the <a href="#/work/point-cloud-film" class="underline underline-offset-4 text-[#111111]">Point Cloud Film</a>,
+            and as downloadable point-cloud images on <a href="https://www.dropbox.com/scl/fo/fqp3cw45wyjv3enycxvs1/ACaAnqpnwa2MqVOP5eQp4sM?rlkey=hndd18md4ta91f1cyluy0812t&amp;dl=0" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-[#111111]">Dropbox ↗</a>.
+          </p>
         </div>
 
         <div class="lg:col-span-4 space-y-6 text-[13.5px] leading-[1.75]">
           <div class="border-b border-[#E5E5E5] pb-5">
             <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">01 / Lineage &amp; Evolution</div>
             <p>
-              Emerging from <strong>UNVEIL LIMITED</strong> and the multi-disciplinary curatorial programme of <strong>THE SHOPHOUSE</strong> in Hong Kong, TENET investigates how material memory, domestic architecture, and transient exhibitions can be recorded beyond conventional photography.
+              From <strong>UNVEIL LIMITED</strong>’s exhibitions that intertwined fashion and contemporary culture, to <strong>THE SHOPHOUSE</strong>’s transformation of a pre-war building in Hong Kong into a living curatorial organism, each chapter explored how physical space could become a medium of dialogue and memory. TENET continues this lineage as a working group of artists, architects and designers.
             </p>
           </div>
           <div class="border-b border-[#E5E5E5] pb-5">
-            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">02 / Thingness of Things (2026)</div>
+            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">02 / Thingness of Things (2024)</div>
             <p>
-              Presented at <strong>4 Princelet Street, London</strong>—an empty Grade-II listed Georgian house—bringing together Rut Blees Luxemburg, P.R. Patterson, Jia En Cai, Til Han Qingshan, and Zhiliang Jin across painting, sculpture, photography, and fashion design.
+              TENET’s inaugural exhibition, 29 March to 4 April 2024, at <strong>4 Princelet Street, London</strong>, an empty Grade II listed Georgian house in Spitalfields. It brought together Rut Blees Luxemburg, P.R. Patterson, J E CAI, Til Han Qingshan and Zhiliang Jin across painting, sculpture, photography and fashion design.
+            </p>
+          </div>
+          <div class="border-b border-[#E5E5E5] pb-5">
+            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">03 / Spatial Archiving Methodology</div>
+            <p>
+              With architects from the Architectural Association, the whole building was scanned with high-fidelity LiDAR, producing a dense point-cloud archive of both the architecture and the exhibition. The record has been released as an open-access dataset for future research and creative use.
             </p>
           </div>
           <div>
-            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">03 / Spatial Archiving Methodology</div>
-            <p>
-              Point-cloud capture pairs architectural measurements with installation documentation so spatial conditions remain inspectable after de-installation.
-            </p>
+            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] mb-1.5">04 / Mission</div>
+            <ol class="list-decimal pl-4 space-y-1.5">
+              <li>Reconstruct cultural infrastructure through interdisciplinary exhibitions and residencies that merge material experimentation with architectural history.</li>
+              <li>Digitally preserve spatial heritage, transforming endangered buildings and exhibitions into interactive archives through 3D scanning, LiDAR and point-cloud technologies.</li>
+              <li>Establish learning frameworks that connect artists, scholars and engineers across Asia and Europe.</li>
+              <li>Cultivate new forms of cultural capital, transforming private patronage into public knowledge.</li>
+            </ol>
           </div>
         </div>
+      </div>
+
+      <div class="mt-16 pt-10 border-t border-[#E5E5E5]">
+        <h3 class="text-[16px] font-normal tracking-[-0.015em] mb-7">TENET Projects</h3>
+        <div id="tenet-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
       </div>
     </section>
 
@@ -609,26 +631,329 @@
         <div class="text-[11px] uppercase tracking-[0.14em] text-[#6E6E73] mb-1.5">Curriculum Vitae</div>
         <h2 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.03em]" data-i18n="artistName">Han Qingshan</h2>
         <p class="text-[14px] text-[#6E6E73] mt-2 leading-relaxed max-w-2xl">
-          Artist and curator working across London and Hong Kong. Founder of TENET; co-founder of THE SHOPHOUSE and UNVEIL LIMITED.
+          Artist, curator and researcher working across London, Hong Kong and Singapore. Founder and Director of TENET; Co-Founder of THE SHOPHOUSE and Unveil Limited Ltd, Hong Kong (2019–2022).
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pt-9 text-[13.5px] leading-[1.75]">
-        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73]">Selected Platforms &amp; Projects</div>
-        <div class="md:col-span-8 space-y-4">
-          <div class="border-b border-[#E5E5E5] pb-3">
-            <div class="font-medium">TENET — Thingness of Things (2026)</div>
-            <div class="text-[#6E6E73]">4 Princelet Street, London · thetenet.org</div>
-          </div>
-          <div class="border-b border-[#E5E5E5] pb-3">
-            <div class="font-medium">THE SHOPHOUSE</div>
-            <div class="text-[#6E6E73]">Hong Kong · Multi-disciplinary curatorial programme</div>
-          </div>
-          <div>
-            <div class="font-medium">UNVEIL LIMITED</div>
-            <div class="text-[#6E6E73]">Curatorial &amp; spatial archive lineage</div>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-4 pt-9 text-[13.5px] leading-[1.75]">
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-1">Biography</div>
+        <div class="md:col-span-8 space-y-3 text-[#222222] pb-6">
+          <p>Til Han Qingshan was born on Hainan Island, China, and moved to Singapore at the age of twelve. She graduated in 2016 with a degree in Business Information Technology from Singapore Polytechnic, and in 2022 completed an MA in Photography (Fine Art) at the Royal College of Art, London. She currently lives and works between London, Hong Kong and Singapore.</p>
+          <p>At the centre of Han’s practice is a sustained, speculative engagement with what she calls “Unrealised beings”. Rooted in her own biographical trajectory, her work probes the layered complexities of history, attending to questions of identity and belonging, regimes of power and ownership, role-play within relationships, and the more universal conditions of human existence. Through painting and lens-based image-making, she traces states of subjectivity that are unstable, contingent, and still in the process of becoming. Working within environments that appear neutral, inclusive and plural, Han continually tests the ambiguities of identity and experiments with how selves adequate to the future might be constructed.</p>
+          <p>In her paintings, she dilutes highly saturated pigments and lets them spread across the canvas, following the most efficient and “natural” paths of diffusion. These flows condense into fragments of anatomy, fleshy folds and enigmatic apertures. The residues left by each gesture become new coordinates that lead into the next structure.</p>
         </div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Education</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019–2022</div>
+              <div>MA Photography, Royal College of Art, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2018–2019</div>
+              <div>Graduate Diploma in Contemporary Art Practice, Royal College of Art, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2016–2017</div>
+              <div>BSc (Hons) International Business Management, Newcastle University</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2013–2016</div>
+              <div>Business Information Technology, Singapore Polytechnic</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Awards &amp; Recognition</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>V&amp;A Parasol Foundation Prize for Women in Photography, semi-finalist</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>KYOTOGRAPHIE International Photography Festival, KG+ SELECT Open Call, longlisted</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>Photoworks Photography + The Graduate Issue Open Call, shortlisted</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Selected Exhibitions</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2026</div>
+              <div>Sonder, Queen Alexandra&#x27;s House, London (Do Not Look Back, Set Forth!)</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://www.speiroprojects.com/projects/invited-worlds" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Invited Worlds, TJ Boulting, London, presented by Speiro Projects</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>I and Thou, Shoreditch Art Gallery Space, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>South Bermondsey Art Trail, Sidmotion Gallery, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://www.shanghartgallery.com/galleryarchive/exhibition.htm?exbId=17246" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Hidden Reflection: Works from Art Workers, ShanghART Gallery and SUHE HAUS, Shanghai</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://thetenet.org" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Thingness of Things, TENET, 4 Princelet Street, London</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>Shadows, Royal Blue Gallery, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://uglyduck.org.uk/event/welcome/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Welcome to the (UK), Ugly Duck, London</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>South Bermondsey Art Trail, Sidmotion Gallery, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div><a href="https://www.apertureuk.com/aperture-gallery/exhibitions/past-exhibitions/the-paintbrush-of-nature-23-jun-2-sep-2023/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">The Paintbrush of Nature, Aperture Gallery, London</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>After the Waiting Room, Copeland Gallery, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>Graduation Show, Royal College of Art, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>THEY SPENT ALL OF OUR MONEY AT THE DUBAI EXPO. XD, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div>Work in Progress Interim Exhibition, Royal College of Art, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019</div>
+              <div>Limbo, Graduation Show, Royal College of Art, London</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Curatorial Projects</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2026</div>
+              <div>J E CAI at YKK London Showroom, supported by TENET, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://thetenet.org" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Thingness of Things, TENET, 4 Princelet Street, London</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div>Supper Club, Hong Kong (supporting THE SHOPHOUSE&#x27;s curator)</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/another-asian-artist/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Another Asian Artist, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/dakini/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Dakini: Zhang Ji solo exhibition, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/grue/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">GRUE: Minku Kim, Ben Edmunds, Yves Scherer, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/the-representation-of-a-failure-to-be-discussed/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Maurizio Altieri&#x27;s m_moriabc, The Representation of a Failure / To be Discussed, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/i-the-me/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">I &amp; ME, group show during Art Basel Hong Kong, THE SHOPHOUSE</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/perspective-parallel/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Perspective Parallel: Zhao Zhao and Yang Bodu, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div><a href="https://hypebeast.com/2022/1/unveil-limited-ink-15yearsofaitorthroupstudio-pop-up-exhibition-inside-look-info" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">15YearsOfAitorThroupStudio, K11 Art Foundation, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div><a href="https://hypebeast.com/2021/3/the-shophouse-lucid-dreaming-exhbition-jochen-holz-louis-philo-info" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Lucid Dreaming, THE SHOPHOUSE, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div>Mug-Cup: A Thirty-Year Retrospective by Steve Harrison, THE SHOPHOUSE, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div>POMODORO: Joy BC and Chris Rhodes, THE SHOPHOUSE, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div>Martin Margiela: In His Own Words, THE SHOPHOUSE, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div>Carson Terry, Jiksap and Nik Ramage, THE SHOPHOUSE, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div><a href="https://www.theshophouse.hk/exhibitions/happiness/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">THE SHOPHOUSE launch and inaugural exhibitions, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019</div>
+              <div>HONG KONG IS ART, Unveil Limited with MOViE MOViE Life is Art Festival</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019</div>
+              <div><a href="https://hypebeast.com/2019/5/stickymonger-parallel-universe-hong-kong-exhibition" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Parallel Universe: StickyMonger solo exhibition, Space 27, Hong Kong</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019</div>
+              <div><a href="https://hypebeast.com/2019/3/futura-abstract-compass-danysz-gallery-exhibition-hong-kong" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Abstract Compass: Futura&#x27;s first solo exhibition in Hong Kong, Danysz Gallery and Unveil Limited</a></div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Positions</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023–now</div>
+              <div>Founder and Director, TENET, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2025–now</div>
+              <div>Contributing Writer, CAWA (Connecting Asian Women Artists)</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019–2022</div>
+              <div>Co-Founder, Curator, THE SHOPHOUSE, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019–2022</div>
+              <div>Co-Founder, Unveil Limited Ltd, Hong Kong</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2018–2019</div>
+              <div>Curatorial Assistant, Hostem at Blue Mountain School, London</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Publications &amp; Press</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2024</div>
+              <div><a href="https://mp.weixin.qq.com/s/E60L3omozFLdm4dOXWDuBA" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Hidden Reflection artist interview, ShanghART Gallery and SUHE HAUS, Shanghai</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Our Paths Will Cross Again, book launch, Parallel Institution, Hangzhou</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Our Paths Will Cross Again, 7th abC Art Book Fair, Shanghai</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Paint Talk platform takeover, Globe</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Interview with Ansu, 等於零 Zero</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div><a href="https://www.booooooom.com/submissions/unrealised-being/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">BOOOOOOOM Photo Awards, featured work</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div><a href="https://www.source.ie/graduate/2022/royacollma/royacollma_student_13_02_41_05-08-22/royacollma_student_13_02_41_05-08-22.php" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">Source Magazine: Thinking Through Photography</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>Welcome to the UK, published by SoldOut, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div>Offprint Book Fair, Tate Modern, London</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Talks</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Artist talk, The Paintbrush of Nature, Aperture Gallery, London</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Panel: The Role of Emerging Artists in Contemporary Practice, South Bermondsey Art Trail</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2022</div>
+              <div><a href="https://www.theshophouse.hk/features/in-conversation-with-daoju-another-asian-artist/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">In Conversation with Daoju, Another Asian Artist, THE SHOPHOUSE</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div>I &amp; ME, Art Basel Hong Kong, artist talk and panel</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2019</div>
+              <div>Curatorial roundtable, Abstract Compass, Hong Kong</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Studio Visits &amp; Interviews</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2023</div>
+              <div>Kei Kagami; Phillip Robert Patterson; J E CAI; Rut Blees Luxemburg</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2021</div>
+              <div>Zhao Zhao and Yang Bodu; Maurizio Altieri; Zhang Ji</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div>Tim d&#x27;Offay (Postcard Teas); Steve Harrison; Ben Edmunds; Hajime Sorayama</div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">2020</div>
+              <div>Video webinars and interviews: Yinka Shonibare; Zhiliang Jin</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Networks &amp; Languages</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">Member</div>
+              <div><a href="https://britishartnetwork.org.uk/membership/members/qingshan-han/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">British Art Network (BAN)</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">Languages</div>
+              <div>Chinese (native), Cantonese, English</div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
+        <div class="md:col-span-4 text-[11px] uppercase tracking-[0.1em] text-[#6E6E73] pt-2">Contact</div>
+        <div class="md:col-span-8">
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">Email</div>
+              <div><a href="mailto:tilhanqingshan@gmail.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">tilhanqingshan@gmail.com</a></div>
+            </div>
+            <div class="grid grid-cols-[92px_1fr] gap-4 py-2 border-b border-[#E5E5E5]">
+              <div class="text-[#6E6E73] tabular-nums">TENET</div>
+              <div><a href="https://thetenet.org" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">thetenet.org</a></div>
+            </div>
+        </div>
+        <div class="md:col-span-12 h-4"></div>
       </div>
     </section>
   </main>
@@ -646,209 +971,1811 @@
 
   <script>
     const IMAGE_MANIFEST = {
-      accouchement: './images/accouchement-p10-01.webp',
-      aqua: './images/aqua-p51-01.webp',
-      birds01: './images/birds-born-in-cage-p12-01.webp',
-      birds02: './images/birds-born-in-cage-p12-02.webp',
-      blackGold34: './images/black-gold-politic-p34-01.webp',
-      blackGold35: './images/black-gold-politic-p35-01.webp',
-      blackGold36: './images/black-gold-politic-p36-02.webp',
-      cableTempleInst: './images/cable-temple-installation-p32-01.webp',
+      'aqua-01': './images/aqua-01.webp',
+      'birds-born-in-cage-01': './images/birds-born-in-cage-01.webp',
+      'birds-born-in-cage-02': './images/birds-born-in-cage-02.webp',
+      'black-gold-politics-01': './images/black-gold-politics-01.webp',
+      'black-gold-politics-02': './images/black-gold-politics-02.webp',
+      'black-gold-politics-03': './images/black-gold-politics-03.webp',
+      'black-gold-politics-04': './images/black-gold-politics-04.webp',
+      'black-gold-politics-05': './images/black-gold-politics-05.webp',
+      'cable-temple-01': './images/cable-temple-01.webp',
+      'cable-temple-02': './images/cable-temple-02.webp',
+      'cable-temple-leap-01': './images/cable-temple-leap-01.webp',
+      'cable-temple-leap-02': './images/cable-temple-leap-02.webp',
+      'cable-temple-leap-03': './images/cable-temple-leap-03.webp',
+      'do-not-look-back-set-forth-01': './images/do-not-look-back-set-forth-01.webp',
+      'do-not-look-back-set-forth-02': './images/do-not-look-back-set-forth-02.webp',
+      'do-not-look-back-set-forth-03': './images/do-not-look-back-set-forth-03.webp',
+      'do-not-look-back-set-forth-04': './images/do-not-look-back-set-forth-04.webp',
+      'do-not-look-back-set-forth-05': './images/do-not-look-back-set-forth-05.webp',
+      'do-not-look-back-set-forth-06': './images/do-not-look-back-set-forth-06.webp',
+      'estrangement-01': './images/estrangement-01.webp',
+      'hanging-scroll-01': './images/hanging-scroll-01.webp',
+      'hanging-scroll-02': './images/hanging-scroll-02.webp',
+      'hanging-scroll-03': './images/hanging-scroll-03.webp',
+      'hanging-scroll-04': './images/hanging-scroll-04.webp',
+      'hanging-scroll-05': './images/hanging-scroll-05.webp',
+      'hanging-scroll-06': './images/hanging-scroll-06.webp',
+      'hanging-scroll-07': './images/hanging-scroll-07.webp',
+      'hanging-scroll-08': './images/hanging-scroll-08.webp',
+      'hanging-scroll-09': './images/hanging-scroll-09.webp',
+      'hanging-scrolls-installation-01': './images/hanging-scrolls-installation-01.webp',
+      'hanging-scrolls-installation-02': './images/hanging-scrolls-installation-02.webp',
+      'idols-and-sacrifices-01': './images/idols-and-sacrifices-01.webp',
+      'idols-and-sacrifices-02': './images/idols-and-sacrifices-02.webp',
+      'jing-unrealised-being-01': './images/jing-unrealised-being-01.webp',
+      'jing-unrealised-being-02': './images/jing-unrealised-being-02.webp',
+      'point-cloud-film-01': './images/point-cloud-film-01.webp',
+      'point-cloud-film-02': './images/point-cloud-film-02.webp',
+      'point-cloud-film-03': './images/point-cloud-film-03.webp',
+      'point-cloud-film-04': './images/point-cloud-film-04.webp',
+      'revenant-01': './images/revenant-01.webp',
+      'reverse-perspective-01': './images/reverse-perspective-01.webp',
+      'reverse-perspective-02': './images/reverse-perspective-02.webp',
+      'samsara-01': './images/samsara-01.webp',
+      'the-great-tamer-01': './images/the-great-tamer-01.webp',
+      'the-rise-of-new-forces-01': './images/the-rise-of-new-forces-01.webp',
+      'the-rise-of-new-forces-02': './images/the-rise-of-new-forces-02.webp',
+      'the-shophouse-01': './images/the-shophouse-01.webp',
+      'the-shophouse-02': './images/the-shophouse-02.webp',
+      'the-shophouse-03': './images/the-shophouse-03.webp',
+      'the-shophouse-04': './images/the-shophouse-04.webp',
+      'the-shophouse-05': './images/the-shophouse-05.webp',
+      'the-shophouse-06': './images/the-shophouse-06.webp',
+      'the-shophouse-07': './images/the-shophouse-07.webp',
+      'the-shophouse-08': './images/the-shophouse-08.webp',
+      'the-shophouse-newspaper-01': './images/the-shophouse-newspaper-01.webp',
+      'the-shophouse-newspaper-02': './images/the-shophouse-newspaper-02.webp',
+      'the-shophouse-newspaper-03': './images/the-shophouse-newspaper-03.webp',
+      'the-shophouse-newspaper-04': './images/the-shophouse-newspaper-04.webp',
+      'the-shophouse-newspaper-05': './images/the-shophouse-newspaper-05.webp',
+      'the-ten-01': './images/the-ten-01.webp',
+      'the-ten-02': './images/the-ten-02.webp',
+      'the-ten-03': './images/the-ten-03.webp',
+      'thingness-of-things-01': './images/thingness-of-things-01.webp',
+      'thingness-of-things-02': './images/thingness-of-things-02.webp',
+      'thingness-of-things-03': './images/thingness-of-things-03.webp',
+      'thingness-of-things-04': './images/thingness-of-things-04.webp',
+      'thingness-of-things-05': './images/thingness-of-things-05.webp',
+      'thingness-of-things-06': './images/thingness-of-things-06.webp',
+      'thingness-of-things-07': './images/thingness-of-things-07.webp',
+      'thingness-of-things-08': './images/thingness-of-things-08.webp',
+      'thingness-of-things-09': './images/thingness-of-things-09.webp',
+      'tudor-court-01': './images/tudor-court-01.webp',
+      'tudor-court-02': './images/tudor-court-02.webp',
+      'tudor-court-03': './images/tudor-court-03.webp',
+      'tudor-court-04': './images/tudor-court-04.webp',
+      'tudor-court-05': './images/tudor-court-05.webp',
+      'tudor-court-06': './images/tudor-court-06.webp',
+      'untitled-2020-01': './images/untitled-2020-01.webp',
+      'untitled-2020-02': './images/untitled-2020-02.webp',
+      'untitled-photograph-01': './images/untitled-photograph-01.webp',
+      'untitled-photograph-02': './images/untitled-photograph-02.webp',
+      'untitled-photograph-03': './images/untitled-photograph-03.webp',
+      'untitled-photograph-04': './images/untitled-photograph-04.webp',
+      'untitled-photograph-05': './images/untitled-photograph-05.webp',
+      'untitled-photograph-06': './images/untitled-photograph-06.webp',
+      'untitled-photograph-07': './images/untitled-photograph-07.webp',
+      'webbed-glove-01': './images/webbed-glove-01.webp',
     };
 
     const ARCHIVE_DATA = [
       {
-        id: 'accouchement',
-        catalogId: 'HQS-2025-01',
-        year: 2025,
-        title: { en: 'Accouchement', zh: '分娩 / 诞生' },
-        subtitle: { en: 'Painting & architectural wall study', zh: '绘画与建筑墙面研究' },
-        category: 'Painting & Drawing',
-        series: 'Unrealised Beings',
-        medium: { en: 'Mixed media on canvas', zh: '布面综合媒材' },
-        imageKey: 'accouchement',
-        aspectHint: 0.82,
-        statement: {
-          en: 'Site-responsive painting installed beside timber panelling and daylight apertures.',
-          zh: '置于木作护墙与自然窗光旁的空间绘画现场。',
+        "id": "do-not-look-back-set-forth",
+        "catalogId": "HQS-2026-01",
+        "year": 2026,
+        "title": {
+          "en": "Do Not Look Back, Set Forth!",
+          "zh": "Do Not Look Back, Set Forth!"
         },
+        "subtitle": {
+          "en": "Sonder, Queen Alexandra's House, London",
+          "zh": "Sonder，伦敦 Queen Alexandra's House"
+        },
+        "category": "Moving Image",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Moving image installation with family archives, an archive cabinet and a Victorian baby walker",
+          "zh": "影像装置，结合家族档案、档案柜与维多利亚时期学步车"
+        },
+        "statement": {
+          "en": "Presented in Sonder at Queen Alexandra's House, reportedly the second exhibition in 140 years within the women's accommodation, this installation combines moving image, family archives, an archive cabinet and a Victorian baby walker. It matters as a physical database of kinship, tracing how documents, buildings and women's endurance carry unrealised beings across generations.",
+          "zh": "作品在 Queen Alexandra's House 的展览 Sonder 中呈现，据称这是这座女性宿舍 140 年来的第二场展览。装置结合了动态影像、家族档案、一个档案柜和一架维多利亚时期的学步车。它像一个关于亲缘的实体数据库，追溯文件、建筑和女性的坚韧如何把“未实现的存在”一代一代传下去。"
+        },
+        "exhibitions": [
+          {
+            "en": "Sonder, Queen Alexandra's House, London, 2026",
+            "zh": "Sonder，伦敦 Queen Alexandra's House，2026"
+          }
+        ],
+        "plates": [
+          "do-not-look-back-set-forth-01",
+          "do-not-look-back-set-forth-02",
+          "do-not-look-back-set-forth-03",
+          "do-not-look-back-set-forth-04",
+          "do-not-look-back-set-forth-05",
+          "do-not-look-back-set-forth-06"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "do-not-look-back-set-forth-01",
+        "aspectHint": 1.921
       },
       {
-        id: 'birds-born-in-cage-01',
-        catalogId: 'HQS-2025-02',
-        year: 2025,
-        title: { en: 'Birds Born in Cage (Plate I)', zh: '笼中鸟（图版一）' },
-        subtitle: { en: 'Crimson & silver surface study', zh: '深红与银紫肌理研究' },
-        category: 'Painting & Drawing',
-        series: 'Unrealised Beings',
-        medium: { en: 'Oil & pigment on canvas', zh: '布面油彩与矿物颜料' },
-        imageKey: 'birds01',
-        aspectHint: 0.9,
-        statement: {
-          en: 'Layered figurative contours emerging from translucent crimson glaze.',
-          zh: '自半透明深红罩染中浮现的层叠形体轮廓。',
+        "id": "tudor-court",
+        "catalogId": "HQS-2026-02",
+        "year": 2026,
+        "title": {
+          "en": "Tudor Court",
+          "zh": "Tudor Court"
         },
+        "subtitle": {
+          "en": "First version",
+          "zh": "初版"
+        },
+        "category": "Moving Image",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Experimental film",
+          "zh": "实验影片"
+        },
+        "statement": {
+          "en": "An experimental first-version film made from my studio inside Tudor Court, a historic former stable house. I treat my own state of living as research: using archives, daily observation and local community encounters to understand the place, while questioning whether accurate information is ever enough to truly know where one lives.",
+          "zh": "这是一部实验性的初版影片，在我位于 Tudor Court 的工作室里拍摄。Tudor Court 是一座历史悠久的旧马厩建筑。我把自己的居住状态当作研究：通过档案、日常观察和与当地社区的相遇去理解这个地方，同时追问：准确的信息是否真的足以让人了解自己所住的地方。"
+        },
+        "plates": [
+          "tudor-court-01",
+          "tudor-court-02",
+          "tudor-court-03",
+          "tudor-court-04",
+          "tudor-court-05",
+          "tudor-court-06"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "tudor-court-01",
+        "aspectHint": 1.895
       },
       {
-        id: 'birds-born-in-cage-02',
-        catalogId: 'HQS-2025-03',
-        year: 2025,
-        title: { en: 'Birds Born in Cage (Plate II)', zh: '笼中鸟（图版二）' },
-        subtitle: { en: 'Companion plate in archive', zh: '档案对应图版' },
-        category: 'Painting & Drawing',
-        series: 'Unrealised Beings',
-        medium: { en: 'Oil & pigment on canvas', zh: '布面油彩与矿物颜料' },
-        imageKey: 'birds02',
-        aspectHint: 0.9,
-        statement: {
-          en: 'Secondary plate paired with Plate I within the Unrealised Beings dossier.',
-          zh: '与图版一并置於档案中的延伸记录。',
+        "id": "idols-and-sacrifices",
+        "catalogId": "HQS-2024-01",
+        "year": 2024,
+        "title": {
+          "en": "Idols and Sacrifices",
+          "zh": "偶像与牺牲"
         },
+        "category": "Photography",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Giclée print",
+          "zh": "艺术微喷"
+        },
+        "dimensions": "H 600 × W 500 × 20 mm",
+        "edition": "Edition 2/8 + 2 AP",
+        "exhibitions": [
+          {
+            "en": "Thingness of Things, TENET, 4 Princelet Street, London, 2024",
+            "zh": "Thingness of Things，TENET，伦敦 4 Princelet Street，2024"
+          }
+        ],
+        "plates": [
+          "idols-and-sacrifices-01",
+          "idols-and-sacrifices-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "idols-and-sacrifices-01",
+        "aspectHint": 0.707
       },
       {
-        id: 'aqua',
-        catalogId: 'HQS-2024-04',
-        year: 2024,
-        title: { en: 'Aqua', zh: '水色' },
-        subtitle: { en: 'Ochre & olive pigment study', zh: '黄赭与橄榄色晕染研究' },
-        category: 'Painting & Drawing',
-        series: 'Unrealised Beings',
-        medium: { en: 'Pigment wash on canvas', zh: '布面色料晕染' },
-        imageKey: 'aqua',
-        aspectHint: 0.95,
-        statement: {
-          en: 'Unstretched-edge pigment bleed studied against timber plinths.',
-          zh: '以木台衬托的色料渗化与边缘留白研究。',
+        "id": "hanging-scrolls",
+        "catalogId": "HQS-2024-02",
+        "year": 2024,
+        "title": {
+          "en": "Hanging Scrolls",
+          "zh": "悬垂卷轴"
         },
+        "subtitle": {
+          "en": "Reassembled in 2024",
+          "zh": "2024 年重新组装"
+        },
+        "category": "Hanging Scroll",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Textile, brass rod, patchwork brocade, C-type velvet paper",
+          "zh": "纺织品、黄铜杆、拼布织锦、C-type 丝绒相纸"
+        },
+        "dimensions": "250 × 180 cm (Plate 01)",
+        "statement": {
+          "en": "Drawing on the sources arcane Tibetan Buddhism, I focused on the recurring life circulation and incarnations of being. Thangka act as mobile Buddha status for worship and the study of it initiated me to use photographic prints and textile in making hanging scroll. It gives an alternative material culture, and also another ways of reading the hanging object. For me, the image in the centre seems as sacrificial offerings or perhaps being crucified.",
+          "zh": "通过对藏传佛教唐卡内反复出现的生命循环，佛像的化身有诸多形象无穷消长的学习，我开始使用图像和纺织品来制作挂轴。除了引入了另一种物质文化，同时也提供了另一种阅读悬挂物的方式。对我来说，置于中心的图像不再是供人膜拜及供奉，似乎更多的是祭祀品的存在，或许说其形象被钉在浮动的挂轴上等待被感召。在金色的光芒中，女性的肖像和不动的姿势；我们的特征，我们的躯体，我们的神情都含糊不清，我们发光的肉体和充满隐喻的影子，就像侵入祭祀景观里，不断地提醒我们，看“偶像”时无法不感觉到“牺牲”的迫在眉睫，并想知道这些女性形象，与其说是令人敬畏的，不如说是自我救赎者或受害者。"
+        },
+        "exhibitions": [
+          {
+            "en": "Thingness of Things, TENET, 4 Princelet Street, London, 2024",
+            "zh": "Thingness of Things，TENET，伦敦 4 Princelet Street，2024"
+          }
+        ],
+        "plates": [
+          "hanging-scroll-01",
+          "hanging-scroll-02",
+          "hanging-scroll-03",
+          "hanging-scroll-04",
+          "hanging-scroll-05",
+          "hanging-scroll-06",
+          "hanging-scroll-07",
+          "hanging-scroll-08",
+          "hanging-scroll-09"
+        ],
+        "edition": "",
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "hanging-scroll-01",
+        "aspectHint": 0.838
       },
       {
-        id: 'black-gold-politic-34',
-        catalogId: 'HQS-2024-05',
-        year: 2024,
-        title: { en: 'Black Gold Politic (Contour)', zh: '黑金政治（轮廓）' },
-        subtitle: { en: 'Dark-field optical still', zh: '暗场光学定格' },
-        category: 'Photography',
-        series: 'Unrealised Beings',
-        medium: { en: 'Archival pigment print', zh: '典藏微喷' },
-        imageKey: 'blackGold34',
-        aspectHint: 1.25,
-        statement: {
-          en: 'Low-key amber illumination hovering inside an uncalibrated black field.',
-          zh: '在近乎全黑场域中浮现的暖金光晕轮廓。',
+        "id": "hanging-scrolls-installation",
+        "catalogId": "HQS-ND-01",
+        "year": "",
+        "title": {
+          "en": "Hanging Scrolls, installation view",
+          "zh": "悬垂卷轴，展览现场"
         },
+        "subtitle": {
+          "en": "Group exhibition of women artists",
+          "zh": "女性艺术家群展"
+        },
+        "category": "Installation",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Installation view",
+          "zh": "展览现场"
+        },
+        "plates": [
+          "hanging-scrolls-installation-01",
+          "hanging-scrolls-installation-02"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "hanging-scrolls-installation-01",
+        "aspectHint": 1.5
       },
       {
-        id: 'black-gold-politic-35',
-        catalogId: 'HQS-2024-06',
-        year: 2024,
-        title: { en: 'Black Gold Politic (Well Mark)', zh: '黑金政治（井纹）' },
-        subtitle: { en: 'Body inscription & shadow study', zh: '躯体印记与光影研究' },
-        category: 'Photography',
-        series: 'Unrealised Beings',
-        medium: { en: 'Archival pigment print', zh: '典藏微喷' },
-        imageKey: 'blackGold35',
-        aspectHint: 1.0,
-        statement: {
-          en: 'Rear torso study marked by an ink well glyph against dark ground.',
-          zh: '暗场中带有「井」字印记的背部影像。',
+        "id": "cable-temple-leap",
+        "catalogId": "HQS-2024-03",
+        "year": 2024,
+        "title": {
+          "en": "Cable Temple, Leap!",
+          "zh": "Cable Temple, Leap!"
         },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "150 × 200 cm",
+        "statement": {
+          "en": "This painting of an acidic and sickly greens expanse incised with lines of static and partly sheathed in tactile marble dust. The sentimental Leap is a determination, a scared to be bold nor to make mistakes, the works' imperfection and contingency testifying to a hybrid sensibility. Plays with building up illusion, only to break it down once more, or with a random, search-engine-like connection-making rendered in oil painting.",
+          "zh": "一片酸涩、病态的绿色画面，被静电般的线条划开，局部覆着可触摸的大理石粉。带着情绪的“跃”是一种决心：不敢大胆，也不敢犯错；作品的不完美和偶然性，见证了一种混杂的感受力。画面先建立幻象，再把它拆掉，或者用油画呈现一种随机的、像搜索引擎一样的联想。"
+        },
+        "exhibitions": [
+          {
+            "en": "Hidden Reflection: Works from Art Workers, ShanghART M50 and SUHE HAUS, Shanghai, 2024",
+            "zh": "Hidden Reflection: Works from Art Workers，香格纳 M50 与 SUHE HAUS，上海，2024"
+          }
+        ],
+        "plates": [
+          "cable-temple-leap-01",
+          "cable-temple-leap-02",
+          "cable-temple-leap-03"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "cable-temple-leap-01",
+        "aspectHint": 0.759
       },
       {
-        id: 'black-gold-politic-36',
-        catalogId: 'HQS-2024-07',
-        year: 2024,
-        title: { en: 'Black Gold Politic (Tunnel)', zh: '黑金政治（隧洞）' },
-        subtitle: { en: 'Subterranean performance documentation', zh: '地下通道行为记录' },
-        category: 'Moving Image',
-        series: 'Unrealised Beings',
-        medium: { en: 'Film still / archival print', zh: '影像静帧 / 典藏输出' },
-        imageKey: 'blackGold36',
-        aspectHint: 1.25,
-        statement: {
-          en: 'Gold-leaf figure seated along the axial symmetry of an underground vault.',
-          zh: '贴金形体静坐于拱形通道轴线中的空间记录。',
+        "id": "the-ten",
+        "catalogId": "HQS-2024-04",
+        "year": 2024,
+        "title": {
+          "en": "The Ten (10)",
+          "zh": "The Ten (10)"
         },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on calcium, silicon and aluminium",
+          "zh": "钙、硅、铝基底上油彩"
+        },
+        "dimensions": "150 × 180 cm",
+        "statement": {
+          "en": "The literal rivens and glitches in the painting; the vulnerable situatedness in the here and now. A brave attempt in understanding the digitally converted and regenerated historical space with architectural imagination. The plates include scenes from the making of the piece.",
+          "zh": "画面里真实的裂痕与故障，对应此时此地脆弱的处境。这是一次大胆的尝试：以建筑的想象去理解被数字转换、再生成的历史空间。图版中包括这件作品的部分制作现场。"
+        },
+        "exhibitions": [
+          {
+            "en": "Hidden Reflection: Works from Art Workers, ShanghART M50 and SUHE HAUS, Shanghai, 2024",
+            "zh": "Hidden Reflection: Works from Art Workers，香格纳 M50 与 SUHE HAUS，上海，2024"
+          }
+        ],
+        "plates": [
+          "the-ten-01",
+          "the-ten-02",
+          "the-ten-03"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "the-ten-01",
+        "aspectHint": 0.795
       },
       {
-        id: 'cable-temple-installation',
-        catalogId: 'HQS-2023-08',
-        year: 2023,
-        title: { en: 'Cable Temple (Installation)', zh: '缆索神殿（装置）' },
-        subtitle: { en: 'Timber loft & wall reliquary', zh: '木构阁楼与壁龛装置' },
-        category: 'Installation',
-        series: 'Curatorial Practice',
-        medium: { en: 'Spatial installation & archival photograph', zh: '空间装置与摄影记录' },
-        imageKey: 'cableTempleInst',
-        aspectHint: 1.35,
-        statement: {
-          en: 'Architectural threshold pairing vernacular joinery with a recessed sanctuary frame.',
-          zh: '将木构栏杆与壁龛影像并置的场域装置。',
+        "id": "the-rise-of-new-forces",
+        "catalogId": "HQS-2022-01",
+        "year": 2022,
+        "title": {
+          "en": "The Rise of New Forces",
+          "zh": "The Rise of New Forces"
         },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "H 1000 × W 800 mm",
+        "statement": {
+          "en": "The indifferent figures stood behind the mother, celebrating the implied danger and aggression of the new power. Accouchement is a state where females urge and surrender their power at the same time. The hesitant fingers, concerned face, and vacant eyes are the most immediate response when sensing the threat. The fear of newcomers, replacement and new forces arouse restlessness. After all, obscure sorrow and latent hollowness are the reapings of the unjustified power.",
+          "zh": "冷漠的人物站在母亲身后，庆祝新力量暗含的危险与攻击性。分娩是女性同时发力与交出力量的状态。迟疑的手指、担忧的面孔和空洞的眼神，是察觉到威胁时最直接的反应。对新来者、被取代和新力量的恐惧引发不安。说到底，隐约的悲伤和潜藏的空虚，是不正当的权力所收获的东西。"
+        },
+        "exhibitions": [
+          {
+            "en": "Thingness of Things, TENET, 4 Princelet Street, London, 2024",
+            "zh": "Thingness of Things，TENET，伦敦 4 Princelet Street，2024"
+          }
+        ],
+        "plates": [
+          "the-rise-of-new-forces-01",
+          "the-rise-of-new-forces-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "the-rise-of-new-forces-01",
+        "aspectHint": 0.799
       },
       {
-        id: 'thingness-of-things',
-        catalogId: 'TENET-2026-01',
-        year: 2026,
-        title: { en: 'Thingness of Things', zh: '物之物性' },
-        subtitle: { en: '4 Princelet Street, London', zh: '伦敦 Princelet 街 4 号' },
-        category: 'Curatorial Projects',
-        series: 'TENET',
-        medium: { en: 'Group exhibition & spatial archive', zh: '群展与空间档案' },
-        imageKey: 'cableTempleInst',
-        aspectHint: 1.3,
-        statement: {
-          en: 'Exhibition at a Grade-II listed Georgian house with Rut Blees Luxemburg, P.R. Patterson, Jia En Cai, Til Han Qingshan, and Zhiliang Jin.',
-          zh: '于伦敦二级保护乔治亚住宅举办的展览，汇集多位艺术家与设计师的跨媒材实践。',
+        "id": "the-great-tamer",
+        "catalogId": "HQS-2022-02",
+        "year": 2022,
+        "title": {
+          "en": "The Great Tamer",
+          "zh": "The Great Tamer"
         },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "H 1270 × W 1080 mm",
+        "plates": [
+          "the-great-tamer-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "the-great-tamer-01",
+        "aspectHint": 0.849
       },
       {
-        id: 'shophouse-programme',
-        catalogId: 'SH-2022-01',
-        year: 2022,
-        title: { en: 'THE SHOPHOUSE Archive', zh: 'THE SHOPHOUSE 档案' },
-        subtitle: { en: 'Hong Kong curatorial lineage', zh: '香港策展脉络' },
-        category: 'Exhibitions',
-        series: 'THE SHOPHOUSE',
-        medium: { en: 'Curatorial documentation', zh: '策展文献' },
-        imageKey: 'accouchement',
-        aspectHint: 1.1,
-        statement: {
-          en: 'Foundational exhibition and publishing context preceding TENET spatial research.',
-          zh: '衔接 TENET 空间研究前的展览与出版脉络。',
+        "id": "birds-born-in-cage",
+        "catalogId": "HQS-2022-03",
+        "year": 2022,
+        "title": {
+          "en": "Birds born in cage thinking flying is the illness",
+          "zh": "Birds born in cage thinking flying is the illness"
         },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on linen",
+          "zh": "亚麻布面油画"
+        },
+        "dimensions": "H 850 × W 750 mm",
+        "plates": [
+          "birds-born-in-cage-01",
+          "birds-born-in-cage-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "birds-born-in-cage-01",
+        "aspectHint": 0.892
       },
       {
-        id: 'lidar-protocol',
-        catalogId: 'TENET-2026-02',
-        year: 2026,
-        title: { en: 'Point-Cloud Preservation Notes', zh: '点云保存笔记' },
-        subtitle: { en: 'Spatial capture methodology', zh: '空间采集方法论' },
-        category: 'Research',
-        series: 'TENET',
-        medium: { en: 'LiDAR & architectural notes', zh: '激光扫描与建筑笔记' },
-        imageKey: 'blackGold36',
-        aspectHint: 1.3,
-        statement: {
-          en: 'Methodological notes on recording domestic interiors and temporary installations.',
-          zh: '记录住宅室内与临时展场几何结构的笔记。',
+        "id": "cable-temple",
+        "catalogId": "HQS-2022-04",
+        "year": 2022,
+        "title": {
+          "en": "Cable Temple",
+          "zh": "Cable Temple"
         },
+        "category": "Photography",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Hand print, wooden round-edge frame",
+          "zh": "手工冲印，圆角木框"
+        },
+        "dimensions": "H 300 × W 400 mm",
+        "edition": "Edition 1/8 + 1 AP",
+        "exhibitions": [
+          {
+            "en": "Thingness of Things, TENET, 4 Princelet Street, London, 2024",
+            "zh": "Thingness of Things，TENET，伦敦 4 Princelet Street，2024"
+          }
+        ],
+        "plates": [
+          "cable-temple-01",
+          "cable-temple-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "cable-temple-01",
+        "aspectHint": 1.499
       },
       {
-        id: 'press-dossier-2026',
-        catalogId: 'PR-2026-01',
-        year: 2026,
-        title: { en: 'Press & Exhibition Index (2026)', zh: '媒体与展览索引（2026）' },
-        subtitle: { en: 'Selected institutional records', zh: '机构与媒体记录索引' },
-        category: 'Press',
-        series: 'Curatorial Practice',
-        medium: { en: 'Archival index', zh: '档案索引' },
-        imageKey: 'birds01',
-        aspectHint: 0.9,
-        statement: {
-          en: 'Consolidated index of reviews, catalogues, and exhibition notices.',
-          zh: '评论、画册与展讯的综合索引记录。',
+        "id": "black-gold-politics",
+        "catalogId": "HQS-2022-05",
+        "year": 2022,
+        "title": {
+          "en": "Black Gold Politics",
+          "zh": "黑金"
         },
+        "category": "Photography",
+        "series": "Unrealised Beings",
+        "statement": {
+          "en": "In the recent attempt, Black, Gold Politic, I try to create a syntax for an opening to address issues in the power dynamic contexts and personal experience of it. ‘How one is charged with power and status, what is coded what is not’. By reinserting myself into the enmeshment with a checkerboard-liked matrix, seeing my position in this society and dynamic identities always in flux and aggressively shift from groundedness experiences, power, and roles that registered and sublate within this nexus. How this collective network relates to future memories and irresistible growth is the subject that my practice engaged in.",
+          "zh": "维持某种特定身份的和作为女性的形象，无法避免形成了枷锁，被裹挟于其中。在“黑金”摄像作品中，棋盘格图案本意指绝对的权威，身入其中，被权利和特权滋养的同时，也被限制，被笼罩在这样巨大的网中，在其中生长但也被固化。通过穿梭于棋盘式的矩阵中，我的躯体破坏了图像原有的定律，试图打破默守的束缚，剥去克制，照见自己的浅薄与深刻。看到自我在这个社会中的位置和流动的身份，以及如何交错，变态，产生皱折，重新看待关系中角色转变。"
+        },
+        "plates": [
+          "black-gold-politics-01",
+          "black-gold-politics-02",
+          "black-gold-politics-03",
+          "black-gold-politics-04",
+          "black-gold-politics-05"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "medium": {
+          "en": "",
+          "zh": ""
+        },
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "black-gold-politics-01",
+        "aspectHint": 1.332
       },
+      {
+        "id": "reverse-perspective",
+        "catalogId": "HQS-2019-01",
+        "year": 2019,
+        "title": {
+          "en": "Reverse Perspective",
+          "zh": "Reverse Perspective"
+        },
+        "category": "Photography",
+        "series": "Unrealised Beings",
+        "plates": [
+          "reverse-perspective-01",
+          "reverse-perspective-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "medium": {
+          "en": "",
+          "zh": ""
+        },
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "reverse-perspective-01",
+        "aspectHint": 1.333
+      },
+      {
+        "id": "untitled-photographs",
+        "catalogId": "HQS-ND-06",
+        "year": "",
+        "title": {
+          "en": "Untitled photographs",
+          "zh": "无题摄影"
+        },
+        "category": "Photography",
+        "series": "Unrealised Beings",
+        "plates": [
+          "untitled-photograph-01",
+          "untitled-photograph-02",
+          "untitled-photograph-03",
+          "untitled-photograph-04",
+          "untitled-photograph-05",
+          "untitled-photograph-06",
+          "untitled-photograph-07"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "medium": {
+          "en": "",
+          "zh": ""
+        },
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "untitled-photograph-01",
+        "aspectHint": 1.051
+      },
+      {
+        "id": "jing-unrealised-being",
+        "catalogId": "HQS-2023-01",
+        "year": 2023,
+        "title": {
+          "en": "井 unrealised being",
+          "zh": "井 unrealised being"
+        },
+        "subtitle": {
+          "en": "Artist's book",
+          "zh": "艺术家书"
+        },
+        "category": "Publications",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Photographs, design and hand-binding by hand",
+          "zh": "摄影、设计与手工装帧"
+        },
+        "statement": {
+          "en": "Combining blossoms from the artist’s place of birth with images made on the road, these pages attend to instants of felt absence in convivial, thronged spaces — the figure staged like an actor, animated by the mise-en-scène.",
+          "zh": "书中把艺术家出生地的花与旅途中拍下的影像放在一起，留意那些在热闹、拥挤的场合里感到缺席的瞬间。画面中的人像演员一样被安排，由场景调度带动。"
+        },
+        "plates": [
+          "jing-unrealised-being-01",
+          "jing-unrealised-being-02"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "jing-unrealised-being-01",
+        "aspectHint": 0.75
+      },
+      {
+        "id": "revenant",
+        "catalogId": "HQS-2020-11",
+        "year": 2020,
+        "title": {
+          "en": "Revenant",
+          "zh": "Revenant"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "34 × 46 cm",
+        "plates": [
+          "revenant-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "revenant-01",
+        "aspectHint": 1.333
+      },
+      {
+        "id": "webbed-glove",
+        "catalogId": "HQS-2021-12",
+        "year": 2021,
+        "title": {
+          "en": "Webbed Glove",
+          "zh": "Webbed Glove"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Watercolour on wood panel",
+          "zh": "木板水彩"
+        },
+        "dimensions": "",
+        "plates": [
+          "webbed-glove-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "webbed-glove-01",
+        "aspectHint": 0.75
+      },
+      {
+        "id": "aqua",
+        "catalogId": "HQS-2020-13",
+        "year": 2020,
+        "title": {
+          "en": "Aqua",
+          "zh": "Aqua"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "40 × 30 cm",
+        "plates": [
+          "aqua-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "aqua-01",
+        "aspectHint": 1.0
+      },
+      {
+        "id": "samsara",
+        "catalogId": "HQS-2020-14",
+        "year": 2020,
+        "title": {
+          "en": "Samsara",
+          "zh": "Samsara"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "50 × 60",
+        "plates": [
+          "samsara-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "samsara-01",
+        "aspectHint": 1.168
+      },
+      {
+        "id": "estrangement",
+        "catalogId": "HQS-2020-15",
+        "year": 2020,
+        "title": {
+          "en": "Estrangement",
+          "zh": "Estrangement"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "40 × 50 cm",
+        "plates": [
+          "estrangement-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "estrangement-01",
+        "aspectHint": 1.0
+      },
+      {
+        "id": "untitled-2020-i",
+        "catalogId": "HQS-2020-16",
+        "year": 2020,
+        "title": {
+          "en": "Untitled",
+          "zh": "无题"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "40 × 50",
+        "plates": [
+          "untitled-2020-01"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "untitled-2020-01",
+        "aspectHint": 1.0
+      },
+      {
+        "id": "untitled-2020-ii",
+        "catalogId": "HQS-2020-17",
+        "year": 2020,
+        "title": {
+          "en": "Untitled",
+          "zh": "无题"
+        },
+        "category": "Painting & Drawing",
+        "series": "Unrealised Beings",
+        "medium": {
+          "en": "Oil on canvas",
+          "zh": "布面油画"
+        },
+        "dimensions": "40 × 50 cm",
+        "plates": [
+          "untitled-2020-02"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "imageKey": "untitled-2020-02",
+        "aspectHint": 1.25
+      },
+      {
+        "id": "thingness-of-things",
+        "catalogId": "TENET-2024-01",
+        "year": 2024,
+        "title": {
+          "en": "Thingness of Things",
+          "zh": "Thingness of Things"
+        },
+        "subtitle": {
+          "en": "TENET, 4 Princelet Street, London, 29 March – 4 April 2024",
+          "zh": "TENET，伦敦 4 Princelet Street，2024 年 3 月 29 日至 4 月 4 日"
+        },
+        "category": "Curatorial Projects",
+        "series": "TENET",
+        "medium": {
+          "en": "Group exhibition, live programme and spatial archive",
+          "zh": "群展、现场活动与空间档案"
+        },
+        "statement": {
+          "en": "TENET’s inaugural exhibition, presented in an empty Grade II listed Georgian house in Spitalfields. It brought together five artists and designers, Rut Blees Luxemburg, P.R. Patterson, J E CAI (Jia En Cai), Til Han Qingshan and Zhiliang Jin, across painting, sculpture, photography and fashion design, in discourse with both space and time. Thingness of Things emerged as a quest for slowing down and for withdrawing ourselves from inertia. Delving into the realm of embodied thinking, the exhibition presented the accretion, application and spontaneous growth in the works and practices of the artists and designers.",
+          "zh": "TENET 的首个展览，在 Spitalfields 一座空置的二级保护（Grade II）乔治时期住宅中举行。展览汇集五位艺术家与设计师：Rut Blees Luxemburg、P.R. Patterson、J E CAI（蔡佳恩）、韩青杉和金智亮，作品横跨绘画、雕塑、摄影与服装设计，与空间和时间对话。展览试图放慢脚步，让我们从惯性中抽身；它进入具身思考的领域，呈现艺术家与设计师作品和实践中的累积、运用与自发生长。"
+        },
+        "credits": {
+          "en": "Curated by TENET, Han Qingshan. Installation photographs: TENET.",
+          "zh": "策展：TENET，韩青杉。现场照片：TENET。"
+        },
+        "links": [
+          {
+            "label": "thetenet.org",
+            "url": "https://thetenet.org"
+          },
+          {
+            "label": "Online 3D walkthrough (Matterport)",
+            "url": "https://my.matterport.com/show/?m=LGQwRYiNm7K"
+          },
+          {
+            "label": "Point cloud film and images (Dropbox)",
+            "url": "https://www.dropbox.com/scl/fo/fqp3cw45wyjv3enycxvs1/ACaAnqpnwa2MqVOP5eQp4sM?rlkey=hndd18md4ta91f1cyluy0812t&dl=0"
+          },
+          {
+            "label": "ArtRabbit listing",
+            "url": "https://www.artrabbit.com/events/thingness-of-things-2024"
+          },
+          {
+            "label": "Artist interviews (Vimeo)",
+            "url": "https://vimeo.com/user216177428"
+          }
+        ],
+        "plates": [
+          "thingness-of-things-01",
+          "thingness-of-things-02",
+          "thingness-of-things-03",
+          "thingness-of-things-04",
+          "thingness-of-things-05",
+          "thingness-of-things-06",
+          "thingness-of-things-07",
+          "thingness-of-things-08",
+          "thingness-of-things-09"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "imageKey": "thingness-of-things-01",
+        "aspectHint": 1.776
+      },
+      {
+        "id": "point-cloud-film",
+        "catalogId": "TENET-2024-02",
+        "year": 2024,
+        "title": {
+          "en": "Point Cloud Film",
+          "zh": "点云影像"
+        },
+        "subtitle": {
+          "en": "LiDAR archive of 4 Princelet Street",
+          "zh": "4 Princelet Street 的 LiDAR 档案"
+        },
+        "category": "Research",
+        "series": "TENET",
+        "medium": {
+          "en": "LiDAR point-cloud film and open dataset",
+          "zh": "LiDAR 点云影像与开放数据集"
+        },
+        "statement": {
+          "en": "Captured through high-resolution LiDAR scanning of 4 Princelet Street, this film reconstructs the architecture of the exhibition Thingness of Things as a dense point cloud environment. The moving image translates material surfaces and traces of time into a digital spatial experience, an ephemeral landscape where memory, data and light coexist. The scan, made with architects from the Architectural Association, captures both the building and the exhibition, and has been released as an open-access dataset.",
+          "zh": "以高解析度 LiDAR 扫描技术对 4 Princelet Street 进行测绘，本影像将展览的建筑结构重建为一个密集的点云空间环境。在这个流动的影像中，物质表面与时间痕迹被转化为数位的空间体验，一个记忆、数据与光共存的瞬逝地景。与伦敦建筑联盟学院（Architectural Association, AA）的建筑师合作，整座建筑以高保真 LiDAR 扫描技术进行测绘，生成了精密的点云档案，完整捕捉了建筑结构与展览细节。此数位记录现已以开放存取资料集形式发布。"
+        },
+        "credits": {
+          "en": "Film produced by TENET in collaboration with the AA Digital Architecture Unit (2024).",
+          "zh": "影片由 TENET 与 AA Digital Architecture Unit 合作制作（2024）。"
+        },
+        "links": [
+          {
+            "label": "Point Cloud Film (Vimeo)",
+            "url": "https://vimeo.com/937707857"
+          },
+          {
+            "label": "Online 3D walkthrough (Matterport)",
+            "url": "https://my.matterport.com/show/?m=LGQwRYiNm7K"
+          },
+          {
+            "label": "Point cloud film and images (Dropbox)",
+            "url": "https://www.dropbox.com/scl/fo/fqp3cw45wyjv3enycxvs1/ACaAnqpnwa2MqVOP5eQp4sM?rlkey=hndd18md4ta91f1cyluy0812t&dl=0"
+          }
+        ],
+        "plates": [
+          "point-cloud-film-01",
+          "point-cloud-film-02",
+          "point-cloud-film-03",
+          "point-cloud-film-04"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "imageKey": "point-cloud-film-01",
+        "aspectHint": 2.317
+      },
+      {
+        "id": "life-of-maintenance",
+        "catalogId": "TENET-2024-03",
+        "year": 2024,
+        "title": {
+          "en": "Life of Maintenance",
+          "zh": "Life of Maintenance"
+        },
+        "subtitle": {
+          "en": "Documentary for Thingness of Things",
+          "zh": "Thingness of Things 纪录片"
+        },
+        "category": "Curatorial Projects",
+        "series": "TENET",
+        "medium": {
+          "en": "Documentary film",
+          "zh": "纪录片"
+        },
+        "statement": {
+          "en": "For Thingness of Things, documentary filmmaker Holli Xue followed the five artists living and working in the UK across a full day of studio visits and daily life. The film documents how each artist balances creation and survival, how they navigate the UK art ecology, and how their material practices are shaped by working in a foreign cultural environment.",
+          "zh": "为 Thingness of Things，纪录片导演 Holli Xue 用一整天跟拍五位在英国生活和创作的艺术家，包括工作室探访和日常生活。影片记录他们如何在创作与生存之间取得平衡，如何在英国的艺术生态中摸索，以及身处异国文化环境如何塑造他们的材料实践。"
+        },
+        "credits": {
+          "en": "Produced by TENET in collaboration with Holli Xue.",
+          "zh": "由 TENET 与 Holli Xue 合作制作。"
+        },
+        "links": [
+          {
+            "label": "Watch the film (Dropbox)",
+            "url": "https://www.dropbox.com/scl/fi/xt0x9xvv6sw3cmns6cqbu/Life_of_Maintenance-1080p.mp4?rlkey=7akxw5ellkw4871foa6fcnpxw&dl=0"
+          },
+          {
+            "label": "TENET on Vimeo",
+            "url": "https://vimeo.com/user216177428"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "je-cai-ykk",
+        "catalogId": "TENET-2026-01",
+        "year": 2026,
+        "title": {
+          "en": "J E CAI at YKK London Showroom",
+          "zh": "J E CAI at YKK London Showroom"
+        },
+        "subtitle": {
+          "en": "154 Commercial Street, London, 22 April – 29 May 2026",
+          "zh": "伦敦 154 Commercial Street，2026 年 4 月 22 日至 5 月 29 日"
+        },
+        "category": "Curatorial Projects",
+        "series": "TENET",
+        "medium": {
+          "en": "Window display and exhibition, supported by TENET",
+          "zh": "橱窗展示与展览，TENET 支持"
+        },
+        "statement": {
+          "en": "Through TENET, Han supported the presentation of J E CAI’s modular fashion collection at the YKK London Showroom, working with the designer, Kei Kagami and the showroom team on coordination, interpretation, communications, audience outreach and photographic documentation.",
+          "zh": "韩青杉通过 TENET 支持 J E CAI 模块化服装系列在 YKK 伦敦展厅的展出，与设计师、Kei Kagami 和展厅团队合作，负责协调、展览阐释、传播、观众拓展和摄影记录。"
+        },
+        "links": [
+          {
+            "label": "YKK London Showroom",
+            "url": "https://ykklondonshowroom.com"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "the-shophouse",
+        "catalogId": "SH-2020-01",
+        "year": 2020,
+        "title": {
+          "en": "THE SHOPHOUSE",
+          "zh": "THE SHOPHOUSE"
+        },
+        "subtitle": {
+          "en": "4 Second Lane, Tai Hang, Hong Kong, 2020–2022",
+          "zh": "香港大坑第二巷 4 号，2020–2022"
+        },
+        "category": "Curatorial Projects",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Exhibition and social space",
+          "zh": "展览与社交空间"
+        },
+        "statement": {
+          "en": "THE SHOPHOUSE opened in Tai Hang, Hong Kong, in 2020, following the restoration of a five-storey pre-war tong lau by UNVEIL LIMITED. Combining heritage revitalisation with a commitment to the local community, it worked as a nexus connecting art and cultural practitioners from many regions, with a gallery, study, storage room and pantry across its floors.",
+          "zh": "THE SHOPHOUSE 于 2020 年在香港大坑开幕，由 UNVEIL LIMITED 修复一栋五层的战前唐楼而成。空间结合活化古迹与对本地社群的关注，成为连结多地艺术与文化从业者的枢纽，各层设有画廊、书房、储藏室和茶水间。"
+        },
+        "exhibitions": [
+          {
+            "en": "2022  Another Asian Artist",
+            "zh": "2022  Another Asian Artist",
+            "url": "https://www.theshophouse.hk/exhibitions/another-asian-artist/"
+          },
+          {
+            "en": "2022  Dakini: Zhang Ji solo exhibition",
+            "zh": "2022  Dakini: Zhang Ji solo exhibition",
+            "url": "https://www.theshophouse.hk/exhibitions/dakini/"
+          },
+          {
+            "en": "2022  GRUE: Minku Kim, Ben Edmunds, Yves Scherer",
+            "zh": "2022  GRUE: Minku Kim, Ben Edmunds, Yves Scherer",
+            "url": "https://www.theshophouse.hk/exhibitions/grue/"
+          },
+          {
+            "en": "2021  m_moriabc, The Representation of a Failure / To be Discussed, Maurizio Altieri",
+            "zh": "2021  m_moriabc, The Representation of a Failure / To be Discussed, Maurizio Altieri",
+            "url": "https://www.theshophouse.hk/exhibitions/the-representation-of-a-failure-to-be-discussed/"
+          },
+          {
+            "en": "2021  I & ME, group show during Art Basel Hong Kong",
+            "zh": "2021  I & ME, group show during Art Basel Hong Kong",
+            "url": "https://www.theshophouse.hk/exhibitions/i-the-me/"
+          },
+          {
+            "en": "2021  Perspective Parallel: Zhao Zhao and Yang Bodu",
+            "zh": "2021  Perspective Parallel: Zhao Zhao and Yang Bodu",
+            "url": "https://www.theshophouse.hk/exhibitions/perspective-parallel/"
+          },
+          {
+            "en": "2021  Lucid Dreaming",
+            "zh": "2021  Lucid Dreaming",
+            "url": "https://hypebeast.com/2021/3/the-shophouse-lucid-dreaming-exhbition-jochen-holz-louis-philo-info"
+          },
+          {
+            "en": "2021  Mug-Cup: A Thirty-Year Retrospective by Steve Harrison",
+            "zh": "2021  Mug-Cup: A Thirty-Year Retrospective by Steve Harrison",
+            "url": ""
+          },
+          {
+            "en": "2021  POMODORO: Joy BC and Chris Rhodes",
+            "zh": "2021  POMODORO: Joy BC and Chris Rhodes",
+            "url": ""
+          },
+          {
+            "en": "2020  Martin Margiela: In His Own Words",
+            "zh": "2020  Martin Margiela: In His Own Words",
+            "url": ""
+          },
+          {
+            "en": "2020  Carson Terry, Jiksap and Nik Ramage",
+            "zh": "2020  Carson Terry, Jiksap and Nik Ramage",
+            "url": ""
+          },
+          {
+            "en": "2020  HAPPINESS™, Ben Edmunds",
+            "zh": "2020  HAPPINESS™, Ben Edmunds",
+            "url": "https://www.theshophouse.hk/exhibitions/happiness/"
+          },
+          {
+            "en": "2020  The Taste of Cups, Steve Harrison",
+            "zh": "2020  The Taste of Cups, Steve Harrison",
+            "url": ""
+          }
+        ],
+        "credits": {
+          "en": "Han Qingshan: Co-Founder, Curator, 2019–2022. Photographs © UNVEIL LTD 2020.",
+          "zh": "韩青杉：联合创办人、策展人，2019–2022。照片 © UNVEIL LTD 2020。"
+        },
+        "links": [
+          {
+            "label": "theshophouse.hk",
+            "url": "https://www.theshophouse.hk/exhibitions/happiness/"
+          },
+          {
+            "label": "Hypebeast: THE SHOPHOUSE opens (2020)",
+            "url": "https://hypebeast.com/2020/5/the-shophouse-hong-kong-unveil-ltd-tai-hang-opening"
+          }
+        ],
+        "plates": [
+          "the-shophouse-01",
+          "the-shophouse-02",
+          "the-shophouse-03",
+          "the-shophouse-04",
+          "the-shophouse-05",
+          "the-shophouse-06",
+          "the-shophouse-07",
+          "the-shophouse-08"
+        ],
+        "dimensions": "",
+        "edition": "",
+        "imageKey": "the-shophouse-01",
+        "aspectHint": 0.75
+      },
+      {
+        "id": "another-asian-artist",
+        "catalogId": "SH-2022-01",
+        "year": 2022,
+        "title": {
+          "en": "Another Asian Artist",
+          "zh": "Another Asian Artist"
+        },
+        "subtitle": {
+          "en": "THE SHOPHOUSE, Hong Kong, 5 May – 19 June 2022",
+          "zh": "香港 THE SHOPHOUSE，2022 年 5 月 5 日至 6 月 19 日"
+        },
+        "category": "Curatorial Projects",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Group exhibition",
+          "zh": "群展"
+        },
+        "statement": {
+          "en": "A group exhibition of Asian artists, curated with invited curators Taku Santiago Sato (Japan), Sungah Serena Choo (South Korea) and Yang Jian (China), with an accompanying panel, In Conversation with Daoju.",
+          "zh": "亚洲艺术家群展，与受邀策展人 Taku Santiago Sato（日本）、Sungah Serena Choo（韩国）和杨健（中国）共同策划，并举办座谈 In Conversation with Daoju。"
+        },
+        "links": [
+          {
+            "label": "THE SHOPHOUSE: exhibition page",
+            "url": "https://www.theshophouse.hk/exhibitions/another-asian-artist/"
+          },
+          {
+            "label": "THE SHOPHOUSE: In Conversation with Daoju",
+            "url": "https://www.theshophouse.hk/features/in-conversation-with-daoju-another-asian-artist/"
+          },
+          {
+            "label": "Hypebeast: Hong Kong Art Week 2022",
+            "url": "https://hypebeast.com/2022/5/hypeart-hong-kong-art-week-2022-galleries"
+          },
+          {
+            "label": "Lifestyle Asia",
+            "url": "https://www.lifestyleasia.com/hk/culture/art/best-art-exhibitions-hong-kong-june/"
+          },
+          {
+            "label": "Galleries Gal",
+            "url": "https://www.galleriesgal.com/calendar/another-asian-artist-at-the-shophouse"
+          },
+          {
+            "label": "Video (Vimeo)",
+            "url": "https://vimeo.com/719525625"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "lucid-dreaming",
+        "catalogId": "SH-2021-01",
+        "year": 2021,
+        "title": {
+          "en": "Lucid Dreaming",
+          "zh": "Lucid Dreaming"
+        },
+        "subtitle": {
+          "en": "THE SHOPHOUSE, Hong Kong, 11 March – 11 April 2021",
+          "zh": "香港 THE SHOPHOUSE，2021 年 3 月 11 日至 4 月 11 日"
+        },
+        "category": "Curatorial Projects",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Group exhibition",
+          "zh": "群展"
+        },
+        "statement": {
+          "en": "Works by Jochen Holz and Louis Philo, with Objects & Sounds, exploring alternative realities through glasswork, soundscapes and digital art.",
+          "zh": "展出 Jochen Holz 与 Louis Philo 的作品，并与 Objects & Sounds 合作，通过玻璃、声音景观和数字艺术探索另一种现实。"
+        },
+        "links": [
+          {
+            "label": "Hypebeast (2021)",
+            "url": "https://hypebeast.com/2021/3/the-shophouse-lucid-dreaming-exhbition-jochen-holz-louis-philo-info"
+          },
+          {
+            "label": "Objects & Sounds",
+            "url": "https://www.objectsandsounds.com/elevating-the-everyday-with-alex-chan-of-the-shophouse/"
+          },
+          {
+            "label": "Obscura Magazine",
+            "url": "https://www.obscura-magazine.com/all/columns/slow-stitch/the-shophouse/"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "unveil-limited",
+        "catalogId": "UNV-2019-01",
+        "year": 2019,
+        "title": {
+          "en": "UNVEIL LIMITED",
+          "zh": "UNVEIL LIMITED"
+        },
+        "subtitle": {
+          "en": "Hong Kong, 2019–2021",
+          "zh": "香港，2019–2021"
+        },
+        "category": "Curatorial Projects",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Exhibitions and production",
+          "zh": "展览与制作"
+        },
+        "statement": {
+          "en": "UNVEIL LIMITED was established in Hong Kong in 2019. That year, during Art Basel Hong Kong, it produced Abstract Compass, the first solo exhibition in Hong Kong of Futura (Lenny McGurr), with Danysz Gallery, as well as StickyMonger’s solo exhibition Parallel Universe. Its exhibition work also includes 15YearsOfAitorThroupStudio at K11 (2021).",
+          "zh": "UNVEIL LIMITED（发现有限公司）于 2019 年在香港成立。同年香港巴塞尔艺术展期间，与 Danysz Gallery 出品 Futura（Lenny McGurr）的香港首次个展 Abstract Compass，以及 StickyMonger 个展 Parallel Universe。参与制作的展览还包括在 K11 的 15YearsOfAitorThroupStudio（2021）。"
+        },
+        "credits": {
+          "en": "Han Qingshan: Co-Founder of Unveil Limited Ltd.",
+          "zh": "韩青杉：Unveil Limited Ltd 联合创办人。"
+        },
+        "exhibitions": [
+          {
+            "en": "2021  15YearsOfAitorThroupStudio, K11 Art Foundation",
+            "zh": "2021  15YearsOfAitorThroupStudio, K11 Art Foundation"
+          },
+          {
+            "en": "2019  HONG KONG IS ART, with MOViE MOViE Life is Art Festival",
+            "zh": "2019  HONG KONG IS ART, with MOViE MOViE Life is Art Festival"
+          },
+          {
+            "en": "2019  Parallel Universe, StickyMonger, Space 27",
+            "zh": "2019  Parallel Universe, StickyMonger, Space 27"
+          },
+          {
+            "en": "2019  Abstract Compass, Futura, with Danysz Gallery",
+            "zh": "2019  Abstract Compass, Futura, with Danysz Gallery"
+          }
+        ],
+        "links": [
+          {
+            "label": "Hypebeast: 15YearsOfAitorThroupStudio",
+            "url": "https://hypebeast.com/2022/1/unveil-limited-ink-15yearsofaitorthroupstudio-pop-up-exhibition-inside-look-info"
+          },
+          {
+            "label": "Hypebeast: Futura, Abstract Compass (2019)",
+            "url": "https://hypebeast.com/2019/3/futura-abstract-compass-danysz-gallery-exhibition-hong-kong"
+          },
+          {
+            "label": "Hypebeast: StickyMonger, Parallel Universe (2019)",
+            "url": "https://hypebeast.com/2019/5/stickymonger-parallel-universe-hong-kong-exhibition"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "the-shophouse-newspaper",
+        "catalogId": "SH-2020-02",
+        "year": 2020,
+        "title": {
+          "en": "THE SHOPHOUSE Newspaper, Issue 1",
+          "zh": "THE SHOPHOUSE 报纸，第一期"
+        },
+        "category": "Publications",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Newspaper",
+          "zh": "报纸"
+        },
+        "statement": {
+          "en": "The first issue of THE SHOPHOUSE Newspaper, covering the inaugural exhibitions of May 2020 across the building’s floors: Pantry, Study, Storage and Gallery.",
+          "zh": "THE SHOPHOUSE 报纸第一期，介绍 2020 年 5 月开幕时各层的首批展览：Pantry、Study、Storage 和 Gallery。"
+        },
+        "credits": {
+          "en": "© UNVEIL LTD 2020",
+          "zh": "© UNVEIL LTD 2020"
+        },
+        "plates": [
+          "the-shophouse-newspaper-01",
+          "the-shophouse-newspaper-02",
+          "the-shophouse-newspaper-03",
+          "the-shophouse-newspaper-04",
+          "the-shophouse-newspaper-05"
+        ],
+        "subtitle": {
+          "en": "",
+          "zh": ""
+        },
+        "dimensions": "",
+        "edition": "",
+        "exhibitions": [],
+        "links": [],
+        "imageKey": "the-shophouse-newspaper-01",
+        "aspectHint": 1.389
+      },
+      {
+        "id": "hidden-reflection",
+        "catalogId": "EX-2024-01",
+        "year": 2024,
+        "title": {
+          "en": "Hidden Reflection: Works from Art Workers",
+          "zh": "Hidden Reflection: Works from Art Workers"
+        },
+        "subtitle": {
+          "en": "ShanghART M50 and SUHE HAUS, Shanghai, 20 July – 14 September 2024",
+          "zh": "上海香格纳 M50 与 SUHE HAUS，2024 年 7 月 20 日至 9 月 14 日"
+        },
+        "category": "Exhibitions",
+        "series": "Exhibition History",
+        "medium": {
+          "en": "Group exhibition: Cable Temple, Leap! and The Ten (10)",
+          "zh": "群展：Cable Temple, Leap! 与 The Ten (10)"
+        },
+        "links": [
+          {
+            "label": "ShanghART: exhibition",
+            "url": "https://www.shanghartgallery.com/galleryarchive/exhibition.htm?exbId=17246"
+          },
+          {
+            "label": "Artforum art guide",
+            "url": "https://artguide.artforum.com/artguide/shanghart-shanghai-13660/hidden-reflection-works-from-art-workers-m50-235587"
+          },
+          {
+            "label": "MutualArt artist profile",
+            "url": "https://www.mutualart.com/Artist/Til-Han-Qingshan/C408468255096DA3"
+          },
+          {
+            "label": "Artist interview (WeChat)",
+            "url": "https://mp.weixin.qq.com/s/E60L3omozFLdm4dOXWDuBA"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "invited-worlds",
+        "catalogId": "EX-2024-02",
+        "year": 2024,
+        "title": {
+          "en": "Invited Worlds",
+          "zh": "Invited Worlds"
+        },
+        "subtitle": {
+          "en": "TJ Boulting, London, presented by Speiro Projects, 27 November – 8 December 2024",
+          "zh": "伦敦 TJ Boulting，Speiro Projects 呈现，2024 年 11 月 27 日至 12 月 8 日"
+        },
+        "category": "Exhibitions",
+        "series": "Exhibition History",
+        "medium": {
+          "en": "Group exhibition",
+          "zh": "群展"
+        },
+        "links": [
+          {
+            "label": "Speiro Projects",
+            "url": "https://www.speiroprojects.com/projects/invited-worlds"
+          },
+          {
+            "label": "ArtRabbit listing",
+            "url": "https://www.artrabbit.com/events/invited-worlds"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "welcome-to-the-uk",
+        "catalogId": "EX-2024-03",
+        "year": 2024,
+        "title": {
+          "en": "Welcome to the (UK)",
+          "zh": "Welcome to the (UK)"
+        },
+        "subtitle": {
+          "en": "Ugly Duck, 49 Tanner Street, London, 15–17 March 2024",
+          "zh": "伦敦 Ugly Duck，2024 年 3 月 15 日至 17 日"
+        },
+        "category": "Exhibitions",
+        "series": "Exhibition History",
+        "medium": {
+          "en": "Group exhibition",
+          "zh": "群展"
+        },
+        "credits": {
+          "en": "Curated and presented by Peggy, Jiaoyang and Wenxuan; hosted by Ugly Duck.",
+          "zh": "策展：Peggy、Jiaoyang、Wenxuan；Ugly Duck 主办。"
+        },
+        "links": [
+          {
+            "label": "Ugly Duck",
+            "url": "https://uglyduck.org.uk/event/welcome/"
+          },
+          {
+            "label": "ArtRabbit listing",
+            "url": "https://www.artrabbit.com/events/welcome-to-the-uk"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "the-paintbrush-of-nature",
+        "catalogId": "EX-2023-01",
+        "year": 2023,
+        "title": {
+          "en": "The Paintbrush of Nature",
+          "zh": "The Paintbrush of Nature"
+        },
+        "subtitle": {
+          "en": "Aperture Gallery, London, 23 June – 2 September 2023",
+          "zh": "伦敦 Aperture Gallery，2023 年 6 月 23 日至 9 月 2 日"
+        },
+        "category": "Exhibitions",
+        "series": "Exhibition History",
+        "medium": {
+          "en": "Group exhibition and artists’ talk (27 July 2023)",
+          "zh": "群展与艺术家座谈（2023 年 7 月 27 日）"
+        },
+        "credits": {
+          "en": "Curated by Sonoko Nakanishi and Bing Ye.",
+          "zh": "策展：Sonoko Nakanishi、Bing Ye。"
+        },
+        "links": [
+          {
+            "label": "Aperture Gallery",
+            "url": "https://www.apertureuk.com/aperture-gallery/exhibitions/past-exhibitions/the-paintbrush-of-nature-23-jun-2-sep-2023/"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "press-the-shophouse",
+        "catalogId": "PR-2020-01",
+        "year": 2020,
+        "title": {
+          "en": "THE SHOPHOUSE in the press",
+          "zh": "THE SHOPHOUSE 媒体报道"
+        },
+        "subtitle": {
+          "en": "Selected coverage, 2020–2023",
+          "zh": "部分报道，2020–2023"
+        },
+        "category": "Press",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Press",
+          "zh": "媒体报道"
+        },
+        "links": [
+          {
+            "label": "Hypebeast: THE SHOPHOUSE opens (2020)",
+            "url": "https://hypebeast.com/2020/5/the-shophouse-hong-kong-unveil-ltd-tai-hang-opening"
+          },
+          {
+            "label": "Hypebeast: inaugural exhibitions (2020)",
+            "url": "https://hypebeast.com/2020/6/the-shophouse-ben-edmunds-steve-harrison-postcard-teas-exhibition-spotlight-videos"
+          },
+          {
+            "label": "Monocle: Creative Hub",
+            "url": "https://monocle.com/magazine/brand-hong-kong/2020/creative-hub/"
+          },
+          {
+            "label": "Lifestyle Asia",
+            "url": "https://www.lifestyleasia.com/hk/culture/art/new-tai-hang-gallery-the-shophouse-introduces-unconventional-art-within-historic-walls/"
+          },
+          {
+            "label": "Design Anthology",
+            "url": "https://design-anthology.com/story/the-shophouse"
+          },
+          {
+            "label": "StreetArtNews",
+            "url": "https://streetartnews.net/2020/06/the-shophouse-by-unveil-limited-in-tai-hang-hong-kong.html"
+          },
+          {
+            "label": "Hypeart: not your typical white box (2023)",
+            "url": "https://hypeart.com/2023/2/the-shophouse-hong-kong-gallery-profile"
+          },
+          {
+            "label": "Obscura Magazine (2021)",
+            "url": "https://www.obscura-magazine.com/all/columns/slow-stitch/the-shophouse/"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "credits": {
+          "en": "",
+          "zh": ""
+        },
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      },
+      {
+        "id": "press-supper-club",
+        "catalogId": "PR-2024-01",
+        "year": 2024,
+        "title": {
+          "en": "Supper Club, Hong Kong",
+          "zh": "Supper Club，香港"
+        },
+        "subtitle": {
+          "en": "During Art Basel Hong Kong, March 2024",
+          "zh": "2024 年 3 月香港巴塞尔艺术展期间"
+        },
+        "category": "Press",
+        "series": "THE SHOPHOUSE",
+        "medium": {
+          "en": "Press",
+          "zh": "媒体报道"
+        },
+        "credits": {
+          "en": "Han Qingshan supported THE SHOPHOUSE’s curator on the project.",
+          "zh": "韩青杉在项目中协助 THE SHOPHOUSE 的策展人。"
+        },
+        "links": [
+          {
+            "label": "The New York Times",
+            "url": "https://www.nytimes.com/2024/03/21/arts/design/art-basel-hong-kong-alternatives.html"
+          },
+          {
+            "label": "ARTnews",
+            "url": "https://www.artnews.com/art-news/news/supper-club-hong-kong-alternative-art-fair-1234701181/"
+          },
+          {
+            "label": "The Art Newspaper",
+            "url": "https://www.theartnewspaper.com/2024/03/26/pop-up-supper-club-aims-to-make-art-in-hong-kong-more-accessible"
+          },
+          {
+            "label": "ArtAsiaPacific",
+            "url": "https://artasiapacific.com/news/weekly-news-roundup-february-9-2024"
+          },
+          {
+            "label": "South China Morning Post",
+            "url": "https://www.scmp.com/lifestyle/arts-culture/article/3254955/art-basel-hong-kong-week-new-supper-club-evening-event-promises-make-art-more-accessible"
+          },
+          {
+            "label": "Hypebeast",
+            "url": "https://hypebeast.com/2024/2/supper-club-hong-kong-announcement"
+          },
+          {
+            "label": "Larry's List",
+            "url": "https://www.larryslist.com/artmarket/features/12-must-sees-during-hong-kong-arts-month-2024/"
+          },
+          {
+            "label": "Lifestyle Asia",
+            "url": "https://www.lifestyleasia.com/hk/culture/supper-club-fringe-club-art-week-march-central-info/"
+          },
+          {
+            "label": "Tatler Asia",
+            "url": "https://www.tatlerasia.com/lifestyle/arts/tatler-guide-arts-month-kowloon-new-territories-2024"
+          },
+          {
+            "label": "The Value",
+            "url": "https://en.thevalue.com/articles/supper-club-interview-with-co-founders-and-curator"
+          },
+          {
+            "label": "Artouch",
+            "url": "https://artouch.com/art-news/content-136741.html"
+          }
+        ],
+        "dimensions": "",
+        "edition": "",
+        "statement": {
+          "en": "",
+          "zh": ""
+        },
+        "exhibitions": [],
+        "plates": [],
+        "imageKey": null,
+        "aspectHint": 1.0
+      }
     ];
 
     const CATEGORIES = [
@@ -858,7 +2785,7 @@
       'Moving Image',
       'Painting & Drawing',
       'Installation',
-      'Handscroll',
+      'Hanging Scroll',
       'Exhibitions',
       'Curatorial Projects',
       'Publications',
@@ -871,7 +2798,7 @@
       'Moving Image',
       'Painting & Drawing',
       'Installation',
-      'Handscroll',
+      'Hanging Scroll',
     ]);
 
     const I18N = {
@@ -886,7 +2813,7 @@
         catMovingImage: 'Moving Image',
         catPainting: 'Painting & Drawing',
         catInstallation: 'Installation',
-        catHandscroll: 'Handscroll',
+        catHandscroll: 'Hanging Scroll',
         catExhibitions: 'Exhibitions',
         catCuratorial: 'Curatorial Projects',
         catPublications: 'Publications',
@@ -922,7 +2849,7 @@
         catMovingImage: '动态影像',
         catPainting: '绘画与素描',
         catInstallation: '装置',
-        catHandscroll: '手卷',
+        catHandscroll: '挂轴',
         catExhibitions: '展览',
         catCuratorial: '策展项目',
         catPublications: '出版物',
@@ -978,8 +2905,31 @@
     let lidarLast = { x: 0, y: 0 };
 
     function getImageSrc(key) {
-      return IMAGE_MANIFEST[key] || './images/accouchement-p10-01.webp';
+      return (key && IMAGE_MANIFEST[key]) || '';
     }
+
+    function tx(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return (currentLang === 'zh' ? obj.zh : obj.en) || obj.en || '';
+    }
+
+    function yr(item) {
+      return item.year ? String(item.year) : '—';
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const SPACE_ITEMS = ARCHIVE_DATA.filter((item) => item.imageKey);
+    const DEPTH_STEP = 175;
+    const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
 
     function navigateTo(hash) {
       window.location.hash = hash;
@@ -1035,10 +2985,10 @@
           (item) => `
           <button type="button" onclick="closeSearchModal(); navigateTo('#/work/${encodeURIComponent(item.id)}')" class="w-full text-left py-2.5 flex items-center justify-between gap-4 hover:bg-[#FAFAFA] px-2">
             <div>
-              <div class="font-medium">${currentLang === 'zh' ? item.title.zh : item.title.en}</div>
-              <div class="text-[11px] text-[#6E6E73]">${item.category} · ${item.series}</div>
+              <div class="font-medium">${esc(tx(item.title))}</div>
+              <div class="text-[11px] text-[#6E6E73]">${esc(item.category)} · ${esc(item.series)}</div>
             </div>
-            <span class="text-[11px] tabular-nums text-[#6E6E73]">${item.year}</span>
+            <span class="text-[11px] tabular-nums text-[#6E6E73]">${yr(item)}</span>
           </button>`
         )
         .join('');
@@ -1052,6 +3002,7 @@
       if (activeWorkId && !document.getElementById('view-work').classList.contains('hidden')) {
         renderWorkDetail(activeWorkId);
       }
+      renderTenetProjects();
     }
 
     function applyTranslations() {
@@ -1173,25 +3124,28 @@
         gridContainer.innerHTML = items
           .map((item) => {
             const src = getImageSrc(item.imageKey);
-            const title = currentLang === 'zh' ? item.title.zh : item.title.en;
-            const medium = currentLang === 'zh' ? item.medium.zh : item.medium.en;
+            const title = tx(item.title);
+            const medium = tx(item.medium);
+            const visual = src
+              ? `<div class="plate-frame overflow-hidden bg-[#F7F7F6] border border-[#E5E5E5]">
+                  <img src="${esc(src)}" alt="${esc(title)}" loading="lazy" class="w-full h-auto block" onerror="handlePlateError(this, '${esc(item.catalogId)}')" />
+                </div>`
+              : `<div class="border border-[#E5E5E5] bg-[#F7F7F6] p-5 min-h-[150px] flex flex-col justify-between gap-6">
+                  <div class="text-[10.5px] uppercase tracking-[0.1em] text-[#6E6E73]">${esc(item.category)} · ${esc(item.series)}</div>
+                  <div>
+                    <div class="text-[17px] tracking-[-0.015em] leading-snug">${esc(title)}</div>
+                    <div class="text-[12px] text-[#6E6E73] mt-1 leading-snug">${esc(tx(item.subtitle))}</div>
+                  </div>
+                </div>`;
             return `
               <article class="archive-masonry-item plate-card cursor-pointer" onclick="navigateTo('#/work/${encodeURIComponent(item.id)}')">
-                <div class="plate-frame overflow-hidden bg-[#F7F7F6] border border-[#E5E5E5]">
-                  <img
-                    src="${src}"
-                    alt="${title}"
-                    loading="lazy"
-                    class="w-full h-auto block"
-                    onerror="handlePlateError(this, '${item.catalogId}')"
-                  />
-                </div>
+                ${visual}
                 <div class="pt-2.5 flex items-baseline justify-between gap-3">
                   <div>
-                    <div class="text-[13.5px] font-medium tracking-[-0.01em]">${title}</div>
-                    <div class="text-[11.5px] text-[#6E6E73]">${item.category} · ${medium}</div>
+                    <div class="text-[13.5px] font-medium tracking-[-0.01em]">${esc(title)}</div>
+                    <div class="text-[11.5px] text-[#6E6E73]">${esc(item.category)}${medium ? ' · ' + esc(medium) : ''}</div>
                   </div>
-                  <span class="text-[11px] tabular-nums text-[#6E6E73] shrink-0">${item.year}</span>
+                  <span class="text-[11px] tabular-nums text-[#6E6E73] shrink-0">${yr(item)}</span>
                 </div>
               </article>`;
           })
@@ -1202,22 +3156,20 @@
         tableBody.innerHTML = items
           .map((item) => {
             const src = getImageSrc(item.imageKey);
-            const title = currentLang === 'zh' ? item.title.zh : item.title.en;
-            const medium = currentLang === 'zh' ? item.medium.zh : item.medium.en;
+            const title = tx(item.title);
+            const medium = tx(item.medium);
+            const plates = String((item.plates || []).length).padStart(2, '0');
+            const hover = src
+              ? `data-src="${esc(src)}" data-cap="${esc(title)}" onmouseenter="showTablePreview(event, this.dataset.src, this.dataset.cap)" onmousemove="moveTablePreview(event)" onmouseleave="hideTablePreview()"`
+              : '';
             return `
-              <tr
-                class="cursor-pointer hover:bg-[#FAFAFA]"
-                onclick="navigateTo('#/work/${encodeURIComponent(item.id)}')"
-                onmouseenter="showTablePreview(event, '${src}', '${title}')"
-                onmousemove="moveTablePreview(event)"
-                onmouseleave="hideTablePreview()"
-              >
-                <td class="py-3 pr-4 tabular-nums text-[#6E6E73]">${item.year}</td>
-                <td class="py-3 pr-4 font-medium">${title}</td>
-                <td class="py-3 pr-4 text-[#6E6E73] hidden md:table-cell">${item.category}</td>
-                <td class="py-3 pr-4 text-[#6E6E73] hidden lg:table-cell">${medium}</td>
-                <td class="py-3 pr-4 text-[#6E6E73] hidden xl:table-cell">${item.series}</td>
-                <td class="py-3 text-right tabular-nums text-[#6E6E73]">01</td>
+              <tr class="cursor-pointer hover:bg-[#FAFAFA]" onclick="navigateTo('#/work/${encodeURIComponent(item.id)}')" ${hover}>
+                <td class="py-3 pr-4 tabular-nums text-[#6E6E73]">${yr(item)}</td>
+                <td class="py-3 pr-4 font-medium">${esc(title)}</td>
+                <td class="py-3 pr-4 text-[#6E6E73] hidden md:table-cell">${esc(item.category)}</td>
+                <td class="py-3 pr-4 text-[#6E6E73] hidden lg:table-cell">${esc(medium)}</td>
+                <td class="py-3 pr-4 text-[#6E6E73] hidden xl:table-cell">${esc(item.series)}</td>
+                <td class="py-3 text-right tabular-nums text-[#6E6E73]">${plates}</td>
               </tr>`;
           })
           .join('');
@@ -1259,67 +3211,130 @@
     function renderWorkDetail(workId) {
       const item = ARCHIVE_DATA.find((w) => w.id === workId) || ARCHIVE_DATA[0];
       activeWorkId = item.id;
+      const zh = currentLang === 'zh';
 
-      const title = currentLang === 'zh' ? item.title.zh : item.title.en;
-      const subtitle = currentLang === 'zh' ? item.subtitle.zh : item.subtitle.en;
-      const medium = currentLang === 'zh' ? item.medium.zh : item.medium.en;
-      const statement = currentLang === 'zh' ? item.statement.zh : item.statement.en;
+      const title = tx(item.title);
+      const subtitle = tx(item.subtitle);
+      const medium = tx(item.medium);
+      const statement = tx(item.statement);
 
       document.getElementById('work-breadcrumb-cat').textContent = item.category;
       document.getElementById('work-breadcrumb-title').textContent = title;
-      document.getElementById('work-year').textContent = item.year;
+      document.getElementById('work-year').textContent = yr(item);
       document.getElementById('work-catalog-id').textContent = item.catalogId;
       document.getElementById('work-title').textContent = title;
       document.getElementById('work-subtitle').textContent = subtitle;
-      document.getElementById('work-statement').innerHTML = `<p>${statement}</p>`;
+
+      const statementBlock = document.getElementById('work-statement-block');
+      statementBlock.classList.toggle('hidden', !statement);
+      document.getElementById('work-statement').innerHTML = statement
+        .split(/\n\n+/)
+        .map((p) => `<p>${esc(p)}</p>`)
+        .join('');
 
       const specs = [
-        ['Category', item.category],
-        ['Medium', medium],
-        ['Series / Platform', item.series],
-        ['Asset Path', getImageSrc(item.imageKey)],
-      ];
+        [zh ? '年份' : 'Year', item.year ? String(item.year) : ''],
+        [zh ? '类别' : 'Category', item.category],
+        [zh ? '媒材' : 'Medium', medium],
+        [zh ? '尺寸' : 'Dimensions', item.dimensions],
+        [zh ? '版数' : 'Edition', item.edition],
+        [zh ? '系列 / 平台' : 'Series / Platform', item.series],
+      ].filter(([, v]) => v);
       document.getElementById('work-specs-list').innerHTML = specs
         .map(
           ([k, v]) => `
           <div class="py-2.5 flex justify-between gap-4">
-            <dt class="text-[#6E6E73]">${k}</dt>
-            <dd class="text-right break-all">${v}</dd>
+            <dt class="text-[#6E6E73] shrink-0">${esc(k)}</dt>
+            <dd class="text-right">${esc(v)}</dd>
           </div>`
         )
         .join('');
 
+      const history = item.exhibitions || [];
+      document.getElementById('work-exhibition-history-block').classList.toggle('hidden', history.length === 0);
+      document.getElementById('work-exhibition-history').innerHTML = history
+        .map((h) => {
+          const label = esc(tx(h));
+          return h.url
+            ? `<li><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">${label}</a></li>`
+            : `<li>${label}</li>`;
+        })
+        .join('');
+
+      const credits = tx(item.credits);
+      const links = item.links || [];
+      document.getElementById('work-credits-block').classList.toggle('hidden', !credits && links.length === 0);
+      document.getElementById('work-credits').innerHTML =
+        (credits ? `<span class="block mb-2">${esc(credits)}</span>` : '') +
+        links
+          .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="block py-0.5 text-[#111111] underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">${esc(l.label)} ↗</a>`)
+          .join('');
+
       const platesCol = document.getElementById('work-plates-column');
-      const src = getImageSrc(item.imageKey);
-      platesCol.innerHTML = `
+      const plates = item.plates || [];
+      platesCol.innerHTML = plates.length
+        ? plates
+            .map((key, n) => {
+              const src = getImageSrc(key);
+              const num = String(n + 1).padStart(2, '0');
+              return `
         <figure class="border border-[#E5E5E5] bg-[#F7F7F6]">
-          <img src="${src}" alt="${title}" class="w-full h-auto block" onerror="handlePlateError(this, '${item.catalogId}')" />
-          <figcaption class="px-4 py-2.5 text-[11.5px] text-[#6E6E73] border-t border-[#E5E5E5] flex justify-between">
-            <span>Plate 01 — ${title}</span>
-            <span class="tabular-nums">${item.catalogId}</span>
+          <img src="${esc(src)}" alt="${esc(title)}, plate ${num}" ${n > 0 ? 'loading="lazy"' : ''} class="w-full h-auto block" onerror="handlePlateError(this, '${esc(item.catalogId)}')" />
+          <figcaption class="px-4 py-2.5 text-[11.5px] text-[#6E6E73] border-t border-[#E5E5E5] flex justify-between gap-4">
+            <span>Plate ${num} — ${esc(title)}</span>
+            <span class="tabular-nums shrink-0">${esc(item.catalogId)}</span>
           </figcaption>
         </figure>`;
+            })
+            .join('')
+        : `<div class="border border-[#E5E5E5] bg-[#F7F7F6] p-8 sm:p-10 min-h-[260px] flex flex-col justify-between gap-10">
+            <div class="text-[11px] uppercase tracking-[0.1em] text-[#6E6E73]">${esc(item.category)} · ${esc(item.series)}</div>
+            <div>
+              <div class="text-[24px] tracking-[-0.02em] leading-tight">${esc(title)}</div>
+              <div class="text-[13px] text-[#6E6E73] mt-2">${esc(subtitle)}</div>
+            </div>
+          </div>`;
 
-      const related = ARCHIVE_DATA.filter((w) => w.id !== item.id).slice(0, 4);
+      const pool = ARCHIVE_DATA.filter((w) => w.id !== item.id && w.imageKey);
+      const related = pool.filter((w) => w.series === item.series).concat(pool.filter((w) => w.series !== item.series)).slice(0, 4);
       document.getElementById('work-related-grid').innerHTML = related
         .map((rel) => {
-          const rTitle = currentLang === 'zh' ? rel.title.zh : rel.title.en;
+          const rTitle = tx(rel.title);
           return `
             <div class="cursor-pointer group" onclick="navigateTo('#/work/${encodeURIComponent(rel.id)}')">
               <div class="border border-[#E5E5E5] bg-[#F7F7F6] overflow-hidden">
-                <img src="${getImageSrc(rel.imageKey)}" alt="${rTitle}" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500" onerror="handlePlateError(this, '${rel.catalogId}')" />
+                <img src="${esc(getImageSrc(rel.imageKey))}" alt="${esc(rTitle)}" loading="lazy" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500" onerror="handlePlateError(this, '${esc(rel.catalogId)}')" />
               </div>
-              <div class="mt-2 text-[13px] font-medium">${rTitle}</div>
-              <div class="text-[11px] text-[#6E6E73] tabular-nums">${rel.year}</div>
+              <div class="mt-2 text-[13px] font-medium">${esc(rTitle)}</div>
+              <div class="text-[11px] text-[#6E6E73] tabular-nums">${yr(rel)}</div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function renderTenetProjects() {
+      const box = document.getElementById('tenet-projects-grid');
+      if (!box) return;
+      box.innerHTML = ARCHIVE_DATA.filter((w) => w.series === 'TENET')
+        .map((w) => {
+          const src = getImageSrc(w.imageKey);
+          const visual = src
+            ? `<div class="border border-[#E5E5E5] bg-[#F7F7F6] overflow-hidden aspect-[4/3]"><img src="${esc(src)}" alt="${esc(tx(w.title))}" loading="lazy" class="w-full h-full object-cover block group-hover:scale-[1.02] transition-transform duration-500" /></div>`
+            : `<div class="border border-[#E5E5E5] bg-[#F7F7F6] aspect-[4/3] p-4 flex items-end text-[12px] text-[#6E6E73]">${esc(tx(w.subtitle))}</div>`;
+          return `
+            <div class="cursor-pointer group" onclick="navigateTo('#/work/${encodeURIComponent(w.id)}')">
+              ${visual}
+              <div class="mt-2 text-[13px] font-medium">${esc(tx(w.title))}</div>
+              <div class="text-[11px] text-[#6E6E73] tabular-nums">${yr(w)} · ${esc(w.category)}</div>
             </div>`;
         })
         .join('');
     }
 
     function returnToWorkIn3D() {
-      const idx = ARCHIVE_DATA.findIndex((w) => w.id === activeWorkId);
+      const idx = SPACE_ITEMS.findIndex((w) => w.id === activeWorkId);
       if (idx >= 0) {
-        targetZ = 120 - idx * 175;
+        targetZ = 120 - idx * DEPTH_STEP;
       }
       navigateTo('#/space');
     }
@@ -1381,7 +3396,7 @@
       const loader = new THREE.TextureLoader();
       nodeMeshes = [];
 
-      ARCHIVE_DATA.forEach((item, idx) => {
+      SPACE_ITEMS.forEach((item, idx) => {
         const aspect = item.aspectHint || 1.0;
         const planeH = 95;
         const planeW = planeH * aspect;
@@ -1391,7 +3406,7 @@
 
         const angle = idx * 1.15;
         const radius = 140 + (idx % 3) * 55;
-        mesh.position.set(Math.cos(angle) * radius, Math.sin(angle * 0.8) * 75, 40 - idx * 175);
+        mesh.position.set(Math.cos(angle) * radius, Math.sin(angle * 0.8) * 75, 40 - idx * DEPTH_STEP);
         mesh.userData = { workId: item.id, item };
 
         loader.load(
@@ -1411,6 +3426,7 @@
 
       const slider = document.getElementById('depth-range-slider');
       if (slider) {
+        slider.min = String(DEPTH_MIN);
         slider.addEventListener('input', (e) => {
           targetZ = Number(e.target.value);
         });
@@ -1446,7 +3462,7 @@
         (e) => {
           if (!isSpaceActive) return;
           e.preventDefault();
-          targetZ = Math.max(-2050, Math.min(120, targetZ - e.deltaY * 0.7));
+          targetZ = Math.max(DEPTH_MIN, Math.min(120, targetZ - e.deltaY * 0.7));
           if (slider) slider.value = String(Math.round(targetZ));
         },
         { passive: false }
@@ -1471,7 +3487,7 @@
         }
         if (!isSpaceActive) return;
         if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-          targetZ = Math.max(-2050, targetZ - 90);
+          targetZ = Math.max(DEPTH_MIN, targetZ - 90);
         } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
           targetZ = Math.min(120, targetZ + 90);
         } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -1501,11 +3517,11 @@
         hoveredNode = hits[0].object;
         canvas.classList.add('is-hovering-node');
         const item = hoveredNode.userData.item;
-        document.getElementById('hud-year').textContent = item.year;
+        document.getElementById('hud-year').textContent = yr(item);
         document.getElementById('hud-category').textContent = item.category;
-        document.getElementById('hud-title').textContent = currentLang === 'zh' ? item.title.zh : item.title.en;
-        document.getElementById('hud-medium').textContent = currentLang === 'zh' ? item.medium.zh : item.medium.en;
-        document.getElementById('hud-note').textContent = currentLang === 'zh' ? item.statement.zh : item.statement.en;
+        document.getElementById('hud-title').textContent = tx(item.title);
+        document.getElementById('hud-medium').textContent = tx(item.medium);
+        document.getElementById('hud-note').textContent = tx(item.statement);
         hud.style.left = `${Math.min(window.innerWidth - 310, clientX + 16)}px`;
         hud.style.top = `${Math.min(window.innerHeight - 130, clientY + 16)}px`;
         hud.style.opacity = '1';
@@ -1653,6 +3669,7 @@
       } else if (rawHash.startsWith('#/tenet')) {
         document.getElementById('view-tenet').classList.remove('hidden');
         initTenetDossier();
+        renderTenetProjects();
         updateActiveNavHighlight('tenet');
         window.scrollTo(0, 0);
       } else if (rawHash.startsWith('#/cv')) {
