@@ -2925,8 +2925,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    const SPACE_ITEMS = ARCHIVE_DATA.filter((item) => item.imageKey);
-    const DEPTH_STEP = 175;
+    const SPACE_SEQ = [{"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 0}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 0}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 0}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 0}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1}, {"k": "birds-born-in-cage-02", "id": "birds-born-in-cage", "a": 1.0, "t": 1}, {"k": "cable-temple-leap-02", "id": "cable-temple-leap", "a": 1.003, "t": 1}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1}, {"k": "the-ten-01", "id": "the-ten", "a": 0.795, "t": 1}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1}, {"k": "black-gold-politics-03", "id": "black-gold-politics", "a": 1.25, "t": 1}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1}, {"k": "hanging-scroll-01", "id": "hanging-scrolls", "a": 0.838, "t": 1}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1}, {"k": "hanging-scroll-05", "id": "hanging-scrolls", "a": 1.723, "t": 1}, {"k": "hanging-scroll-06", "id": "hanging-scrolls", "a": 1.528, "t": 1}, {"k": "hanging-scroll-07", "id": "hanging-scrolls", "a": 1.535, "t": 1}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1}, {"k": "the-rise-of-new-forces-02", "id": "the-rise-of-new-forces", "a": 0.813, "t": 2}, {"k": "cable-temple-leap-03", "id": "cable-temple-leap", "a": 0.946, "t": 2}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 2}, {"k": "the-ten-03", "id": "the-ten", "a": 0.948, "t": 2}, {"k": "idols-and-sacrifices-02", "id": "idols-and-sacrifices", "a": 1.5, "t": 2}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 2}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 2}, {"k": "cable-temple-02", "id": "cable-temple", "a": 1.497, "t": 2}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 0.75, "t": 2}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 2}, {"k": "do-not-look-back-set-forth-02", "id": "do-not-look-back-set-forth", "a": 1.781, "t": 2}, {"k": "do-not-look-back-set-forth-03", "id": "do-not-look-back-set-forth", "a": 1.762, "t": 2}, {"k": "do-not-look-back-set-forth-04", "id": "do-not-look-back-set-forth", "a": 1.79, "t": 2}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 2}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 2}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 2}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-04", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-05", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 2}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 2}, {"k": "the-shophouse-02", "id": "the-shophouse", "a": 1.501, "t": 2}, {"k": "the-shophouse-03", "id": "the-shophouse", "a": 1.5, "t": 2}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 2}, {"k": "the-shophouse-05", "id": "the-shophouse", "a": 1.493, "t": 2}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 2}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 2}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 2}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 2}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.402, "t": 2}, {"k": "thingness-of-things-03", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-08", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "point-cloud-film-04", "id": "point-cloud-film", "a": 0.556, "t": 2}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 2}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.164, "t": 2}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 2}];
+    const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
+    const DEPTH_STEP = 66;
     const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
 
     function navigateTo(hash) {
@@ -3340,8 +3341,84 @@
     let lastInteraction = 0;
     let holeGroup = null, holeCore = null, holeDisk = null, holeHalo = null;
     let dustA = null, dustB = null, dustMat = null;
-    let bgStudio = null, bgSingularity = null;
     let prevPhase = null;
+    let backdropKey = '';
+    const LANES = ['L', 'F', 'R', 'T', 'L', 'R', 'F', 'B', 'R', 'L', 'F', 'T', 'R', 'F', 'L', 'B'];
+    const LANE_VIEW = { F: 130, T: 300, B: 300, L: 380, R: 380 };
+
+    function seeded(seed) {
+      return function () {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Each plate gets a place: on the left or right as a slanted wall, overhead or underfoot tilted towards you, or floating in front
+    function placePlate(idx) {
+      const r = seeded(idx * 9973 + 17);
+      const lane = LANES[idx % LANES.length];
+      const side = r() < 0.5 ? -1 : 1;
+      const p = { lane, x: 0, y: 0, rotX: 0, rotY: 0, scale: 0.82 + r() * 0.42 };
+      if (lane === 'L' || lane === 'R') {
+        const s = lane === 'L' ? -1 : 1;
+        p.x = s * (160 + r() * 100);
+        p.y = (r() - 0.5) * 130;
+        p.rotY = -s * (0.6 + r() * 0.55);
+        p.rotX = (r() - 0.5) * 0.12;
+        p.scale *= 1.18;
+      } else if (lane === 'T' || lane === 'B') {
+        const s = lane === 'T' ? 1 : -1;
+        p.x = (r() - 0.5) * 230;
+        p.y = s * (118 + r() * 45);
+        p.rotX = s * (0.5 + r() * 0.4);
+        p.rotY = (r() - 0.5) * 0.3;
+        p.scale *= 1.08;
+      } else {
+        p.x = side * (55 + r() * 95);
+        p.y = (r() - 0.5) * 120;
+        p.rotY = (r() - 0.5) * 0.36;
+        p.rotX = (r() - 0.5) * 0.1;
+      }
+      return p;
+    }
+
+    function fitLens() {
+      if (!camera) return;
+      const a = camera.aspect;
+      camera.fov = a < 1.1 ? 48 + (1.1 - a) * 34 : 48;
+      camera.updateProjectionMatrix();
+    }
+
+    function mixRGB(a, b, k) {
+      return a.map((v, i) => Math.round(v + (b[i] - v) * k));
+    }
+
+    // The studio backdrop deepens slowly from light paper to stone as the works become more solid
+    function updateBackdrop(canvas) {
+      if (!canvas) return;
+      const dark = spatialDimension === 'singularity';
+      const travelled = mod(120 - currentZ, LOOP_LEN) / LOOP_LEN;
+      const e = travelled * travelled * (3 - 2 * travelled);
+      const step = dark ? -1 : Math.round(e * 60);
+      const key = `${dark}-${step}`;
+      if (key === backdropKey) return;
+      backdropKey = key;
+      if (dark) {
+        canvas.style.background = 'radial-gradient(ellipse at 50% 42%, rgba(60,60,70,0.35) 0%, rgba(0,0,0,0) 62%), linear-gradient(180deg, #0b0b0d 0%, #000000 100%)';
+        if (scene && scene.fog) scene.fog.color.setRGB(0.024, 0.024, 0.028);
+        return;
+      }
+      const k = step / 60;
+      const top = mixRGB([248, 247, 243], [226, 223, 216], k);
+      const bottom = mixRGB([234, 233, 228], [204, 200, 192], k);
+      canvas.style.background = `radial-gradient(ellipse at 50% 42%, rgba(255,255,255,${(0.78 - k * 0.3).toFixed(2)}) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, rgb(${top}) 0%, rgb(${bottom}) 100%)`;
+      if (scene && scene.fog) {
+        const mid = mixRGB(top, bottom, 0.5);
+        scene.fog.color.setRGB(mid[0] / 255, mid[1] / 255, mid[2] / 255);
+      }
+    }
     let sliderActive = false;
     let autoFlight = false;
 
@@ -3367,7 +3444,8 @@
 
     function returnToWorkIn3D() {
       const mesh = nodeMeshes.find((m) => m.userData.workId === activeWorkId);
-      if (mesh) targetZ = loopZ(mesh.userData.baseZ) + 80;
+      if (mesh) targetZ = loopZ(mesh.userData.baseZ) + mesh.userData.viewDist;
+      if (spatialDimension === 'singularity') setSpatialDimension('studio');
       noteInteraction(false);
       autoFlight = true;
       navigateTo('#/space');
@@ -3380,24 +3458,6 @@
       targetRotY = 0;
       noteInteraction(false);
       autoFlight = true;
-    }
-
-    function makeBackground(top, bottom, glow) {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const g = c.getContext('2d');
-      const lin = g.createLinearGradient(0, 0, 0, 512);
-      lin.addColorStop(0, top);
-      lin.addColorStop(1, bottom);
-      g.fillStyle = lin;
-      g.fillRect(0, 0, 512, 512);
-      const rad = g.createRadialGradient(256, 230, 10, 256, 230, 330);
-      rad.addColorStop(0, glow);
-      rad.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = rad;
-      g.fillRect(0, 0, 512, 512);
-      return new THREE.CanvasTexture(c);
     }
 
     function makeDotTexture() {
@@ -3442,8 +3502,7 @@
       exitBtn.classList.toggle('hidden', !dark);
       tag.textContent = dark ? '02 / TENET SINGULARITY — LIDAR SPATIAL FIELD' : '01 / UNREALISED BEINGS — SPATIAL ARCHIVE';
       if (!scene) return;
-      scene.background = dark ? bgSingularity : bgStudio;
-      scene.fog.color.setHex(dark ? 0x060607 : 0xeeede9);
+      updateBackdrop(document.getElementById('spatial-canvas'));
       if (dustMat) {
         dustMat.color.setHex(dark ? 0xf2f2f2 : 0x8d8d88);
         dustMat.size = dark ? 2.4 : 1.6;
@@ -3472,18 +3531,18 @@
       if (!canvas || typeof THREE === 'undefined') return;
 
       scene = new THREE.Scene();
-      bgStudio = makeBackground('#f6f5f1', '#e4e3de', 'rgba(255,255,255,0.75)');
-      bgSingularity = makeBackground('#0b0b0d', '#000000', 'rgba(60,60,70,0.35)');
-      scene.background = bgStudio;
       scene.fog = new THREE.Fog(0xeeede9, 240, 1250);
 
       const width = canvas.clientWidth || window.innerWidth;
       const height = canvas.clientHeight || window.innerHeight;
-      camera = new THREE.PerspectiveCamera(48, width / height, 1, 4000);
+      camera = new THREE.PerspectiveCamera(48, width / height, 1, 7000);
+      fitLens();
       camera.position.set(0, 0, currentZ);
 
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      updateBackdrop(canvas);
       renderer.setSize(width, height, false);
 
       raycaster = new THREE.Raycaster();
@@ -3492,26 +3551,31 @@
       const loader = new THREE.TextureLoader();
       nodeMeshes = [];
 
-      SPACE_ITEMS.forEach((item, idx) => {
-        const aspect = item.aspectHint || 1.0;
-        const planeH = 95 / Math.sqrt(aspect);
-        const planeW = 95 * Math.sqrt(aspect);
+      SPACE_ITEMS.forEach((node, idx) => {
+        const item = node.item;
+        const place = placePlate(idx);
+        const aspect = node.a || 1.0;
+        const planeH = (92 * place.scale) / Math.sqrt(aspect);
+        const planeW = 92 * place.scale * Math.sqrt(aspect);
         const geo = new THREE.PlaneGeometry(planeW, planeH);
         const mat = new THREE.MeshBasicMaterial({ color: 0xe6e6e4, side: THREE.DoubleSide, transparent: true, fog: false });
         const mesh = new THREE.Mesh(geo, mat);
-        const angle = idx * 1.15;
-        const radius = 140 + (idx % 3) * 55;
         mesh.userData = {
-          workId: item.id,
+          workId: node.id,
           item,
-          baseX: Math.cos(angle) * radius,
-          baseY: Math.sin(angle * 0.8) * 75,
+          baseX: place.x,
+          baseY: place.y,
           baseZ: FIRST_PLATE_Z - idx * DEPTH_STEP,
+          rotX: place.rotX,
+          rotY: place.rotY,
+          viewDist: LANE_VIEW[place.lane],
+          lane: place.lane,
           phase: idx * 1.7,
         };
         mesh.position.set(mesh.userData.baseX, mesh.userData.baseY, mesh.userData.baseZ);
+        mesh.rotation.order = 'YXZ';
         loader.load(
-          getImageSrc(item.imageKey),
+          `images/space/${node.k}.webp`,
           (tex) => {
             mat.map = tex;
             mat.color.setHex(0xffffff);
@@ -3680,7 +3744,8 @@
       }
 
       raycaster.setFromCamera(pointer, camera);
-      const targets = holeCore ? nodeMeshes.concat([holeCore]) : nodeMeshes;
+      const visibleNodes = nodeMeshes.filter((m) => m.visible && m.material.opacity > 0.3);
+      const targets = holeCore ? visibleNodes.concat([holeCore]) : visibleNodes;
       const hits = raycaster.intersectObjects(targets, false);
 
       if (hits.length > 0) {
@@ -3717,7 +3782,7 @@
       const width = canvas.clientWidth || window.innerWidth;
       const height = canvas.clientHeight || window.innerHeight;
       camera.aspect = width / Math.max(1, height);
-      camera.updateProjectionMatrix();
+      fitLens();
       renderer.setSize(width, height, false);
     }
 
@@ -3743,17 +3808,23 @@
       camera.rotation.y = currentRotY;
       camera.rotation.x = currentRotX;
 
+      const xs = Math.max(0.62, Math.min(1.15, camera.aspect / 1.3));
+      const sizeK = camera.aspect < 1 ? 0.82 : 1;
       nodeMeshes.forEach((m) => {
         const u = m.userData;
         m.position.set(
-          u.baseX + Math.sin(t * 0.31 + u.phase) * 5 * sway,
+          u.baseX * xs + Math.sin(t * 0.31 + u.phase) * 5 * sway,
           u.baseY + Math.sin(t * 0.43 + u.phase * 1.3) * 6 * sway,
           loopZ(u.baseZ)
         );
-        m.rotation.y = Math.sin(t * 0.22 + u.phase) * 0.14 * sway;
-        m.rotation.x = Math.sin(t * 0.29 + u.phase * 0.7) * 0.05 * sway;
+        m.scale.setScalar(sizeK);
+        m.rotation.y = u.rotY + Math.sin(t * 0.22 + u.phase) * 0.1 * sway;
+        m.rotation.x = u.rotX + Math.sin(t * 0.29 + u.phase * 0.7) * 0.05 * sway;
         const dist = currentZ - m.position.z;
-        const fade = Math.max(0, Math.min(1, 1 - (dist - 650) / 650));
+        const far = 1 - (dist - 620) / 620;
+        // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
+        const near = u.lane === 'F' ? (dist - 22) / 70 : (dist + 30) / 60;
+        const fade = Math.max(0, Math.min(1, far, near));
         m.material.opacity = fade * (spatialDimension === 'singularity' ? 0.35 : 1);
         m.visible = fade > 0.01;
       });
@@ -3790,6 +3861,7 @@
       prevPhase = phase;
       if (autoFlight && Math.abs(targetZ - currentZ) < 2) autoFlight = false;
 
+      updateBackdrop(renderer.domElement);
       const readout = document.getElementById('coord-readout');
       if (readout) readout.textContent = `Z: ${Math.round(currentZ)}`;
       const slider = document.getElementById('depth-range-slider');
