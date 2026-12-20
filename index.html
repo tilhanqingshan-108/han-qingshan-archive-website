@@ -308,7 +308,7 @@
           EN / 中文
         </button>
         </div>
-      <div class="text-[10px] opacity-45 tabular-nums">© 2019–2026 Til Han Qingshan</div>
+      <div class="text-[10px] opacity-45 tabular-nums" data-i18n="copyright">© 2018–2027 Han Qingshan</div>
     </div>
   </aside>
 
@@ -1326,6 +1326,9 @@
         "aspectHint": 0.799
       },
       {
+        "alsoIn": [
+          "Hanging Scroll"
+        ],
         "id": "hanging-scrolls-installation",
         "catalogId": "HQS-ND-01",
         "year": "",
@@ -2910,6 +2913,7 @@
         catPress: 'Press',
         navBioCV: 'About',
         menuLabel: 'Menu',
+        copyright: '© 2018–2027 Han Qingshan',
         searchTrigger: 'Search Archive',
         spaceHint: 'Scroll, drag or use arrow keys to travel · Click a plate to open it · Fly through the black hole to enter the TENET point-cloud field',
         exitSingularity: '← Return to Studio Space',
@@ -2950,6 +2954,7 @@
         catPress: '媒体报道',
         navBioCV: '关于',
         menuLabel: '目录',
+        copyright: '© 2018–2027 韩青杉',
         searchTrigger: '检索档案',
         spaceHint: '滚轮、拖拽或方向键前进后退 · 点击图版查看作品 · 穿过黑洞进入 TENET 点云空间',
         exitSingularity: '← 返回工作室空间',
@@ -3196,7 +3201,7 @@
     function getFilteredArchive() {
       return ARCHIVE_DATA.filter((item) => {
         if (currentCategory === 'Artworks' && !ARTWORK_CATEGORIES.has(item.category)) return false;
-        if (currentCategory !== 'ALL' && currentCategory !== 'Artworks' && item.category !== currentCategory) return false;
+        if (currentCategory !== 'ALL' && currentCategory !== 'Artworks' && item.category !== currentCategory && !(item.alsoIn || []).includes(currentCategory)) return false;
         if (currentYear !== 'ALL' && String(item.year) !== currentYear) return false;
         if (currentSeries !== 'ALL' && !item.series.toLowerCase().includes(currentSeries.toLowerCase())) return false;
         if (currentQuery) {
@@ -3457,6 +3462,11 @@
     let boardMeshes = [], boardMat = null, boardEdgeMat = null;
     const WORK_COLOURS = [[164,135,36],[86,19,46],[74,141,166],[14,73,87],[213,176,120],[129,39,67],[157,80,95],[118,84,25],[196,60,120],[60,120,96],[230,150,60],[70,90,170]];
     let prevPhase = null;
+    // Works turn into point clouds: each plate carries a grid of points sampled from its own image
+    const PT_GRID = 64;
+    let ptGeo = null;
+    let scanGroup = null, scanMats = [];
+    let dissolve = 0;
     let backdropKey = '';
     let sky = null, skyMat = null;
     let holeRim = null, holeGlow = null;
@@ -3780,6 +3790,133 @@
       return new THREE.CanvasTexture(c);
     }
 
+    function makePlatePointGeometry() {
+      const n = PT_GRID * PT_GRID;
+      const pos = new Float32Array(n * 3);
+      const uv = new Float32Array(n * 2);
+      const rnd = new Float32Array(n * 4);
+      const rr = seeded(77);
+      let k = 0;
+      for (let j = 0; j < PT_GRID; j++) {
+        for (let i = 0; i < PT_GRID; i++) {
+          const u = (i + 0.5) / PT_GRID, v = (j + 0.5) / PT_GRID;
+          pos[k * 3] = u - 0.5;
+          pos[k * 3 + 1] = v - 0.5;
+          pos[k * 3 + 2] = 0;
+          uv[k * 2] = u;
+          uv[k * 2 + 1] = v;
+          const a = rr() * Math.PI * 2, b = Math.acos(2 * rr() - 1);
+          rnd[k * 4] = Math.sin(b) * Math.cos(a);
+          rnd[k * 4 + 1] = Math.sin(b) * Math.sin(a);
+          rnd[k * 4 + 2] = Math.cos(b);
+          rnd[k * 4 + 3] = rr();
+          k++;
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      g.setAttribute('rnd', new THREE.BufferAttribute(rnd, 4));
+      return g;
+    }
+
+    function makePlatePointMaterial(w, h) {
+      return new THREE.ShaderMaterial({
+        uniforms: {
+          map: { value: null },
+          uW: { value: w },
+          uH: { value: h },
+          uSpread: { value: 0 },
+          uOpacity: { value: 0 },
+          uSize: { value: 2.2 },
+          uPx: { value: window.devicePixelRatio || 1 },
+          uTime: { value: 0 },
+        },
+        vertexShader: `
+          attribute vec4 rnd;
+          uniform float uW, uH, uSpread, uSize, uPx, uTime;
+          varying vec2 vUv;
+          varying float vR;
+          void main() {
+            vUv = uv;
+            vR = rnd.w;
+            vec3 p = vec3(position.x * uW, position.y * uH, 0.0);
+            float s = uSpread * (0.55 + rnd.w * 0.9);
+            p += rnd.xyz * vec3(90.0, 70.0, 80.0) * s;
+            p.z += s * 60.0;
+            p += rnd.xyz * 0.9 * sin(uTime * 0.8 + rnd.w * 40.0);
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_PointSize = min(uSize * uPx * (320.0 / max(1.0, -mv.z)), 7.0 * uPx);
+            gl_Position = projectionMatrix * mv;
+          }`,
+        fragmentShader: `
+          uniform sampler2D map;
+          uniform float uOpacity;
+          varying vec2 vUv;
+          varying float vR;
+          void main() {
+            vec2 c = gl_PointCoord - 0.5;
+            if (dot(c, c) > 0.25) discard;
+            vec4 col = texture2D(map, vUv);
+            gl_FragColor = vec4(col.rgb, uOpacity);
+          }`,
+        transparent: true,
+        depthWrite: false,
+      });
+    }
+
+    // Inside the black hole: walls of points read from the real LiDAR renders of 4 Princelet Street
+    function buildScanField() {
+      scanGroup = new THREE.Group();
+      scanGroup.visible = false;
+      scene.add(scanGroup);
+      const panels = [
+        { k: 'point-cloud-film-02', x: -520, y: 40, z: -260, ry: 0.55, w: 760 },
+        { k: 'point-cloud-film-03', x: 560, y: -20, z: -980, ry: -0.5, w: 720 },
+        { k: 'point-cloud-film-01', x: -600, y: -60, z: -1760, ry: 0.6, w: 680 },
+        { k: 'point-cloud-film-05', x: 600, y: 60, z: -2520, ry: -0.55, w: 700 },
+        { k: 'point-cloud-film-04', x: -520, y: 0, z: -3240, ry: 0.5, w: 520 },
+        { k: 'point-cloud-film-06', x: 560, y: -40, z: -3900, ry: -0.5, w: 700 },
+      ];
+      panels.forEach((pn, pi) => {
+        const img = new Image();
+        img.onload = () => {
+          const cw = 220, ch = Math.round((220 * img.height) / img.width);
+          const c = document.createElement('canvas');
+          c.width = cw;
+          c.height = ch;
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0, cw, ch);
+          let data;
+          try { data = g.getImageData(0, 0, cw, ch).data; } catch (e) { return; }
+          const pos = [], col = [];
+          const rr = seeded(500 + pi);
+          const scale = pn.w / cw;
+          for (let y = 0; y < ch; y++) {
+            for (let x = 0; x < cw; x++) {
+              const i = (y * cw + x) * 4;
+              const r = data[i], gg = data[i + 1], b = data[i + 2];
+              const lum = (r * 0.3 + gg * 0.59 + b * 0.11) / 255;
+              if (lum < 0.08 || rr() > 0.42 + lum * 0.5) continue;
+              pos.push((x - cw / 2) * scale + (rr() - 0.5) * scale, (ch / 2 - y) * scale + (rr() - 0.5) * scale, (lum - 0.4) * 60 + (rr() - 0.5) * 24);
+              col.push(r / 255, gg / 255, b / 255);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+          const m = new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, sizeAttenuation: true });
+          scanMats.push(m);
+          const pts = new THREE.Points(geo, m);
+          pts.position.set(pn.x, pn.y, pn.z);
+          pts.rotation.y = pn.ry;
+          pts.userData.baseZ = pn.z;
+          scanGroup.add(pts);
+        };
+        img.src = `images/${pn.k}.webp`;
+      });
+    }
+
     function makeSoftTexture() {
       const c = document.createElement('canvas');
       c.width = 128;
@@ -3921,12 +4058,20 @@
         };
         mesh.position.set(mesh.userData.baseX, mesh.userData.baseY, mesh.userData.baseZ);
         mesh.rotation.order = 'YXZ';
+        if (!ptGeo) ptGeo = makePlatePointGeometry();
+        const ptMat = makePlatePointMaterial(planeW, planeH);
+        const pts = new THREE.Points(ptGeo, ptMat);
+        pts.visible = false;
+        pts.frustumCulled = false;
+        mesh.add(pts);
+        mesh.userData.pts = pts;
         loader.load(
           `images/space/${node.k}.webp`,
           (tex) => {
             mat.map = tex;
             mat.color.setHex(0xffffff);
             mat.needsUpdate = true;
+            ptMat.uniforms.map.value = tex;
             texturesLoaded += 1;
           },
           undefined,
@@ -3935,6 +4080,8 @@
         scene.add(mesh);
         nodeMeshes.push(mesh);
       });
+
+      buildScanField();
 
       // Black hole: dark core, bright lensing ring, tilted orbiting disk of particles
       holeGroup = new THREE.Group();
@@ -4294,10 +4441,25 @@
         const dist = currentZ - m.position.z;
         const far = 1 - (dist - farStart) / farLen;
         // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
-        const near = u.lane === 'F' ? (dist - 22) / 70 : (dist + 30) / 60;
-        const fade = Math.max(0, Math.min(1, far, near)) * (1 - fall * 0.85);
-        m.material.opacity = fade * (spatialDimension === 'singularity' ? 0.35 : 1);
-        m.visible = fade > 0.01;
+        const farFade = Math.max(0, Math.min(1, far)) * (1 - fall * 0.85);
+        const inHole = spatialDimension === 'singularity';
+        // as a work comes within reach it loosens into the points it is made of, and you pass through them
+        const reach = inHole ? 0.06 + 0.94 * Math.max(0, Math.min(1, (220 - dist) / 200)) : Math.max(0, Math.min(1, (480 - dist) / 330));
+        const spreadK = Math.pow(reach * reach * (3 - 2 * reach), 1.4);
+        const imageK = inHole ? 0 : 1 - Math.max(0, Math.min(1, (reach - 0.25) / 0.3));
+        const ptsK = inHole ? 1 : Math.max(0, Math.min(1, (reach - 0.15) / 0.15));
+        const exitK = Math.max(0, Math.min(1, (dist + 40) / 70));
+        m.material.opacity = farFade * imageK;
+        const pts = u.pts;
+        if (pts) {
+          const pu = pts.material.uniforms;
+          pu.uSpread.value = inHole ? spreadK * 0.8 : spreadK;
+          pu.uOpacity.value = farFade * ptsK * exitK * (inHole ? 0.95 : 0.9);
+          pu.uSize.value = inHole ? 2.6 : 2.2;
+          pu.uTime.value = t;
+          pts.visible = pu.uOpacity.value > 0.01 && pu.map.value !== null;
+        }
+        m.visible = farFade > 0.01 && (imageK > 0.01 || (pts && pts.visible));
       });
 
       const darkMode = spatialDimension === 'singularity';
@@ -4317,6 +4479,22 @@
         m.material.color.setHex(darkMode ? 0xb7a8d8 : 0xffffff);
         m.visible = fade > 0.01;
       });
+
+      if (scanGroup) {
+        const inHole = spatialDimension === 'singularity';
+        dissolve += ((inHole ? 1 : 0) - dissolve) * 0.04;
+        scanGroup.visible = dissolve > 0.01;
+        if (scanGroup.visible) {
+          const base = LOOP_LEN * Math.floor((currentZ + 600) / LOOP_LEN);
+          scanGroup.children.forEach((pts) => {
+            let z = pts.userData.baseZ + base;
+            if (z > currentZ + 600) z -= LOOP_LEN;
+            if (z < currentZ - LOOP_LEN + 600) z += LOOP_LEN;
+            pts.position.z = z;
+          });
+          scanMats.forEach((m) => { m.opacity = dissolve * 0.85; });
+        }
+      }
 
       if (holeCloud) {
         holeCloud.rotation.z += 0.0011 * sway;
