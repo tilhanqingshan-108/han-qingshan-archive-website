@@ -357,6 +357,12 @@
         </div>
       </div>
 
+      <div id="space-tags" class="pointer-events-auto absolute left-6 right-6 bottom-[108px] sm:bottom-16 z-20 flex flex-wrap justify-center items-baseline gap-x-2.5 gap-y-1 text-[11.5px]"></div>
+      <div id="space-tag-active" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-20 text-center pointer-events-auto bg-white/55 backdrop-blur-sm px-5 py-2.5">
+        <div class="text-[22px] tracking-[-0.02em] leading-tight" data-tag-name></div>
+        <div class="text-[11px] opacity-60 mt-1 tabular-nums" data-tag-count></div>
+        <button type="button" onclick="setSpaceTag(null)" class="mt-2 text-[11px] underline underline-offset-4 opacity-70 hover:opacity-100" data-i18n="tagRelease">Let them go ×</button>
+      </div>
       <div id="space-footer-hud" class="absolute bottom-5 left-6 right-6 z-20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pointer-events-none">
         <div class="pointer-events-auto flex items-center gap-3 text-[11px] tabular-nums opacity-65">
           <span class="uppercase tracking-[0.08em] text-[10px]" data-i18n="depthLabel">Depth</span>
@@ -543,6 +549,7 @@
             <span data-i18n="exploreFullArchive">Explore full archive →</span>
           </a>
         </div>
+        <div id="work-threads" class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12.5px] mb-7"></div>
         <div id="work-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
       </div>
     </section>
@@ -1193,7 +1200,12 @@
         },
         "links": [],
         "imageKey": "do-not-look-back-set-forth-01",
-        "aspectHint": 1.921
+        "aspectHint": 1.921,
+        "tags": [
+          "unrealised",
+          "buildings",
+          "london"
+        ]
       },
       {
         "id": "tudor-court",
@@ -1233,7 +1245,13 @@
         },
         "links": [],
         "imageKey": "tudor-court-02",
-        "aspectHint": 1.499
+        "aspectHint": 1.499,
+        "tags": [
+          "unrealised",
+          "women",
+          "buildings",
+          "london"
+        ]
       },
       {
         "id": "idols-and-sacrifices",
@@ -1275,7 +1293,11 @@
         },
         "links": [],
         "imageKey": "idols-and-sacrifices-01",
-        "aspectHint": 0.707
+        "aspectHint": 0.707,
+        "tags": [
+          "unrealised",
+          "women"
+        ]
       },
       {
         "id": "hanging-scrolls",
@@ -1323,7 +1345,11 @@
         },
         "links": [],
         "imageKey": "hanging-scroll-02",
-        "aspectHint": 0.799
+        "aspectHint": 0.799,
+        "tags": [
+          "unrealised",
+          "women"
+        ]
       },
       {
         "alsoIn": [
@@ -1363,7 +1389,11 @@
         },
         "links": [],
         "imageKey": "hanging-scrolls-installation-01",
-        "aspectHint": 1.5
+        "aspectHint": 1.5,
+        "tags": [
+          "unrealised",
+          "women"
+        ]
       },
       {
         "id": "cable-temple-leap",
@@ -1406,7 +1436,11 @@
         },
         "links": [],
         "imageKey": "cable-temple-leap-01",
-        "aspectHint": 0.759
+        "aspectHint": 0.759,
+        "tags": [
+          "unrealised",
+          "shanghai"
+        ]
       },
       {
         "id": "the-ten",
@@ -1449,7 +1483,11 @@
         },
         "links": [],
         "imageKey": "the-ten-01",
-        "aspectHint": 0.795
+        "aspectHint": 0.795,
+        "tags": [
+          "unrealised",
+          "shanghai"
+        ]
       },
       {
         "id": "the-rise-of-new-forces",
@@ -1491,7 +1529,10 @@
         },
         "links": [],
         "imageKey": "the-rise-of-new-forces-01",
-        "aspectHint": 0.799
+        "aspectHint": 0.799,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "the-great-tamer",
@@ -1527,7 +1568,10 @@
         },
         "links": [],
         "imageKey": "the-great-tamer-01",
-        "aspectHint": 0.849
+        "aspectHint": 0.849,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "birds-born-in-cage",
@@ -1564,7 +1608,10 @@
         },
         "links": [],
         "imageKey": "birds-born-in-cage-01",
-        "aspectHint": 0.892
+        "aspectHint": 0.892,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "cable-temple",
@@ -1606,7 +1653,10 @@
         },
         "links": [],
         "imageKey": "cable-temple-01",
-        "aspectHint": 1.499
+        "aspectHint": 1.499,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "black-gold-politics",
@@ -1646,7 +1696,10 @@
         },
         "links": [],
         "imageKey": "black-gold-politics-01",
-        "aspectHint": 1.332
+        "aspectHint": 1.332,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "reverse-perspective",
@@ -1683,7 +1736,10 @@
         },
         "links": [],
         "imageKey": "reverse-perspective-01",
-        "aspectHint": 1.333
+        "aspectHint": 1.333,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "untitled-photographs",
@@ -1725,7 +1781,10 @@
         },
         "links": [],
         "imageKey": "untitled-photograph-01",
-        "aspectHint": 1.051
+        "aspectHint": 1.051,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "jing-unrealised-being",
@@ -1762,7 +1821,10 @@
         },
         "links": [],
         "imageKey": "jing-unrealised-being-01",
-        "aspectHint": 1.334
+        "aspectHint": 1.334,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "revenant",
@@ -1798,7 +1860,10 @@
         },
         "links": [],
         "imageKey": "revenant-01",
-        "aspectHint": 1.333
+        "aspectHint": 1.333,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "webbed-glove",
@@ -1834,7 +1899,10 @@
         },
         "links": [],
         "imageKey": "webbed-glove-01",
-        "aspectHint": 0.75
+        "aspectHint": 0.75,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "aqua",
@@ -1870,7 +1938,10 @@
         },
         "links": [],
         "imageKey": "aqua-01",
-        "aspectHint": 1.0
+        "aspectHint": 1.0,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "samsara",
@@ -1906,7 +1977,10 @@
         },
         "links": [],
         "imageKey": "samsara-01",
-        "aspectHint": 1.168
+        "aspectHint": 1.168,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "estrangement",
@@ -1942,7 +2016,10 @@
         },
         "links": [],
         "imageKey": "estrangement-01",
-        "aspectHint": 1.0
+        "aspectHint": 1.0,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "untitled-2020-i",
@@ -1978,7 +2055,10 @@
         },
         "links": [],
         "imageKey": "untitled-2020-01",
-        "aspectHint": 1.0
+        "aspectHint": 1.0,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "untitled-2020-ii",
@@ -2014,7 +2094,10 @@
         },
         "links": [],
         "imageKey": "untitled-2020-02",
-        "aspectHint": 1.25
+        "aspectHint": 1.25,
+        "tags": [
+          "unrealised"
+        ]
       },
       {
         "id": "thingness-of-things",
@@ -2081,7 +2164,13 @@
         "edition": "",
         "exhibitions": [],
         "imageKey": "thingness-of-things-01",
-        "aspectHint": 1.776
+        "aspectHint": 1.776,
+        "tags": [
+          "buildings",
+          "princelet",
+          "pointcloud",
+          "london"
+        ]
       },
       {
         "id": "thingness-han",
@@ -2133,7 +2222,14 @@
         "edition": "",
         "exhibitions": [],
         "imageKey": "thingness-han-01",
-        "aspectHint": 1.436
+        "aspectHint": 1.436,
+        "tags": [
+          "unrealised",
+          "women",
+          "buildings",
+          "princelet",
+          "london"
+        ]
       },
       {
         "id": "point-cloud-film",
@@ -2191,7 +2287,13 @@
         "edition": "",
         "exhibitions": [],
         "imageKey": "point-cloud-film-01",
-        "aspectHint": 2.317
+        "aspectHint": 2.317,
+        "tags": [
+          "buildings",
+          "princelet",
+          "pointcloud",
+          "london"
+        ]
       },
       {
         "id": "life-of-maintenance",
@@ -2234,7 +2336,12 @@
         "exhibitions": [],
         "plates": [],
         "imageKey": null,
-        "aspectHint": 1.0
+        "aspectHint": 1.0,
+        "tags": [
+          "buildings",
+          "princelet",
+          "london"
+        ]
       },
       {
         "id": "je-cai-ykk",
@@ -2276,7 +2383,10 @@
           "je-cai-ykk-02"
         ],
         "imageKey": "je-cai-ykk-01",
-        "aspectHint": 1.606
+        "aspectHint": 1.606,
+        "tags": [
+          "london"
+        ]
       },
       {
         "id": "the-shophouse",
@@ -2389,7 +2499,12 @@
         "dimensions": "",
         "edition": "",
         "imageKey": "the-shophouse-01",
-        "aspectHint": 0.75
+        "aspectHint": 0.75,
+        "tags": [
+          "buildings",
+          "shophouse",
+          "hongkong"
+        ]
       },
       {
         "id": "another-asian-artist",
@@ -2450,7 +2565,12 @@
           "another-asian-artist-01"
         ],
         "imageKey": "another-asian-artist-01",
-        "aspectHint": 1.306
+        "aspectHint": 1.306,
+        "tags": [
+          "buildings",
+          "shophouse",
+          "hongkong"
+        ]
       },
       {
         "id": "lucid-dreaming",
@@ -2499,7 +2619,12 @@
           "lucid-dreaming-01"
         ],
         "imageKey": "lucid-dreaming-01",
-        "aspectHint": 1.513
+        "aspectHint": 1.513,
+        "tags": [
+          "buildings",
+          "shophouse",
+          "hongkong"
+        ]
       },
       {
         "id": "unveil-limited",
@@ -2565,7 +2690,11 @@
           "unveil-limited-01"
         ],
         "imageKey": "unveil-limited-01",
-        "aspectHint": 1.495
+        "aspectHint": 1.495,
+        "tags": [
+          "shophouse",
+          "hongkong"
+        ]
       },
       {
         "id": "the-shophouse-newspaper",
@@ -2605,7 +2734,11 @@
         "exhibitions": [],
         "links": [],
         "imageKey": "the-shophouse-newspaper-01",
-        "aspectHint": 1.389
+        "aspectHint": 1.389,
+        "tags": [
+          "shophouse",
+          "hongkong"
+        ]
       },
       {
         "id": "hidden-reflection",
@@ -2660,7 +2793,10 @@
           "hidden-reflection-03"
         ],
         "imageKey": "hidden-reflection-01",
-        "aspectHint": 1.496
+        "aspectHint": 1.496,
+        "tags": [
+          "shanghai"
+        ]
       },
       {
         "id": "invited-worlds",
@@ -2707,7 +2843,10 @@
           "invited-worlds-03"
         ],
         "imageKey": "invited-worlds-01",
-        "aspectHint": 2.073
+        "aspectHint": 2.073,
+        "tags": [
+          "london"
+        ]
       },
       {
         "id": "welcome-to-the-uk",
@@ -2752,7 +2891,10 @@
           "welcome-to-the-uk-01"
         ],
         "imageKey": "welcome-to-the-uk-01",
-        "aspectHint": 0.722
+        "aspectHint": 0.722,
+        "tags": [
+          "london"
+        ]
       },
       {
         "id": "the-paintbrush-of-nature",
@@ -2794,7 +2936,10 @@
           "the-paintbrush-of-nature-02"
         ],
         "imageKey": "the-paintbrush-of-nature-01",
-        "aspectHint": 1.334
+        "aspectHint": 1.334,
+        "tags": [
+          "london"
+        ]
       },
       {
         "id": "press-the-shophouse",
@@ -2863,7 +3008,11 @@
           "press-the-shophouse-01"
         ],
         "imageKey": "press-the-shophouse-01",
-        "aspectHint": 1.532
+        "aspectHint": 1.532,
+        "tags": [
+          "shophouse",
+          "hongkong"
+        ]
       }
     ];
 
@@ -2912,6 +3061,8 @@
         catResearch: 'Research',
         catPress: 'Press',
         navBioCV: 'About',
+        tagRelease: 'Let them go ×',
+        threadsLabel: 'Threads',
         menuLabel: 'Menu',
         copyright: '© 2018–2027 Han Qingshan',
         searchTrigger: 'Search Archive',
@@ -2953,6 +3104,8 @@
         catResearch: '研究',
         catPress: '媒体报道',
         navBioCV: '关于',
+        tagRelease: '放开 ×',
+        threadsLabel: '线索',
         menuLabel: '目录',
         copyright: '© 2018–2027 韩青杉',
         searchTrigger: '检索档案',
@@ -3026,6 +3179,7 @@
         .replace(/'/g, '&#39;');
     }
 
+    const TAG_LABELS = {"unrealised": {"en": "Unrealised Beings", "zh": "Unrealised Beings"}, "women": {"en": "Women & identity", "zh": "女性与身份"}, "buildings": {"en": "Historic buildings", "zh": "历史建筑"}, "princelet": {"en": "4 Princelet Street", "zh": "4 Princelet Street"}, "shophouse": {"en": "THE SHOPHOUSE", "zh": "THE SHOPHOUSE"}, "pointcloud": {"en": "Point cloud", "zh": "点云"}, "london": {"en": "London", "zh": "伦敦"}, "hongkong": {"en": "Hong Kong", "zh": "香港"}, "shanghai": {"en": "Shanghai", "zh": "上海"}};
     const SPACE_SEQ = [{"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 0}, {"k": "cable-temple-leap-02", "id": "cable-temple-leap", "a": 1.003, "t": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 0}, {"k": "the-ten-01", "id": "the-ten", "a": 0.795, "t": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 0}, {"k": "birds-born-in-cage-02", "id": "birds-born-in-cage", "a": 1.0, "t": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 0}, {"k": "hanging-scroll-05", "id": "hanging-scrolls", "a": 1.723, "t": 0}, {"k": "black-gold-politics-03", "id": "black-gold-politics", "a": 1.25, "t": 0}, {"k": "hanging-scroll-06", "id": "hanging-scrolls", "a": 1.528, "t": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 0}, {"k": "hanging-scroll-07", "id": "hanging-scrolls", "a": 1.535, "t": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 0}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 0}, {"k": "the-rise-of-new-forces-02", "id": "the-rise-of-new-forces", "a": 0.813, "t": 1}, {"k": "cable-temple-leap-03", "id": "cable-temple-leap", "a": 0.946, "t": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.402, "t": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1}, {"k": "the-ten-03", "id": "the-ten", "a": 0.948, "t": 1}, {"k": "hidden-reflection-02", "id": "hidden-reflection", "a": 1.496, "t": 1}, {"k": "idols-and-sacrifices-02", "id": "idols-and-sacrifices", "a": 1.5, "t": 1}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.436, "t": 1}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1}, {"k": "invited-worlds-01", "id": "invited-worlds", "a": 2.073, "t": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1}, {"k": "cable-temple-02", "id": "cable-temple", "a": 1.497, "t": 1}, {"k": "thingness-han-04", "id": "thingness-han", "a": 1.775, "t": 1}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1}, {"k": "do-not-look-back-set-forth-02", "id": "do-not-look-back-set-forth", "a": 1.781, "t": 1}, {"k": "do-not-look-back-set-forth-03", "id": "do-not-look-back-set-forth", "a": 1.762, "t": 1}, {"k": "do-not-look-back-set-forth-04", "id": "do-not-look-back-set-forth", "a": 1.79, "t": 1}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.775, "t": 1}, {"k": "tudor-court-04", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "tudor-court-05", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1}, {"k": "another-asian-artist-01", "id": "another-asian-artist", "a": 1.306, "t": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1}, {"k": "the-shophouse-02", "id": "the-shophouse", "a": 1.501, "t": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1}, {"k": "the-shophouse-03", "id": "the-shophouse", "a": 1.5, "t": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1}, {"k": "unveil-limited-01", "id": "unveil-limited", "a": 1.495, "t": 1}, {"k": "the-shophouse-05", "id": "the-shophouse", "a": 1.493, "t": 1}, {"k": "the-shophouse-10", "id": "the-shophouse", "a": 1.435, "t": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1}, {"k": "the-shophouse-11", "id": "the-shophouse", "a": 1.684, "t": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 2}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.402, "t": 2}, {"k": "thingness-of-things-03", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-08", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.264, "t": 2}, {"k": "point-cloud-film-04", "id": "point-cloud-film", "a": 0.556, "t": 2}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 2.304, "t": 2}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 2}, {"k": "point-cloud-film-06", "id": "point-cloud-film", "a": 2.291, "t": 2}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.164, "t": 2}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 2}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 3}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 3}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 3}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 3}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 3}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 3}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 3}];
     const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
     const DEPTH_STEP = 34;
@@ -3322,6 +3476,11 @@
       if (box) box.classList.add('hidden');
     }
 
+    function openThread(tag) {
+      navigateTo('#/space');
+      setTimeout(() => { if (window.setSpaceTag) window.setSpaceTag(tag); }, 700);
+    }
+
     function renderWorkDetail(workId) {
       const item = ARCHIVE_DATA.find((w) => w.id === workId) || ARCHIVE_DATA[0];
       activeWorkId = item.id;
@@ -3410,7 +3569,15 @@
           </div>`;
 
       const pool = ARCHIVE_DATA.filter((w) => w.id !== item.id && w.imageKey);
-      const related = pool.filter((w) => w.series === item.series).concat(pool.filter((w) => w.series !== item.series)).slice(0, 4);
+      const myTags = item.tags || [];
+      const score = (w) => (w.tags || []).filter((x) => myTags.includes(x) && x !== 'unrealised').length * 2 + ((w.tags || []).includes('unrealised') && myTags.includes('unrealised') ? 1 : 0) + (w.series === item.series ? 0.5 : 0);
+      const related = pool.map((w) => [score(w), w]).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 4);
+      const threadsEl = document.getElementById('work-threads');
+      if (threadsEl) {
+        threadsEl.innerHTML = myTags.length
+          ? `<span class="text-[#6E6E73] mr-1">${currentLang === 'zh' ? '线索' : 'Threads'}</span>` + myTags.map((k) => `<button type="button" onclick="openThread('${k}')" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">${esc((TAG_LABELS[k] || {})[currentLang === 'zh' ? 'zh' : 'en'] || k)}</button>`).join('<span class="text-[#C8C8CC]">·</span>')
+          : '';
+      }
       document.getElementById('work-related-grid').innerHTML = related
         .map((rel) => {
           const rTitle = tx(rel.title);
@@ -3467,6 +3634,58 @@
     let ptGeo = null;
     let scanGroup = null, scanMats = [];
     let dissolve = 0;
+    // Threads: choosing a tag gathers every work on that thread into one slowly turning cluster
+    let activeTag = null, clusterK = 0, clusterTarget = 0, clusterZ = 0, clusterR = 150;
+    const clusterSlot = new Map();
+
+    function setSpaceTag(tag) {
+      activeTag = activeTag === tag ? null : tag;
+      clusterTarget = activeTag ? 1 : 0;
+      clusterSlot.clear();
+      if (activeTag) {
+        const members = nodeMeshes.filter((m) => (m.userData.item.tags || []).includes(activeTag));
+        const n = members.length;
+        clusterR = Math.max(150, Math.sqrt(n) * 46);
+        clusterZ = currentZ - (420 + clusterR * 1.6);
+        targetZ = currentZ;
+        members.forEach((m, i) => {
+          const y = 1 - (2 * (i + 0.5)) / n;
+          const r = Math.sqrt(Math.max(0, 1 - y * y));
+          const ph = i * 2.399963;
+          clusterSlot.set(m, { x: Math.cos(ph) * r * 1.65, y: y * 0.95, z: Math.sin(ph) * r * 0.8 });
+        });
+      }
+      noteInteraction();
+      const label = document.getElementById('space-tag-active');
+      if (label) {
+        if (activeTag) {
+          const lab = (TAG_LABELS[activeTag] || {})[currentLang === 'zh' ? 'zh' : 'en'] || activeTag;
+          const works = new Set([...clusterSlot.keys()].map((m) => m.userData.workId)).size;
+          label.querySelector('[data-tag-name]').textContent = lab;
+          label.querySelector('[data-tag-count]').textContent = currentLang === 'zh' ? `${works} 件作品 · ${clusterSlot.size} 张图` : `${works} works · ${clusterSlot.size} images`;
+          label.classList.remove('hidden');
+        } else {
+          label.classList.add('hidden');
+        }
+      }
+      document.querySelectorAll('#space-tags [data-tag]').forEach((b) => {
+        const on = b.getAttribute('data-tag') === activeTag;
+        b.classList.toggle('opacity-100', on);
+        b.classList.toggle('underline', on);
+        b.classList.toggle('opacity-55', !on);
+      });
+    }
+    window.setSpaceTag = setSpaceTag;
+
+    function buildTagBar() {
+      const bar = document.getElementById('space-tags');
+      if (!bar || bar.dataset.lang === currentLang) return;
+      bar.dataset.lang = currentLang;
+      const zh = currentLang === 'zh';
+      bar.innerHTML = Object.keys(TAG_LABELS)
+        .map((k) => `<button type="button" data-tag="${k}" onclick="setSpaceTag('${k}')" class="whitespace-nowrap opacity-55 hover:opacity-100 transition-opacity underline-offset-4">${TAG_LABELS[k][zh ? 'zh' : 'en']}</button>`)
+        .join('<span class="opacity-30">·</span>');
+    }
     let backdropKey = '';
     let sky = null, skyMat = null;
     let holeRim = null, holeGlow = null;
@@ -4082,6 +4301,7 @@
       });
 
       buildScanField();
+      buildTagBar();
 
       // Black hole: dark core, bright lensing ring, tilted orbiting disk of particles
       holeGroup = new THREE.Group();
@@ -4333,7 +4553,8 @@
       }
 
       raycaster.setFromCamera(pointer, camera);
-      const visibleNodes = nodeMeshes.filter((m) => m.visible && m.material.opacity > 0.3);
+      // works shown as point clouds can still be opened
+      const visibleNodes = nodeMeshes.filter((m) => m.visible && (m.material.opacity > 0.3 || (m.userData.pts && m.userData.pts.visible && m.userData.pts.material.uniforms.uOpacity.value > 0.3)));
       const targets = holeCore ? visibleNodes.concat([holeCore]) : visibleNodes;
       const hits = raycaster.intersectObjects(targets, false);
 
@@ -4387,17 +4608,21 @@
       const now = performance.now();
       const t = now / 1000;
       const sway = REDUCED_MOTION ? 0 : 1;
+      if (Math.floor(t * 2) !== Math.floor((t - 0.02) * 2)) buildTagBar();
 
       if (moveHold) {
         targetZ += moveHold * 9;
         noteInteraction();
       }
       // Keep drifting forward when nobody is touching anything
-      if (!REDUCED_MOTION && introStart === null && !introArmed && now - lastInteraction > IDLE_AFTER_MS && !isDraggingSpace) {
+      if (!REDUCED_MOTION && !activeTag && introStart === null && !introArmed && now - lastInteraction > IDLE_AFTER_MS && !isDraggingSpace) {
         const beat = 0.5 - 0.5 * Math.cos((t * Math.PI * 2) / 4.6);
         targetZ -= 0.16 + 0.5 * beat;
       }
 
+      clusterK += (clusterTarget - clusterK) * 0.045;
+      if (clusterTarget === 0 && clusterK < 0.002) clusterK = 0;
+      if (activeTag) targetZ = Math.max(targetZ, clusterZ + clusterR * 1.1);
       currentZ += (targetZ - currentZ) * 0.06;
       currentRotX += (targetRotX - currentRotX) * 0.08;
       currentRotY += (targetRotY - currentRotY) * 0.08;
@@ -4444,22 +4669,38 @@
         const farFade = Math.max(0, Math.min(1, far)) * (1 - fall * 0.85);
         const inHole = spatialDimension === 'singularity';
         // as a work comes within reach it loosens into the points it is made of, and you pass through them
-        const reach = inHole ? 0.06 + 0.94 * Math.max(0, Math.min(1, (220 - dist) / 200)) : Math.max(0, Math.min(1, (480 - dist) / 330));
+        const slot = clusterK > 0 ? clusterSlot.get(m) : null;
+        const ck = clusterK * clusterK * (3 - 2 * clusterK);
+        let reachRaw = inHole ? 0.06 + 0.94 * Math.max(0, Math.min(1, (220 - dist) / 200)) : Math.max(0, Math.min(1, (480 - dist) / 330));
+        if (slot) {
+          const ang = t * 0.07;
+          const sx = slot.x * Math.cos(ang) - slot.z * Math.sin(ang);
+          const sz = slot.x * Math.sin(ang) + slot.z * Math.cos(ang);
+          m.position.x += (sx * clusterR - m.position.x) * ck;
+          m.position.y += (slot.y * clusterR - 18 - m.position.y) * ck;
+          m.scale.setScalar(sizeK * (1 - 0.32 * ck));
+          m.position.z += (clusterZ + sz * clusterR - m.position.z) * ck;
+          m.rotation.y = u.rotY * (1 - ck);
+          reachRaw *= 1 - ck;
+        }
+        const reach = reachRaw;
         const spreadK = Math.pow(reach * reach * (3 - 2 * reach), 1.4);
         const imageK = inHole ? 0 : 1 - Math.max(0, Math.min(1, (reach - 0.25) / 0.3));
         const ptsK = inHole ? 1 : Math.max(0, Math.min(1, (reach - 0.15) / 0.15));
         const exitK = Math.max(0, Math.min(1, (dist + 40) / 70));
-        m.material.opacity = farFade * imageK;
+        const keep = slot ? 1 : 1 - 0.93 * clusterK;
+        const farFadeC = slot ? farFade + (1 - farFade) * ck : farFade;
+        m.material.opacity = farFadeC * imageK * keep;
         const pts = u.pts;
         if (pts) {
           const pu = pts.material.uniforms;
           pu.uSpread.value = inHole ? spreadK * 0.8 : spreadK;
-          pu.uOpacity.value = farFade * ptsK * exitK * (inHole ? 0.95 : 0.9);
+          pu.uOpacity.value = farFadeC * ptsK * exitK * keep * (inHole ? 0.95 : 0.9);
           pu.uSize.value = inHole ? 2.6 : 2.2;
           pu.uTime.value = t;
           pts.visible = pu.uOpacity.value > 0.01 && pu.map.value !== null;
         }
-        m.visible = farFade > 0.01 && (imageK > 0.01 || (pts && pts.visible));
+        m.visible = farFadeC * keep > 0.01 && (imageK > 0.01 || (pts && pts.visible));
       });
 
       const darkMode = spatialDimension === 'singularity';
@@ -4475,7 +4716,7 @@
         m.rotation.y = u.rotY;
         const dist = currentZ - m.position.z;
         const fade = Math.max(0, Math.min(1, 1 - (dist - farStart) / farLen, (dist - 22) / 70)) * (1 - fall * 0.85);
-        m.material.opacity = fade * (darkMode ? 0.16 : 0.92);
+        m.material.opacity = fade * (darkMode ? 0.16 : 0.92) * (1 - 0.9 * clusterK);
         m.material.color.setHex(darkMode ? 0xb7a8d8 : 0xffffff);
         m.visible = fade > 0.01;
       });
