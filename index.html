@@ -345,6 +345,14 @@
         <div id="hud-note" class="text-[11px] opacity-55 mt-1.5 line-clamp-2 leading-relaxed"></div>
       </div>
 
+      <div id="space-touch-hint" class="hidden opacity-0 transition-opacity duration-500 absolute inset-x-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none flex justify-center">
+        <div class="px-4 py-3 rounded-md bg-black/45 text-white text-[12px] leading-relaxed text-center backdrop-blur-sm">
+          <div data-i18n="touchHint1">Swipe up / down to move forward and back</div>
+          <div data-i18n="touchHint2">Swipe sideways to look around · Pinch or use + / − to zoom</div>
+          <div data-i18n="touchHint3">Tap a work to open it</div>
+        </div>
+      </div>
+
       <div id="space-footer-hud" class="absolute bottom-5 left-6 right-6 z-20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pointer-events-none">
         <div class="pointer-events-auto flex items-center gap-3 text-[11px] tabular-nums opacity-65">
           <span class="uppercase tracking-[0.08em] text-[10px]" data-i18n="depthLabel">Depth</span>
@@ -353,6 +361,10 @@
         </div>
 
         <div class="pointer-events-auto flex items-center justify-between sm:justify-end gap-4 text-[11px]">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Move forward or back">
+            <button type="button" id="space-zoom-out" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-current/30 bg-white/40 backdrop-blur-sm flex items-center justify-center text-[16px] leading-none opacity-80 hover:opacity-100 select-none touch-none" aria-label="Move back">&minus;</button>
+            <button type="button" id="space-zoom-in" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-current/30 bg-white/40 backdrop-blur-sm flex items-center justify-center text-[16px] leading-none opacity-80 hover:opacity-100 select-none touch-none" aria-label="Move forward">+</button>
+          </div>
           <button type="button" onclick="jumpToSingularity()" id="singularity-jump-btn" class="opacity-60 hover:opacity-100 transition-opacity flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-current"></span>
             <span data-i18n="singularityJump">Singularity Portal (TENET LiDAR)</span>
@@ -2775,6 +2787,9 @@
       en: {
         artistName: 'Han Qingshan',
         subtitle: 'Artist & Curator',
+        touchHint1: 'Swipe up / down to move forward and back',
+        touchHint2: 'Swipe sideways to look around · Pinch or use + / − to zoom',
+        touchHint3: 'Tap a work to open it',
         searchShort: 'Search',
         navSpatial: 'Spatial Universe',
         navArchive: 'Archive',
@@ -2811,6 +2826,9 @@
       zh: {
         artistName: '韩青杉',
         subtitle: '艺术家与策展人',
+        touchHint1: '上下滑动：前进、后退',
+        touchHint2: '左右滑动：转头看四周 · 双指缩放或按 + / − 也可以前进后退',
+        touchHint3: '点一下作品就能打开',
         searchShort: '检索',
         navSpatial: '空间档案',
         navArchive: '总档案',
@@ -2897,9 +2915,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    const SPACE_SEQ = [{"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 0}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 0}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 0}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 0}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1}, {"k": "birds-born-in-cage-02", "id": "birds-born-in-cage", "a": 1.0, "t": 1}, {"k": "cable-temple-leap-02", "id": "cable-temple-leap", "a": 1.003, "t": 1}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1}, {"k": "the-ten-01", "id": "the-ten", "a": 0.795, "t": 1}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1}, {"k": "black-gold-politics-03", "id": "black-gold-politics", "a": 1.25, "t": 1}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1}, {"k": "hanging-scroll-01", "id": "hanging-scrolls", "a": 0.838, "t": 1}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1}, {"k": "hanging-scroll-05", "id": "hanging-scrolls", "a": 1.723, "t": 1}, {"k": "hanging-scroll-06", "id": "hanging-scrolls", "a": 1.528, "t": 1}, {"k": "hanging-scroll-07", "id": "hanging-scrolls", "a": 1.535, "t": 1}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1}, {"k": "the-rise-of-new-forces-02", "id": "the-rise-of-new-forces", "a": 0.813, "t": 2}, {"k": "cable-temple-leap-03", "id": "cable-temple-leap", "a": 0.946, "t": 2}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 2}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 2}, {"k": "the-ten-03", "id": "the-ten", "a": 0.948, "t": 2}, {"k": "hidden-reflection-02", "id": "hidden-reflection", "a": 1.496, "t": 2}, {"k": "idols-and-sacrifices-02", "id": "idols-and-sacrifices", "a": 1.5, "t": 2}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 2}, {"k": "invited-worlds-01", "id": "invited-worlds", "a": 2.073, "t": 2}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 2}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 2}, {"k": "cable-temple-02", "id": "cable-temple", "a": 1.497, "t": 2}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 0.75, "t": 2}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 2}, {"k": "do-not-look-back-set-forth-02", "id": "do-not-look-back-set-forth", "a": 1.781, "t": 2}, {"k": "do-not-look-back-set-forth-03", "id": "do-not-look-back-set-forth", "a": 1.762, "t": 2}, {"k": "do-not-look-back-set-forth-04", "id": "do-not-look-back-set-forth", "a": 1.79, "t": 2}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 2}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 2}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 2}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-04", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-05", "id": "tudor-court", "a": 1.498, "t": 2}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 2}, {"k": "another-asian-artist-01", "id": "another-asian-artist", "a": 1.306, "t": 2}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 2}, {"k": "the-shophouse-02", "id": "the-shophouse", "a": 1.501, "t": 2}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 2}, {"k": "the-shophouse-03", "id": "the-shophouse", "a": 1.5, "t": 2}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 2}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 2}, {"k": "unveil-limited-01", "id": "unveil-limited", "a": 1.495, "t": 2}, {"k": "the-shophouse-05", "id": "the-shophouse", "a": 1.493, "t": 2}, {"k": "the-shophouse-10", "id": "the-shophouse", "a": 1.435, "t": 2}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 2}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 2}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 2}, {"k": "the-shophouse-11", "id": "the-shophouse", "a": 1.684, "t": 2}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 2}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 2}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 2}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 2}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.402, "t": 2}, {"k": "thingness-of-things-03", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-08", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.264, "t": 2}, {"k": "point-cloud-film-04", "id": "point-cloud-film", "a": 0.556, "t": 2}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 2.304, "t": 2}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 2}, {"k": "point-cloud-film-06", "id": "point-cloud-film", "a": 2.291, "t": 2}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.164, "t": 2}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 2}];
+    const SPACE_SEQ = [{"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 0}, {"k": "cable-temple-leap-02", "id": "cable-temple-leap", "a": 1.003, "t": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 0}, {"k": "the-ten-01", "id": "the-ten", "a": 0.795, "t": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 0}, {"k": "birds-born-in-cage-02", "id": "birds-born-in-cage", "a": 1.0, "t": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 0}, {"k": "hanging-scroll-01", "id": "hanging-scrolls", "a": 0.838, "t": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 0}, {"k": "hanging-scroll-05", "id": "hanging-scrolls", "a": 1.723, "t": 0}, {"k": "black-gold-politics-03", "id": "black-gold-politics", "a": 1.25, "t": 0}, {"k": "hanging-scroll-06", "id": "hanging-scrolls", "a": 1.528, "t": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 0}, {"k": "hanging-scroll-07", "id": "hanging-scrolls", "a": 1.535, "t": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 0}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 0}, {"k": "the-rise-of-new-forces-02", "id": "the-rise-of-new-forces", "a": 0.813, "t": 1}, {"k": "cable-temple-leap-03", "id": "cable-temple-leap", "a": 0.946, "t": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1}, {"k": "the-ten-03", "id": "the-ten", "a": 0.948, "t": 1}, {"k": "hidden-reflection-02", "id": "hidden-reflection", "a": 1.496, "t": 1}, {"k": "idols-and-sacrifices-02", "id": "idols-and-sacrifices", "a": 1.5, "t": 1}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1}, {"k": "invited-worlds-01", "id": "invited-worlds", "a": 2.073, "t": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1}, {"k": "cable-temple-02", "id": "cable-temple", "a": 1.497, "t": 1}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 0.75, "t": 1}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1}, {"k": "do-not-look-back-set-forth-02", "id": "do-not-look-back-set-forth", "a": 1.781, "t": 1}, {"k": "do-not-look-back-set-forth-03", "id": "do-not-look-back-set-forth", "a": 1.762, "t": 1}, {"k": "do-not-look-back-set-forth-04", "id": "do-not-look-back-set-forth", "a": 1.79, "t": 1}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "tudor-court-04", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "tudor-court-05", "id": "tudor-court", "a": 1.498, "t": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1}, {"k": "another-asian-artist-01", "id": "another-asian-artist", "a": 1.306, "t": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1}, {"k": "the-shophouse-02", "id": "the-shophouse", "a": 1.501, "t": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1}, {"k": "the-shophouse-03", "id": "the-shophouse", "a": 1.5, "t": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1}, {"k": "unveil-limited-01", "id": "unveil-limited", "a": 1.495, "t": 1}, {"k": "the-shophouse-05", "id": "the-shophouse", "a": 1.493, "t": 1}, {"k": "the-shophouse-10", "id": "the-shophouse", "a": 1.435, "t": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1}, {"k": "the-shophouse-11", "id": "the-shophouse", "a": 1.684, "t": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 2}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.402, "t": 2}, {"k": "thingness-of-things-03", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-08", "id": "thingness-of-things", "a": 1.777, "t": 2}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.775, "t": 2}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 2}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.264, "t": 2}, {"k": "point-cloud-film-04", "id": "point-cloud-film", "a": 0.556, "t": 2}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 2.304, "t": 2}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 2}, {"k": "point-cloud-film-06", "id": "point-cloud-film", "a": 2.291, "t": 2}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.164, "t": 2}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 2}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 3}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 3}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 3}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 3}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 3}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 3}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 3}];
     const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
-    const DEPTH_STEP = 66;
+    const DEPTH_STEP = 34;
     const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
 
     function navigateTo(hash) {
@@ -3323,7 +3341,7 @@
     let introArmed = false, introInitAt = 0, texturesLoaded = 0;
     const INTRO_MS = 3800;
     const LANES = ['L', 'F', 'R', 'T', 'L', 'R', 'F', 'B', 'R', 'L', 'F', 'T', 'R', 'F', 'L', 'B'];
-    const LANE_VIEW = { F: 130, T: 300, B: 300, L: 380, R: 380 };
+    const LANE_VIEW = { F: 230, T: 300, B: 300, L: 380, R: 380 };
 
     function seeded(seed) {
       return function () {
@@ -3334,29 +3352,45 @@
       };
     }
 
-    // Each plate gets a place: on the left or right as a slanted wall, or upright above, below or in front of you
-    function placePlate(idx) {
-      const r = seeded(idx * 9973 + 17);
-      const lane = LANES[idx % LANES.length];
-      const side = r() < 0.5 ? -1 : 1;
-      const p = { lane, x: 0, y: 0, rotX: 0, rotY: 0, scale: 0.82 + r() * 0.42 };
-      if (lane === 'L' || lane === 'R') {
-        const s = lane === 'L' ? -1 : 1;
-        p.x = s * (160 + r() * 100);
-        p.y = (r() - 0.5) * 130;
-        p.rotY = -s * (0.6 + r() * 0.55);
-        p.scale *= 1.18;
-      } else if (lane === 'T' || lane === 'B') {
-        const s = lane === 'T' ? 1 : -1;
-        p.x = (r() - 0.5) * 230;
-        p.y = s * (105 + r() * 40);
-        p.rotY = (r() - 0.5) * 0.3;
-      } else {
-        p.x = side * (55 + r() * 95);
-        p.y = (r() - 0.5) * 120;
-        p.rotY = (r() - 0.5) * 0.36;
+    // Like a cloud: every work the same size, spread evenly around the path (a Halton sequence keeps the gaps even),
+    // all facing you with only a slight turn, and a clear lane in the middle to travel through.
+    function halton(i, base) {
+      let f = 1, r = 0;
+      while (i > 0) {
+        f /= base;
+        r += f * (i % base);
+        i = Math.floor(i / base);
       }
-      return p;
+      return r;
+    }
+    let haltonCursor = 1;
+    let moveHold = 0;
+    let touchHintTimer = null;
+    function showTouchHint() {
+      const el = document.getElementById('space-touch-hint');
+      if (!el) return;
+      el.classList.remove('hidden');
+      requestAnimationFrame(() => el.classList.remove('opacity-0'));
+      clearTimeout(touchHintTimer);
+      touchHintTimer = setTimeout(hideTouchHint, 6000);
+    }
+    function hideTouchHint() {
+      const el = document.getElementById('space-touch-hint');
+      if (!el || el.classList.contains('hidden')) return;
+      el.classList.add('opacity-0');
+      setTimeout(() => el.classList.add('hidden'), 500);
+    }
+    function placePlate(idx) {
+      const rnd = seeded(idx * 7919 + 3);
+      let x = 0, y = 0;
+      for (let tries = 0; tries < 20; tries++) {
+        const hx = halton(haltonCursor, 2), hy = halton(haltonCursor, 3);
+        haltonCursor += 1;
+        x = (hx * 2 - 1) * 560;
+        y = (hy * 2 - 1) * 330;
+        if ((x / 120) * (x / 120) + (y / 82) * (y / 82) > 1) break;
+      }
+      return { lane: 'F', x, y, rotX: 0, rotY: (rnd() - 0.5) * 0.3, scale: 1 };
     }
 
     function fitLens() {
@@ -3455,9 +3489,12 @@
         const toHole = holeGroup.position.clone().sub(camera.position);
         const dist = toHole.length();
         const ahead = toHole.dot(camera.getWorldDirection(new THREE.Vector3())) > 0;
-        if (ahead && dist > 75) {
+        const nearFade = Math.max(0, Math.min(1, 1 - (dist - 1500) / 900));
+        holeCore.material.opacity = nearFade;
+        holeCore.visible = nearFade > 0.01;
+        if (ahead && dist > 75 && nearFade > 0.01) {
           R = Math.tan(Math.asin(Math.min(0.999, 70 / dist))) / Math.tan((camera.fov * Math.PI) / 360) * 0.5;
-          on = 1 - Math.min(1, Math.max(0, (R - 0.35) / 0.25));
+          on = (1 - Math.min(1, Math.max(0, (R - 0.35) / 0.25))) * nearFade;
           if (Math.abs(_hv.x) > 1.6 || Math.abs(_hv.y) > 1.6) on = 0;
         }
         lensMat.uniforms.uCenter.value.set(_hv.x * 0.5 + 0.5, _hv.y * 0.5 + 0.5);
@@ -3696,8 +3733,8 @@
         const item = node.item;
         const place = placePlate(idx);
         const aspect = node.a || 1.0;
-        const planeH = (92 * place.scale) / Math.sqrt(aspect);
-        const planeW = 92 * place.scale * Math.sqrt(aspect);
+        const planeH = 78 / Math.sqrt(aspect);
+        const planeW = 78 * Math.sqrt(aspect);
         const geo = new THREE.PlaneGeometry(planeW, planeH);
         const mat = new THREE.MeshBasicMaterial({ color: 0xe6e6e4, side: THREE.DoubleSide, transparent: true, fog: false });
         const mesh = new THREE.Mesh(geo, mat);
@@ -3709,7 +3746,7 @@
           baseZ: FIRST_PLATE_Z - idx * DEPTH_STEP,
           rotX: place.rotX,
           rotY: place.rotY,
-          viewDist: LANE_VIEW[place.lane],
+          viewDist: Math.max(230, Math.abs(place.x) * 1.9, Math.abs(place.y) * 2.4),
           lane: place.lane,
           phase: idx * 1.7,
         };
@@ -3734,8 +3771,9 @@
       holeGroup = new THREE.Group();
       holeCore = new THREE.Mesh(
         new THREE.SphereGeometry(70, 64, 64),
-        new THREE.MeshBasicMaterial({ color: 0x000000, fog: false })
+        new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true })
       );
+      holeCore.userData = { hole: true };
       holeGroup.add(holeCore);
       holeGroup.position.set(0, 0, HOLE_BASE_Z);
       scene.add(holeGroup);
@@ -3777,17 +3815,48 @@
         });
       }
 
+      const touches = new Map();
+      let pinchDist = 0;
       canvas.addEventListener('pointerdown', (e) => {
         isDraggingSpace = true;
         dragStart = { x: e.clientX, y: e.clientY };
+        if (e.pointerType === 'touch') {
+          touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.size === 2) {
+            const [p1, p2] = [...touches.values()];
+            pinchDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+          }
+          hideTouchHint();
+        }
         noteInteraction();
       });
+      const endTouch = (e) => {
+        touches.delete(e.pointerId);
+        if (touches.size < 2) pinchDist = 0;
+      };
+      window.addEventListener('pointerup', endTouch);
+      window.addEventListener('pointercancel', endTouch);
 
       window.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        if (isDraggingSpace && isSpaceActive) {
+        if (e.pointerType === 'touch' && touches.has(e.pointerId) && isSpaceActive) {
+          touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (touches.size >= 2) {
+            const [p1, p2] = [...touches.values()];
+            const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+            if (pinchDist) targetZ -= (d - pinchDist) * 3.2;
+            pinchDist = d;
+          } else {
+            const dx = e.clientX - dragStart.x;
+            const dy = e.clientY - dragStart.y;
+            dragStart = { x: e.clientX, y: e.clientY };
+            targetZ += dy * 2.2;
+            targetRotY -= dx * 0.004;
+          }
+          noteInteraction();
+        } else if (isDraggingSpace && isSpaceActive) {
           const dx = e.clientX - dragStart.x;
           const dy = e.clientY - dragStart.y;
           dragStart = { x: e.clientX, y: e.clientY };
@@ -3813,7 +3882,8 @@
         { passive: false }
       );
 
-      canvas.addEventListener('click', () => {
+      canvas.addEventListener('click', (e) => {
+        updateSpatialHover(e.clientX, e.clientY);
         if (!hoveredNode || !hoveredNode.userData) return;
         if (hoveredNode.userData.hole) {
           flyThroughHole();
@@ -3821,6 +3891,21 @@
           navigateTo(`#/work/${encodeURIComponent(hoveredNode.userData.workId)}`);
         }
       });
+
+      // + and - buttons: tap to step, hold to keep moving
+      [['space-zoom-in', -1], ['space-zoom-out', 1]].forEach(([id, dir]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          moveHold = dir;
+          targetZ += dir * 70;
+          hideTouchHint();
+          noteInteraction();
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, () => { moveHold = 0; }));
+      });
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) showTouchHint();
 
       window.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -3916,6 +4001,10 @@
       const t = now / 1000;
       const sway = REDUCED_MOTION ? 0 : 1;
 
+      if (moveHold) {
+        targetZ += moveHold * 9;
+        noteInteraction();
+      }
       // Keep drifting forward when nobody is touching anything
       if (!REDUCED_MOTION && now - lastInteraction > IDLE_AFTER_MS && !isDraggingSpace) {
         targetZ -= 0.22;
@@ -3959,7 +4048,7 @@
         m.rotation.y = u.rotY + Math.sin(t * 0.22 + u.phase) * 0.1 * sway;
         m.rotation.x = 0;
         const dist = currentZ - m.position.z;
-        const far = 1 - (dist - 620) / 620;
+        const far = 1 - (dist - 950) / 850;
         // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
         const near = u.lane === 'F' ? (dist - 22) / 70 : (dist + 30) / 60;
         const fade = Math.max(0, Math.min(1, far, near)) * (1 - fall * 0.85);
