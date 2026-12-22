@@ -30,6 +30,10 @@
 
   <style>
     body.on-space.in-dark-space #mobile-header { color: #F4F4F4; }
+    body.in-dark-space #spatial-hover-hud { background: rgba(24,24,26,0.9); color: #F4F4F4; }
+    #space-tags { transition: opacity 0.25s; }
+    @media (max-width: 639px) { body.card-open #space-tags { opacity: 0; } }
+    #exit-tenet-dimension-btn { white-space: nowrap; }
     :root {
       --bg-primary: #ffffff;
       --text-primary: #111111;
@@ -332,7 +336,7 @@
 
         <div class="pointer-events-auto flex items-center gap-3">
           <button type="button" id="exit-tenet-dimension-btn" onclick="setSpatialDimension('studio')" class="hidden text-[11px] tracking-[0.06em] uppercase px-3 py-1.5 border border-white/30 text-white hover:bg-white hover:text-black transition-colors">
-            <span data-i18n="exitSingularity">← Return to Studio Space</span>
+            <span data-i18n="exitSingularity">← Return</span>
           </button>
           <button type="button" onclick="resetCameraPosition()" class="text-[11px] tracking-[0.04em] opacity-55 hover:opacity-100 transition-opacity px-2 py-1 border border-current/20" title="Reset Spatial Coordinates">
             <span data-i18n="resetOrigin">Origin</span>
@@ -3201,7 +3205,7 @@
         copyright: '© 2018–2027 Han Qingshan',
         searchTrigger: 'Search Archive',
         spaceHint: 'Scroll, drag or use arrow keys to travel · Click a plate to open it · Fly through the black hole to enter the TENET point-cloud field',
-        exitSingularity: '← Return to Studio Space',
+        exitSingularity: '← Return',
         resetOrigin: 'Origin',
         depthLabel: 'Depth',
         singularityJump: 'Singularity Portal (TENET LiDAR)',
@@ -3244,7 +3248,7 @@
         copyright: '© 2018–2027 韩青杉',
         searchTrigger: '检索档案',
         spaceHint: '滚轮、拖拽或方向键前进后退 · 点击图版查看作品 · 穿过黑洞进入 TENET 点云空间',
-        exitSingularity: '← 返回工作室空间',
+        exitSingularity: '← 返回',
         resetOrigin: '原点',
         depthLabel: '景深',
         singularityJump: '奇点门户（TENET 点云）',
@@ -3314,7 +3318,7 @@
     }
 
     const TAG_LABELS = {"unrealised": {"en": "Unrealised Beings", "zh": "Unrealised Beings"}, "women": {"en": "Women & identity", "zh": "女性与身份"}, "buildings": {"en": "Historic buildings", "zh": "历史建筑"}, "princelet": {"en": "4 Princelet Street", "zh": "4 Princelet Street"}, "shophouse": {"en": "THE SHOPHOUSE", "zh": "THE SHOPHOUSE"}, "pointcloud": {"en": "Point cloud", "zh": "点云"}, "london": {"en": "London", "zh": "伦敦"}, "hongkong": {"en": "Hong Kong", "zh": "香港"}, "shanghai": {"en": "Shanghai", "zh": "上海"}};
-    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 1}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1, "h": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0}];
+    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 1, "p": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0, "p": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1, "p": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0, "p": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0, "p": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1, "p": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1, "p": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1, "p": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0, "p": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0, "p": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0, "p": 1}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0, "p": 1}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0, "p": 1}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0, "p": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0, "p": 1}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0, "p": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0, "p": 0}];
     const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
     const DEPTH_STEP = 46;
     const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
@@ -3801,8 +3805,14 @@
     const WORK_COLOURS = [[164,135,36],[86,19,46],[74,141,166],[14,73,87],[213,176,120],[129,39,67],[157,80,95],[118,84,25],[196,60,120],[60,120,96],[230,150,60],[70,90,170]];
     let prevPhase = null;
     // Works turn into point clouds: each plate carries a grid of points sampled from its own image
-    const PT_GRID = Math.min(window.innerWidth, window.innerHeight) < 700 ? 64 : 88;
-    let ptGeo = null;
+    const SMALL_SCREEN = Math.min(window.innerWidth, window.innerHeight) < 700;
+    // points along each side of a picture: close up, and for those still far away
+    const PT_GRID = SMALL_SCREEN ? 230 : 280;
+    const PT_GRID_MID = 150;
+    const PT_GRID_FAR = 90;
+    let ptLight = 0; // rises when a device cannot keep up; the scans then thin out one step
+    let frameAvg = 16, lastFrameAt = 0, slowSince = 0;
+    let ptGeo = null, ptGeoMid = null, ptGeoFar = null;
     let scanGroup = null, scanMats = [];
     let dissolve = 0;
     let soloPause = 0;
@@ -3811,6 +3821,7 @@
     const clusterSlot = new Map();
 
     function setSpaceTag(tag) {
+      hideCard();
       activeTag = activeTag === tag ? null : tag;
       clusterTarget = activeTag ? 1 : 0;
       clusterSlot.clear();
@@ -4198,7 +4209,7 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function makePlatePointGeometry() {
+    function makePlatePointGeometry(PT_GRID) {
       const n = PT_GRID * PT_GRID;
       const pos = new Float32Array(n * 3);
       const uv = new Float32Array(n * 2);
@@ -4207,7 +4218,7 @@
       let k = 0;
       for (let j = 0; j < PT_GRID; j++) {
         for (let i = 0; i < PT_GRID; i++) {
-          const u = (i + 0.5) / PT_GRID, v = (j + 0.5) / PT_GRID;
+          const u = (i + 0.5 + (rr() - 0.5) * 0.7) / PT_GRID, v = (j + 0.5 + (rr() - 0.5) * 0.7) / PT_GRID;
           pos[k * 3] = u - 0.5;
           pos[k * 3 + 1] = v - 0.5;
           pos[k * 3 + 2] = 0;
@@ -4234,46 +4245,48 @@
           map: { value: null },
           uW: { value: w },
           uH: { value: h },
-          uSpread: { value: 0 },
+          uFly: { value: 0 },
+          uRelief: { value: 0 },
           uOpacity: { value: 0 },
-          uSize: { value: 2.2 },
-          uPx: { value: window.devicePixelRatio || 1 },
+          uDot: { value: 1 },
+          uMax: { value: 4 * Math.min(2, window.devicePixelRatio || 1) },
           uTime: { value: 0 },
-          uDis: { value: 0 },
+          uLod: { value: 1 },
         },
         vertexShader: `
           attribute vec4 rnd;
-          uniform float uW, uH, uSpread, uSize, uPx, uTime, uDis;
-          varying vec2 vUv;
-          varying float vR;
-          varying float vFly;
+          uniform sampler2D map;
+          uniform float uW, uH, uFly, uRelief, uDot, uMax, uTime, uLod;
+          varying vec3 vCol;
+          varying float vGone;
           void main() {
-            vUv = uv;
-            vR = rnd.w;
-            float h = fract(sin(dot(floor(uv * ${PT_GRID.toFixed(1)}), vec2(12.9898, 78.233))) * 43758.5453) * 0.3;
-            float loose = clamp((uDis - h - 0.12) * 1.6, 0.0, 1.0);
-            vFly = loose;
-            vec3 p = vec3(position.x * uW, position.y * uH, 0.0);
-            float s = uSpread * loose * (0.4 + rnd.w * 0.9);
-            p += rnd.xyz * vec3(90.0, 70.0, 80.0) * s;
-            p.z += s * 60.0;
-            p += rnd.xyz * 0.9 * sin(uTime * 0.8 + rnd.w * 40.0);
+            // each point takes the average colour of its patch, so the scan is dense but not noisy
+            #if __VERSION__ >= 300
+              vCol = textureLod(map, uv, uLod).rgb;
+            #else
+              vCol = texture2DLod(map, uv, uLod).rgb;
+            #endif
+            float lum = dot(vCol, vec3(0.3, 0.59, 0.11));
+            float loose = clamp(uFly * 1.5 - rnd.w * 0.5, 0.0, 1.0);
+            loose *= loose;
+            vec3 p = vec3(position.x * uW, position.y * uH, (lum - 0.5) * uRelief);
+            p += rnd.xyz * vec3(80.0, 64.0, 80.0) * loose * (0.4 + rnd.w * 0.9);
+            p.z += loose * 50.0;
+            p += rnd.xyz * 0.16 * sin(uTime * 0.8 + rnd.w * 40.0);
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
-            gl_PointSize = h < uDis ? min(uSize * uPx * (320.0 / max(1.0, -mv.z)), 5.0 * uPx) : 0.0;
+            // points right in front of your eyes clear away instead of turning into big bubbles
+            vGone = 1.0 - (1.0 - 0.8 * loose) * smoothstep(24.0, 120.0, -mv.z);
+            gl_PointSize = clamp(uDot / max(1.0, -mv.z), 1.0, uMax);
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: `
-          uniform sampler2D map;
           uniform float uOpacity;
-          varying vec2 vUv;
-          varying float vR;
-          varying float vFly;
-          uniform float uSpread;
+          varying vec3 vCol;
+          varying float vGone;
           void main() {
             vec2 c = gl_PointCoord - 0.5;
             if (dot(c, c) > 0.25) discard;
-            vec4 col = texture2D(map, vUv);
-            gl_FragColor = vec4(col.rgb, uOpacity * (1.0 - 0.85 * vFly * min(1.0, uSpread)));
+            gl_FragColor = vec4(vCol, uOpacity * (1.0 - vGone));
           }`,
         transparent: true,
         depthWrite: false,
@@ -4295,7 +4308,7 @@
       panels.forEach((pn, pi) => {
         const img = new Image();
         img.onload = () => {
-          const cw = 220, ch = Math.round((220 * img.height) / img.width);
+          const cw = SMALL_SCREEN ? 360 : 460, ch = Math.round((cw * img.height) / img.width);
           const c = document.createElement('canvas');
           c.width = cw;
           c.height = ch;
@@ -4319,7 +4332,7 @@
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
           geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-          const m = new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, sizeAttenuation: true });
+          const m = new THREE.PointsMaterial({ size: 1.5, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, sizeAttenuation: true });
           scanMats.push(m);
           const pts = new THREE.Points(geo, m);
           pts.position.set(pn.x, pn.y, pn.z);
@@ -4458,15 +4471,6 @@
         const planeW = 78 * Math.sqrt(aspect);
         const geo = new THREE.PlaneGeometry(planeW, planeH);
         const mat = new THREE.MeshBasicMaterial({ color: 0xe6e6e4, side: THREE.DoubleSide, transparent: true, fog: false });
-        const dis = { value: 0 };
-        mat.userData.dis = dis;
-        mat.onBeforeCompile = (sh) => {
-          sh.uniforms.uDis = dis;
-          sh.uniforms.uAsp = { value: planeW > planeH ? new THREE.Vector2(planeW / planeH, 1) : new THREE.Vector2(1, planeH / planeW) };
-          sh.fragmentShader = sh.fragmentShader
-            .replace('void main() {', 'uniform float uDis;\nuniform vec2 uAsp;\nvoid main() {')
-            .replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\nif (uDis > 0.0) {\n vec2 q = vUv * ' + PT_GRID.toFixed(1) + ';\n float hh = fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453) * 0.3;\n float gone = clamp((uDis - hh) / 0.6, 0.0, 1.0);\n vec2 c = (fract(q) - 0.5) * uAsp;\n if (length(c) > mix(0.74, 0.0, pow(gone, 0.6))) discard;\n}\n#endif');
-        };
         const mesh = new THREE.Mesh(geo, mat);
         mesh.userData = {
           workId: node.id,
@@ -4483,20 +4487,29 @@
         };
         mesh.position.set(mesh.userData.baseX, mesh.userData.baseY, mesh.userData.baseZ);
         mesh.rotation.order = 'YXZ';
-        if (!ptGeo) ptGeo = makePlatePointGeometry();
-        const ptMat = makePlatePointMaterial(planeW, planeH);
-        const pts = new THREE.Points(ptGeo, ptMat);
-        pts.visible = false;
-        pts.frustumCulled = false;
-        mesh.add(pts);
-        mesh.userData.pts = pts;
+        // Works that exist as objects stay whole. Exhibitions and rooms that are over survive as scans, so they turn to points
+        let ptMat = null;
+        if (node.p) {
+          if (!ptGeo) {
+            ptGeo = makePlatePointGeometry(PT_GRID);
+            ptGeoMid = makePlatePointGeometry(PT_GRID_MID);
+            ptGeoFar = makePlatePointGeometry(PT_GRID_FAR);
+          }
+          ptMat = makePlatePointMaterial(planeW, planeH);
+          const pts = new THREE.Points(ptGeoFar, ptMat);
+          pts.visible = false;
+          pts.frustumCulled = false;
+          mesh.add(pts);
+          mesh.userData.pts = pts;
+          mesh.userData.cell = Math.max(planeW, planeH);
+        }
         loader.load(
           `images/space/${node.k}.webp`,
           (tex) => {
             mat.map = tex;
             mat.color.setHex(0xffffff);
             mat.needsUpdate = true;
-            ptMat.uniforms.map.value = tex;
+            if (ptMat) ptMat.uniforms.map.value = tex;
             texturesLoaded += 1;
           },
           undefined,
@@ -4629,11 +4642,13 @@
       }
 
       const touches = new Map();
+      let cardTimer = 0;
       let pinchDist = 0;
       canvas.addEventListener('pointerdown', (e) => {
         isDraggingSpace = true;
         dragStart = { x: e.clientX, y: e.clientY };
         if (e.pointerType === 'touch') {
+          clearTimeout(cardTimer);
           touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (touches.size === 2) {
             const [p1, p2] = [...touches.values()];
@@ -4646,6 +4661,11 @@
       const endTouch = (e) => {
         touches.delete(e.pointerId);
         if (touches.size < 2) pinchDist = 0;
+        // on a phone the card would otherwise stay on top of the picture after you lift your finger
+        if (e.pointerType === 'touch') {
+          clearTimeout(cardTimer);
+          cardTimer = setTimeout(hideCard, 1600);
+        }
       };
       window.addEventListener('pointerup', endTouch);
       window.addEventListener('pointercancel', endTouch);
@@ -4750,11 +4770,17 @@
       animateSpatial();
     }
 
+    function hideCard() {
+      const hud = document.getElementById('spatial-hover-hud');
+      if (hud) hud.style.opacity = '0';
+      document.body.classList.remove('card-open');
+    }
+
     function updateSpatialHover(clientX, clientY) {
       const hud = document.getElementById('spatial-hover-hud');
       const canvas = document.getElementById('spatial-canvas');
       if (!isSpaceActive || !camera || !raycaster || !hud || !canvas) {
-        if (hud) hud.style.opacity = '0';
+        if (hud) { hud.style.opacity = '0'; document.body.classList.remove('card-open'); }
         return;
       }
 
@@ -4782,13 +4808,14 @@
           document.getElementById('hud-medium').textContent = tx(item.medium);
           document.getElementById('hud-note').textContent = tx(item.statement);
         }
-        hud.style.left = `${Math.min(window.innerWidth - 310, clientX + 16)}px`;
-        hud.style.top = `${Math.min(window.innerHeight - 130, clientY + 16)}px`;
+        hud.style.left = `${Math.max(12, Math.min(window.innerWidth - hud.offsetWidth - 16, clientX + 16))}px`;
+        hud.style.top = `${Math.max(60, Math.min(window.innerHeight - hud.offsetHeight - (window.innerWidth < 640 ? 96 : 16), clientY + 16))}px`;
         hud.style.opacity = '1';
+        document.body.classList.add('card-open');
       } else {
         hoveredNode = null;
         canvas.classList.remove('is-hovering-node');
-        hud.style.opacity = '0';
+        { hud.style.opacity = '0'; document.body.classList.remove('card-open'); }
       }
     }
 
@@ -4812,6 +4839,16 @@
       if (!isSpaceActive || !renderer || !scene || !camera) return;
 
       const now = performance.now();
+      const dtf = now - lastFrameAt;
+      lastFrameAt = now;
+      if (dtf < 400) {
+        frameAvg += (dtf - frameAvg) * 0.05;
+        if (frameAvg < 38) slowSince = now;
+        else if (ptLight < 2 && introStart === null && !introArmed && now - slowSince > 2500) {
+          ptLight += 1;
+          slowSince = now;
+        }
+      }
       const t = now / 1000;
       const sway = REDUCED_MOTION ? 0 : 1;
       if (Math.floor(t * 2) !== Math.floor((t - 0.02) * 2)) buildTagBar();
@@ -4859,6 +4896,7 @@
       const clearTo = spatialDimension === 'singularity' ? 640 : 430;
       const depthFade = (d) => (d < clearTo ? 1 : Math.exp(-(d - clearTo) / 430)) * Math.max(0, Math.min(1, (1750 - d) / 450));
       let soloNear = 0;
+      const pxPerUnit = (renderer.domElement.height * 0.5) / Math.tan((camera.fov * Math.PI) / 360);
       nodeMeshes.forEach((m) => {
         const u = m.userData;
         const spread = 1 + fall * 0.9;
@@ -4881,10 +4919,9 @@
         // Plates in front of you fade as you pass through them; slanted walls stay solid until they are beside you
         const farFade = Math.max(0, Math.min(1, far)) * (1 - fall * 0.85);
         const inHole = spatialDimension === 'singularity';
-        // as a work comes within reach it loosens into the points it is made of, and you pass through them
         const slot = clusterK > 0 ? clusterSlot.get(m) : null;
         const ck = clusterK * clusterK * (3 - 2 * clusterK);
-        let reachRaw = inHole ? 0.06 + 0.94 * Math.max(0, Math.min(1, (220 - dist) / 200)) : Math.max(0, Math.min(1, (285 - dist) / 175));
+        let hold = 0;
         if (slot) {
           const ang = t * 0.07;
           const sx = slot.x * Math.cos(ang) - slot.z * Math.sin(ang);
@@ -4894,28 +4931,39 @@
           m.scale.setScalar(size + (sizeK * 0.68 - size) * ck);
           m.position.z += (clusterZ + sz * clusterR - m.position.z) * ck;
           m.rotation.y = turn * (1 - ck);
-          reachRaw *= 1 - ck;
+          hold = ck;
         }
-        const reach = reachRaw;
-        const spreadK = Math.pow(reach * reach * (3 - 2 * reach), 1.4);
-        const imageK = inHole || reach >= 0.999 ? 0 : 1;
-        m.material.userData.dis.value = reach;
-        const ptsK = inHole || reach > 0.002 ? 1 : 0;
-        const exitK = Math.max(0, Math.min(1, (dist + 40) / 70));
         const keep = slot ? 1 : 1 - 0.93 * clusterK;
         const farFadeC = slot ? farFade + (1 - farFade) * ck : farFade;
-        m.material.opacity = farFadeC * imageK * keep;
         const pts = u.pts;
-        if (pts) {
-          const pu = pts.material.uniforms;
-          pu.uSpread.value = inHole ? spreadK * 0.8 : 0.35 + spreadK * 0.75;
-          pu.uDis.value = inHole ? 1.01 : reach;
-          pu.uOpacity.value = farFadeC * ptsK * exitK * keep * (inHole ? 0.95 : 0.9);
-          pu.uSize.value = inHole ? 2.6 : 2.2;
-          pu.uTime.value = t;
-          pts.visible = pu.uOpacity.value > 0.01 && pu.map.value !== null;
+        if (!pts) {
+          // an object: it stays whole, and simply clears as you walk past it
+          const n = Math.max(0, Math.min(1, (dist - 80) / 150));
+          const pass = n * n * (3 - 2 * n);
+          m.material.opacity = farFadeC * keep * (pass + (1 - pass) * hold);
+          m.visible = m.material.opacity > 0.01;
+          return;
         }
-        m.visible = farFadeC * keep > 0.01 && (imageK > 0.01 || (pts && pts.visible));
+        // a room or an exhibition: first the picture gives way to a dense scan of itself, then the scan opens and lets you through
+        const scan = (inHole ? 1 : Math.max(0, Math.min(1, (520 - dist) / 180))) * (1 - hold);
+        const fly = Math.max(0, Math.min(1, ((inHole ? 200 : 250) - dist) / 200)) * (1 - hold);
+        const ready = pts.material.uniforms.map.value !== null;
+        const exitK = Math.max(0, Math.min(1, (dist + 40) / 70));
+        const imageK = ready ? 1 - Math.max(0, Math.min(1, (scan - 0.2) / 0.6)) : 1;
+        m.material.opacity = farFadeC * imageK * keep;
+        m.material.depthWrite = scan <= 0;
+        const pu = pts.material.uniforms;
+        const level = Math.min(2, (dist < 560 ? 0 : dist < 950 ? 1 : 2) + ptLight);
+        const grid = level === 0 ? PT_GRID : level === 1 ? PT_GRID_MID : PT_GRID_FAR;
+        pts.geometry = level === 0 ? ptGeo : level === 1 ? ptGeoMid : ptGeoFar;
+        pu.uFly.value = fly;
+        pu.uRelief.value = 9 * scan;
+        pu.uDot.value = (u.cell / grid) * 1.42 * m.scale.x * pxPerUnit;
+        pu.uLod.value = Math.max(0, Math.log2(640 / grid));
+        pu.uOpacity.value = farFadeC * Math.min(1, scan * 4) * exitK * keep;
+        pu.uTime.value = t;
+        pts.visible = ready && pu.uOpacity.value > 0.01;
+        m.visible = farFadeC * keep > 0.01 && (imageK > 0.01 || pts.visible);
       });
 
       soloPause += (soloNear - soloPause) * 0.05;
