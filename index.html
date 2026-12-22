@@ -4044,7 +4044,7 @@
       lensMat.uniforms.uR.value = R;
       lensMat.uniforms.uOn.value = on;
       lensMat.uniforms.uDark.value = dark ? 1 : 0;
-      lensMat.uniforms.uVig.value = dark ? 0.28 : 0.07;
+      lensMat.uniforms.uVig.value = dark ? 0.28 : 0.03;
       renderer.setRenderTarget(lensTarget);
       renderer.render(scene, camera);
       renderer.setRenderTarget(null);
@@ -4056,11 +4056,11 @@
     }
 
     // Sky palettes along the journey: zenith, horizon, nadir, and the glow around the vanishing point
-    // No colour of its own: a white room, a little greyer above, below and further in, so the works carry all the colour
+    // Pearl white above and below, opening to pure white at the horizon; no colour of its own, so the works carry it
     const SKY_STOPS = [
-      { z: [241, 241, 241], h: [254, 254, 254], n: [234, 234, 235], g: [255, 255, 255], l: [0, 0, 0] },
-      { z: [236, 236, 236], h: [252, 252, 252], n: [228, 228, 229], g: [255, 255, 255], l: [0, 0, 0] },
-      { z: [228, 228, 229], h: [249, 249, 249], n: [218, 218, 220], g: [255, 255, 255], l: [0, 0, 0] },
+      { z: [226, 228, 228], h: [255, 255, 255], n: [224, 223, 220], g: [255, 255, 255], l: [0, 0, 0] },
+      { z: [222, 224, 225], h: [255, 255, 255], n: [219, 218, 216], g: [255, 255, 255], l: [0, 0, 0] },
+      { z: [216, 219, 220], h: [255, 255, 255], n: [212, 212, 210], g: [255, 255, 255], l: [0, 0, 0] },
     ];
     const SKY_DARK = { z: [7, 7, 8], h: [27, 27, 29], n: [11, 11, 12], g: [58, 58, 62], l: [0, 0, 0] };
 
@@ -4122,10 +4122,15 @@
           void main() {
             vec3 d = normalize(vDir);
             float h = d.y;
-            vec3 col = h > 0.0 ? mix(horizon, zenith, pow(h, 0.55)) : mix(horizon, nadir, pow(-h, 0.5));
-            col += horizon * 0.12 * exp(-abs(h) * 9.0);
+            float e = pow(smoothstep(0.0, 0.6, abs(h)), 0.85);
+            vec3 col = mix(horizon, h > 0.0 ? zenith : nadir, e);
+            // the faint sheen of a pearl: a hair warmer on one side, a hair cooler on the other, never purple
+            float a = d.x * 5.0 + h * 4.0;
+            col += 0.009 * e * sin(a) * vec3(1.0, 0.25, -1.0) * step(0.5, horizon.r);
             float ahead = max(0.0, -d.z);
-            col = mix(col, glow, pow(ahead, 14.0) * 0.55);
+            col = mix(col, glow, pow(ahead, 14.0) * 0.4);
+            // a grain finer than one step of grey, so the pale gradient has no bands
+            col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
             gl_FragColor = vec4(col, 1.0);
           }`,
         side: THREE.BackSide,
