@@ -30,9 +30,26 @@
 
   <style>
     body.on-space.in-dark-space #mobile-header { color: #F4F4F4; }
-    body.in-dark-space #spatial-hover-hud { background: rgba(24,24,26,0.9); color: #F4F4F4; }
+    #spatial-hover-hud { color: #111; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px #fff; }
+    body.in-dark-space #spatial-hover-hud { color: #F4F4F4; text-shadow: 0 0 2px #0b0b0d, 0 0 5px #0b0b0d, 0 0 10px #0b0b0d, 0 0 18px #0b0b0d; }
+    #spatial-hover-hud::before { content: ; position: absolute; inset: -10px -22px; z-index: -1; border-radius: 50%; background: rgba(255,255,255,0.72); filter: blur(14px); }
+    body.in-dark-space #spatial-hover-hud::before { background: rgba(11,11,13,0.72); }
     #space-tags { transition: opacity 0.25s; }
-    @media (max-width: 639px) { body.card-open #space-tags { opacity: 0; } }
+    #space-footer-hud button, #space-footer-hud a { white-space: nowrap; }
+    @media (max-width: 639px) {
+      body.card-open #space-tags { opacity: 0; }
+      #space-tags { left: 20px; right: 20px; bottom: 74px; font-size: 10px; gap: 0 13px; line-height: 1.25; }
+      #space-tags > span { display: none; }
+      #space-tags button { padding: 4px 0; }
+      #space-tag-active [data-tag-name] { font-size: 17px; }
+      #space-footer-hud { left: 20px; right: 20px; bottom: 18px; justify-content: stretch; }
+      #space-footer-hud > div:last-child { width: 100%; font-size: 10px; }
+      #space-zoom-out, #space-zoom-in { width: 32px; height: 32px; }
+      #spatial-hover-hud { left: 24px !important; right: 24px; top: auto !important; bottom: 76px; max-width: none !important; text-align: center; }
+      #spatial-hover-hud::before { display: none; }
+      #hud-title { font-size: 12.5px; }
+      #hud-medium { font-size: 10.5px; }
+    }
     #exit-tenet-dimension-btn { white-space: nowrap; }
     :root {
       --bg-primary: #ffffff;
@@ -344,14 +361,10 @@
         </div>
       </div>
 
-      <div id="spatial-hover-hud" class="pointer-events-none fixed z-30 opacity-0 transition-opacity duration-200 max-w-[290px] px-3.5 py-2.5 backdrop-blur-md border border-current/15 bg-white/90 text-[#111111]">
-        <div class="flex items-baseline justify-between gap-3">
-          <span id="hud-year" class="text-[10px] tabular-nums opacity-55"></span>
-          <span id="hud-category" class="text-[10px] uppercase tracking-[0.08em] opacity-55"></span>
-        </div>
-        <div id="hud-title" class="text-[13px] font-medium tracking-[-0.01em] mt-0.5 leading-snug"></div>
-        <div id="hud-medium" class="text-[11px] opacity-65 mt-0.5 leading-snug"></div>
-        <div id="hud-note" class="text-[11px] opacity-55 mt-1.5 line-clamp-2 leading-relaxed"></div>
+      <div id="spatial-hover-hud" class="pointer-events-none fixed z-30 opacity-0 transition-opacity duration-300 max-w-[320px]">
+        <div id="hud-title" class="text-[13px] font-medium tracking-[-0.01em] leading-snug"></div>
+        <div class="text-[11px] mt-0.5 leading-snug"><span id="hud-year" class="tabular-nums"></span> <span id="hud-medium"></span></div>
+        <span id="hud-category" class="hidden"></span><span id="hud-note" class="hidden"></span>
       </div>
 
       <div id="space-touch-hint" class="hidden opacity-0 transition-opacity duration-500 absolute inset-x-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none flex justify-center">
@@ -3318,7 +3331,7 @@
     }
 
     const TAG_LABELS = {"unrealised": {"en": "Unrealised Beings", "zh": "Unrealised Beings"}, "women": {"en": "Women & identity", "zh": "女性与身份"}, "buildings": {"en": "Historic buildings", "zh": "历史建筑"}, "princelet": {"en": "4 Princelet Street", "zh": "4 Princelet Street"}, "shophouse": {"en": "THE SHOPHOUSE", "zh": "THE SHOPHOUSE"}, "pointcloud": {"en": "Point cloud", "zh": "点云"}, "london": {"en": "London", "zh": "伦敦"}, "hongkong": {"en": "Hong Kong", "zh": "香港"}, "shanghai": {"en": "Shanghai", "zh": "上海"}};
-    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 1, "p": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0, "p": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1, "p": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0, "p": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0, "p": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1, "p": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1, "p": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1, "p": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0, "p": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0, "p": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0, "p": 1}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0, "p": 1}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0, "p": 1}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0, "p": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0, "p": 1}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0, "p": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0, "p": 0}];
+    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 1, "p": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0, "p": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1, "p": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0, "p": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0, "p": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1, "p": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1, "p": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1, "p": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0, "p": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0, "p": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0, "p": 1}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0, "p": 1}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0, "p": 1}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0, "p": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0, "p": 1}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0, "p": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0, "p": 0}];
     const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
     const DEPTH_STEP = 46;
     const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
@@ -4022,6 +4035,7 @@
     }
 
     function renderWithLens() {
+      if (hoveredNode && hoveredNode.userData.workId && document.body.classList.contains('card-open')) placeCard();
       if (!lensTarget) {
         renderer.render(scene, camera);
         return;
@@ -4770,6 +4784,25 @@
       animateSpatial();
     }
 
+    // The caption sits under the picture it belongs to, like a label on a gallery wall (on phones it takes the place of the tags)
+    const _cp = new THREE.Vector3();
+    function placeCard(clientX, clientY) {
+      const hud = document.getElementById('spatial-hover-hud');
+      if (!hud || !hoveredNode || !camera || window.innerWidth < 640) return;
+      let x = clientX + 16, y = clientY + 16;
+      const g = hoveredNode.geometry && hoveredNode.geometry.parameters;
+      if (hoveredNode.userData.workId && g && g.width) {
+        hoveredNode.updateMatrixWorld();
+        _cp.set(-g.width / 2, -g.height / 2, 0).applyMatrix4(hoveredNode.matrixWorld).project(camera);
+        x = (_cp.x * 0.5 + 0.5) * window.innerWidth;
+        y = (0.5 - _cp.y * 0.5) * window.innerHeight + 10;
+      } else if (x === undefined || Number.isNaN(x)) {
+        return;
+      }
+      hud.style.left = `${Math.max(24, Math.min(window.innerWidth - hud.offsetWidth - 24, x))}px`;
+      hud.style.top = `${Math.max(64, Math.min(window.innerHeight - hud.offsetHeight - 92, y))}px`;
+    }
+
     function hideCard() {
       const hud = document.getElementById('spatial-hover-hud');
       if (hud) hud.style.opacity = '0';
@@ -4802,14 +4835,14 @@
           document.getElementById('hud-note').textContent = '';
         } else {
           const item = hoveredNode.userData.item;
-          document.getElementById('hud-year').textContent = yr(item);
+          const med = tx(item.medium) || '';
+          document.getElementById('hud-year').textContent = item.year ? `${yr(item)}${med ? ' ·' : ''}` : '';
           document.getElementById('hud-category').textContent = item.category;
           document.getElementById('hud-title').textContent = tx(item.title);
-          document.getElementById('hud-medium').textContent = tx(item.medium);
-          document.getElementById('hud-note').textContent = tx(item.statement);
+          document.getElementById('hud-medium').textContent = med;
+          document.getElementById('hud-note').textContent = '';
         }
-        hud.style.left = `${Math.max(12, Math.min(window.innerWidth - hud.offsetWidth - 16, clientX + 16))}px`;
-        hud.style.top = `${Math.max(60, Math.min(window.innerHeight - hud.offsetHeight - (window.innerWidth < 640 ? 96 : 16), clientY + 16))}px`;
+        placeCard(clientX, clientY);
         hud.style.opacity = '1';
         document.body.classList.add('card-open');
       } else {
