@@ -397,7 +397,7 @@
           </div>
           <button type="button" onclick="jumpToSingularity()" id="singularity-jump-btn" class="opacity-60 hover:opacity-100 transition-opacity flex items-center gap-1.5">
             <span class="inline-block w-2 h-2 rounded-full bg-current"></span>
-            <span data-i18n="singularityJump">Singularity Portal (TENET LiDAR)</span>
+            <span data-i18n="singularityJump">Point Cloud Archive</span>
           </button>
           <a href="#/archive" class="opacity-60 hover:opacity-100 transition-opacity underline underline-offset-4">
             <span data-i18n="switchIndex">Index View →</span>
@@ -592,7 +592,7 @@
           </p>
         </div>
         <button type="button" onclick="enterTenetSpatialMode()" class="self-start md:self-auto px-4 py-2.5 bg-[#111111] text-white text-[12px] tracking-[0.03em] hover:bg-[#333333] transition-colors">
-          Enter 3D Point-Cloud Singularity →
+          Enter the Point Cloud Archive →
         </button>
       </div>
 
@@ -649,7 +649,7 @@
         <div class="text-[11px] uppercase tracking-[0.14em] text-[#6E6E73] mb-1.5">Curriculum Vitae</div>
         <h2 class="text-[28px] sm:text-[34px] font-normal tracking-[-0.03em]" data-i18n="artistName">Han Qingshan</h2>
         <p class="text-[14px] text-[#6E6E73] mt-2 leading-relaxed max-w-2xl">
-          Artist, curator and researcher working across London, Hong Kong and Singapore. Founder and Director of TENET; Co-Founder of THE SHOPHOUSE and Unveil Limited Ltd, Hong Kong (2019–2022).
+          Artist, curator and researcher working across London, Hong Kong and Singapore. Founder and Director of TENET; Co-Founder of THE SHOPHOUSE and Unveil Limited Ltd, Hong Kong (2019–2022). Member of the <a href="https://britishartnetwork.org.uk/membership/members/qingshan-han/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 text-[#111111]">British Art Network (BAN)</a>.
         </p>
       </div>
 
@@ -3221,7 +3221,7 @@
         exitSingularity: '← Return',
         resetOrigin: 'Origin',
         depthLabel: 'Depth',
-        singularityJump: 'Singularity Portal (TENET LiDAR)',
+        singularityJump: 'Point Cloud Archive',
         switchIndex: 'Index View →',
         archiveEyebrow: 'Catalogue Raisonné & Digital Archive',
         viewPlates: 'Plates',
@@ -3264,7 +3264,7 @@
         exitSingularity: '← 返回',
         resetOrigin: '原点',
         depthLabel: '景深',
-        singularityJump: '奇点门户（TENET 点云）',
+        singularityJump: '点云档案',
         switchIndex: '索引视图 →',
         archiveEyebrow: '文献目录与数位档案',
         viewPlates: '图版',
@@ -3330,8 +3330,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    const TAG_LABELS = {"unrealised": {"en": "Unrealised Beings", "zh": "Unrealised Beings"}, "women": {"en": "Women & identity", "zh": "女性与身份"}, "buildings": {"en": "Historic buildings", "zh": "历史建筑"}, "princelet": {"en": "4 Princelet Street", "zh": "4 Princelet Street"}, "shophouse": {"en": "THE SHOPHOUSE", "zh": "THE SHOPHOUSE"}, "pointcloud": {"en": "Point cloud", "zh": "点云"}, "london": {"en": "London", "zh": "伦敦"}, "hongkong": {"en": "Hong Kong", "zh": "香港"}, "shanghai": {"en": "Shanghai", "zh": "上海"}};
-    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 1, "p": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0, "p": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1, "p": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0, "p": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0, "p": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1, "p": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1, "p": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 0.93, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1, "p": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0, "p": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0, "p": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0, "p": 1}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0, "p": 1}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0, "p": 1}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0, "p": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0, "p": 1}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0, "p": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0, "p": 0}];
+    const TAG_LABELS = {"unrealised": {"en": "Unrealised Beings", "zh": "Unrealised Beings"}, "buildings": {"en": "Historic buildings", "zh": "历史建筑"}, "princelet": {"en": "4 Princelet Street", "zh": "4 Princelet Street"}, "shophouse": {"en": "THE SHOPHOUSE", "zh": "THE SHOPHOUSE"}, "pointcloud": {"en": "Point cloud", "zh": "点云"}, "london": {"en": "London", "zh": "伦敦"}, "hongkong": {"en": "Hong Kong", "zh": "香港"}, "shanghai": {"en": "Shanghai", "zh": "上海"}};
+    const TAG_BAR = ['unrealised', 'buildings', 'princelet', 'shophouse', 'pointcloud'];
+    const SPACE_SEQ = [{"k": "buddha-01", "id": "buddha", "a": 1.25, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-leap-01", "id": "cable-temple-leap", "a": 0.759, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-02", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-02", "id": "untitled-photographs", "a": 0.975, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-05", "id": "black-gold-politics", "a": 0.998, "v": 2, "t": 1, "h": 1, "p": 0}, {"k": "the-rise-of-new-forces-01", "id": "the-rise-of-new-forces", "a": 0.797, "v": 2, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-04", "id": "hanging-scrolls", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "reverse-perspective-01", "id": "reverse-perspective", "a": 1.333, "t": 1, "h": 0, "p": 0}, {"k": "the-ten-02", "id": "the-ten", "a": 0.809, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-03", "id": "hanging-scrolls", "a": 0.799, "t": 1, "h": 1, "p": 0}, {"k": "cable-temple-01", "id": "cable-temple", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "the-great-tamer-01", "id": "the-great-tamer", "a": 0.849, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-02", "id": "black-gold-politics", "a": 1.0, "t": 1, "h": 1, "p": 0}, {"k": "untitled-photograph-03", "id": "untitled-photographs", "a": 0.97, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-09", "id": "hanging-scrolls", "a": 1.076, "t": 1, "h": 0, "p": 0}, {"k": "birds-born-in-cage-01", "id": "birds-born-in-cage", "a": 0.892, "t": 1, "h": 0, "p": 0}, {"k": "idols-and-sacrifices-01", "id": "idols-and-sacrifices", "a": 0.707, "t": 1, "h": 1, "p": 0}, {"k": "black-gold-politics-01", "id": "black-gold-politics", "a": 1.332, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scroll-08", "id": "hanging-scrolls", "a": 0.751, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-05", "id": "untitled-photographs", "a": 1.307, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-04", "id": "untitled-photographs", "a": 0.973, "t": 1, "h": 1, "p": 0}, {"k": "reverse-perspective-02", "id": "reverse-perspective", "a": 0.8, "t": 1, "h": 0, "p": 0}, {"k": "black-gold-politics-04", "id": "black-gold-politics", "a": 1.347, "v": 2, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-06", "id": "untitled-photographs", "a": 1.631, "t": 1, "h": 0, "p": 0}, {"k": "hanging-scrolls-installation-02", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "untitled-photograph-07", "id": "untitled-photographs", "a": 0.967, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-02", "id": "jing-unrealised-being", "a": 0.701, "t": 1, "h": 0, "p": 0}, {"k": "untitled-photograph-01", "id": "untitled-photographs", "a": 1.051, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-01", "id": "thingness-han", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "hanging-scrolls-installation-01", "id": "hanging-scrolls-installation", "a": 1.5, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-06", "id": "thingness-han", "a": 1.043, "t": 1, "h": 0, "p": 1}, {"k": "do-not-look-back-set-forth-06", "id": "do-not-look-back-set-forth", "a": 1.807, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-01", "id": "do-not-look-back-set-forth", "a": 1.921, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-03", "id": "thingness-han", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "hidden-reflection-01", "id": "hidden-reflection", "a": 1.496, "t": 1, "h": 0, "p": 1}, {"k": "thingness-han-08", "id": "thingness-han", "a": 1.232, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-03", "id": "tudor-court", "a": 1.498, "t": 1, "h": 0, "p": 0}, {"k": "do-not-look-back-set-forth-05", "id": "do-not-look-back-set-forth", "a": 0.666, "t": 1, "h": 0, "p": 0}, {"k": "thingness-han-02", "id": "thingness-han", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-paintbrush-of-nature-01", "id": "the-paintbrush-of-nature", "a": 1.334, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-02", "id": "tudor-court", "a": 1.499, "t": 1, "h": 0, "p": 0}, {"k": "jing-unrealised-being-01", "id": "jing-unrealised-being", "a": 1.334, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-01", "id": "thingness-of-things", "a": 1.776, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-04", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-06", "id": "thingness-of-things", "a": 1.778, "t": 1, "h": 0, "p": 1}, {"k": "tudor-court-06", "id": "tudor-court", "a": 1.781, "t": 1, "h": 0, "p": 0}, {"k": "thingness-of-things-02", "id": "thingness-of-things", "a": 1.5, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-10", "id": "thingness-of-things", "a": 1.25, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-07", "id": "thingness-of-things", "a": 1.77, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-01", "id": "the-shophouse", "a": 0.75, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-04", "id": "the-shophouse", "a": 0.667, "t": 1, "h": 1, "p": 1}, {"k": "lucid-dreaming-01", "id": "lucid-dreaming", "a": 1.513, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-13", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-12", "id": "the-shophouse", "a": 0.668, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-06", "id": "the-shophouse", "a": 1.436, "t": 1, "h": 1, "p": 1}, {"k": "thingness-of-things-11", "id": "thingness-of-things", "a": 1.333, "t": 1, "h": 0, "p": 1}, {"k": "the-shophouse-08", "id": "the-shophouse", "a": 1.48, "t": 1, "h": 0, "p": 1}, {"k": "je-cai-ykk-01", "id": "je-cai-ykk", "a": 1.606, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-05", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-09", "id": "the-shophouse", "a": 1.488, "t": 1, "h": 0, "p": 1}, {"k": "press-the-shophouse-01", "id": "press-the-shophouse", "a": 1.532, "t": 1, "h": 0, "p": 1}, {"k": "thingness-of-things-09", "id": "thingness-of-things", "a": 1.499, "t": 1, "h": 0, "p": 1}, {"k": "point-cloud-film-02", "id": "point-cloud-film", "a": 1.333, "t": 1, "h": 1, "p": 1}, {"k": "the-shophouse-07", "id": "the-shophouse", "a": 1.43, "t": 1, "h": 0, "p": 1}, {"k": "aqua-01", "id": "aqua", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-01", "id": "point-cloud-film", "a": 2.317, "t": 1, "h": 0, "p": 1}, {"k": "estrangement-01", "id": "estrangement", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-05", "id": "point-cloud-film", "a": 1.776, "t": 1, "h": 0, "p": 1}, {"k": "webbed-glove-01", "id": "webbed-glove", "a": 0.75, "t": 1, "h": 0, "p": 0}, {"k": "samsara-01", "id": "samsara", "a": 1.168, "t": 1, "h": 0, "p": 0}, {"k": "point-cloud-film-03", "id": "point-cloud-film", "a": 1.279, "t": 1, "h": 0, "p": 1}, {"k": "untitled-2020-01", "id": "untitled-2020-i", "a": 1.0, "t": 1, "h": 0, "p": 0}, {"k": "untitled-2020-02", "id": "untitled-2020-ii", "a": 1.25, "t": 1, "h": 0, "p": 0}, {"k": "revenant-01", "id": "revenant", "a": 1.333, "t": 1, "h": 0, "p": 0}];
     const SPACE_ITEMS = SPACE_SEQ.map((n) => Object.assign({}, n, { item: ARCHIVE_DATA.find((r) => r.id === n.id) })).filter((n) => n.item);
     const DEPTH_STEP = 46;
     const DEPTH_MIN = 40 - (SPACE_ITEMS.length - 1) * DEPTH_STEP - 80;
@@ -3757,12 +3758,13 @@
 
       const pool = ARCHIVE_DATA.filter((w) => w.id !== item.id && w.imageKey);
       const myTags = item.tags || [];
+      const threads = myTags.filter((k) => TAG_LABELS[k]);
       const score = (w) => (w.tags || []).filter((x) => myTags.includes(x) && x !== 'unrealised').length * 2 + ((w.tags || []).includes('unrealised') && myTags.includes('unrealised') ? 1 : 0) + (w.series === item.series ? 0.5 : 0);
       const related = pool.map((w) => [score(w), w]).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 4);
       const threadsEl = document.getElementById('work-threads');
       if (threadsEl) {
-        threadsEl.innerHTML = myTags.length
-          ? `<span class="text-[#6E6E73] mr-1">${currentLang === 'zh' ? '线索' : 'Threads'}</span>` + myTags.map((k) => `<button type="button" onclick="openThread('${k}')" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">${esc((TAG_LABELS[k] || {})[currentLang === 'zh' ? 'zh' : 'en'] || k)}</button>`).join('<span class="text-[#C8C8CC]">·</span>')
+        threadsEl.innerHTML = threads.length
+          ? `<span class="text-[#6E6E73] mr-1">${currentLang === 'zh' ? '线索' : 'Threads'}</span>` + threads.map((k) => `<button type="button" onclick="openThread('${k}')" class="underline underline-offset-4 decoration-[#C8C8CC] hover:decoration-[#111111]">${esc((TAG_LABELS[k] || {})[currentLang === 'zh' ? 'zh' : 'en'] || k)}</button>`).join('<span class="text-[#C8C8CC]">·</span>')
           : '';
       }
       document.getElementById('work-related-grid').innerHTML = related
@@ -3878,7 +3880,7 @@
       if (!bar || bar.dataset.lang === currentLang) return;
       bar.dataset.lang = currentLang;
       const zh = currentLang === 'zh';
-      bar.innerHTML = Object.keys(TAG_LABELS)
+      bar.innerHTML = TAG_BAR
         .map((k) => `<button type="button" data-tag="${k}" onclick="setSpaceTag('${k}')" class="whitespace-nowrap opacity-75 hover:opacity-100 transition-opacity underline-offset-4">${TAG_LABELS[k][zh ? 'zh' : 'en']}</button>`)
         .join('<span class="opacity-30">·</span>');
     }
@@ -4415,7 +4417,7 @@
       section.classList.toggle('text-[#111111]', !dark);
       exitBtn.classList.toggle('hidden', !dark);
       document.body.classList.toggle('in-dark-space', dark);
-      tag.textContent = dark ? '02 / TENET SINGULARITY — LIDAR SPATIAL FIELD' : '01 / UNREALISED BEINGS — SPATIAL ARCHIVE';
+      tag.textContent = dark ? '02 / TENET — POINT CLOUD ARCHIVE' : '01 / UNREALISED BEINGS — SPATIAL ARCHIVE';
       if (!scene) return;
       updateBackdrop(document.getElementById('spatial-canvas'));
       if (dustMat) {
@@ -4518,7 +4520,7 @@
           mesh.userData.cell = Math.max(planeW, planeH);
         }
         loader.load(
-          `images/space/${node.k}.webp`,
+          `images/space/${node.k}.webp${node.v ? `?v=${node.v}` : ''}`,
           (tex) => {
             mat.map = tex;
             mat.color.setHex(0xffffff);
@@ -4830,7 +4832,7 @@
         if (hoveredNode.userData.hole) {
           document.getElementById('hud-year').textContent = '';
           document.getElementById('hud-category').textContent = 'TENET';
-          document.getElementById('hud-title').textContent = zh ? '奇点' : 'Singularity';
+          document.getElementById('hud-title').textContent = zh ? '点云档案' : 'Point Cloud Archive';
           document.getElementById('hud-medium').textContent = zh ? '点击或穿过黑洞，进入 TENET 点云空间' : 'Click or fly through to enter the TENET point-cloud field';
           document.getElementById('hud-note').textContent = '';
         } else {
